@@ -24,3 +24,4 @@ chunk 7/30 rows 12600 t=249s  sync: rsync -a /root/depth-law/results/P2/P2-gemma
 chunk 8/30 rows 12600 t=299s  sync: rsync -a /root/depth-law/results/P2/P2-gemma-2-9b-0057677-20261204T074433Z/ <dest>/P2-gemma-2-9b-0057677-20261204T074433Z/
 chunk 9/30 rows 12600 t=349s  sync: rsync -a /root/depth-law/results/P2/P2-gemma-2-9b-0057677-20261204T074433Z/ <dest>/P2-gemma-2-9b-0057677-20261204T074433Z/
 chunk 10/30 rows 12600 t=399s  sync: rsync -a /root/depth-law/results/P2/P2-gemma-2-9b-0057677-20261204T074433Z/ <dest>/P2-gemma-2-9b-0057677-20261204T074433Z/
+chunk 11/30 rows 12600 t=448s  sync: rsync -a /root/depth-law/results/P2/P2-gemma-2-9b-0057677-20261204T074433Z/ <dest>/P2-gemma-2-9b-0057677-20261204T074433Z/
