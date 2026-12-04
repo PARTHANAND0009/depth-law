@@ -33,7 +33,25 @@
 **Reproduction check.** The frozen P2 gating call was re-run on P2's own five runs, with `MALLOC_ARENA_MAX=2` and
 identical arguments, into a scratch directory (EXPLORATORY ledger entry). Its `p2_results.json` and
 `p2_decision.json` are to be compared byte for byte with the pinned P2 files (`5df75c9f…77557e4`,
-`b012b886…6f8db4`). Result: PENDING (filled in from the ledger before attempt 2).
+`b012b886…6f8db4`).
+
+Result: **NOT byte-identical; every difference is at floating-point rounding level.**
+- **Run** (ledger "EXPLORATORY reproduction check…", 13:19:42–13:52:32Z): exit 0, peak RSS 724012 kB, within the cap.
+- **Scratch sha256:** `p2_results.json` b99b1290…6a52b and `p2_decision.json` 00eeec31…e88e, against the pinned
+  5df75c9f…77557e4 and b012b886…6f8db4.
+- **Structural diff (scratch script `jdiff.py`):**
+  - `p2_results.json`: 67 differences. `p2_decision.json`: 4 differences.
+  - All are float values under `mom` (the Python method-of-moments direction check), with a maximum relative
+    difference of 2.51e-15.
+  - No other field differs, and no boolean or decision flag differs.
+- **R fit files:** all 8 (`fit_{Llama-3.1-8B,OLMo-2-1124-7B}_correct_D{1..4}.json`: REML, bootstrap intervals, null)
+  are byte-identical to P2's.
+- **Likely cause:** summation order in numpy reductions in this environment (4 CPUs, current numpy/BLAS build).
+  Capping malloc arenas does not change arithmetic. This cannot be confirmed by running without the setting, because
+  that run crashes.
+
+Claude had said it would stop if the files were not byte-identical, so it stopped here and asked the human before
+attempt 2.
 
 **Attempt 2.**
 - Amendment section 4: "If the gating call ends without writing `p2_decision.json` (a crash or a kill, e.g. at the
