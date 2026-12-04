@@ -47,3 +47,7 @@ torch 2.15.0+cu132 cuda 13.2 NVIDIA RTX PRO 6000 Blackwell Server Edition
 [2026-12-04T07:43:31Z] [+0m55s]   arch test OK: google/gemma-2-9b
 [2026-12-04T07:43:48Z] [+1m12s]   arch test OK: mistralai/Mistral-7B-v0.1
 [2026-12-04T07:43:48Z] [+1m12s]   models to run: google/gemma-2-9b mistralai/Mistral-7B-v0.1 
+
+[2026-12-04T07:43:48Z] [+1m12s] ===== PHASE B STEP B8 budget, check-cache again, frozen driver (runbook step 10)
+[2026-12-04T07:43:48Z] [+1m12s]   phase B: cap allows 88.6 min (hard stop 88), 2.2 spent; driver minute budget 75 (= left - 10; BALANCE_INR=312.77 in the driver's 207.36 INR/h units)
+check-cache: OK (24 files compared)

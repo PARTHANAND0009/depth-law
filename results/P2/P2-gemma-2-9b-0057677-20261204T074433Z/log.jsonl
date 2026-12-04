@@ -1,0 +1,1 @@
+{"event": "start", "model": "google/gemma-2-9b", "dtype": "torch.float32", "device": "cuda:0", "n_facts": 20, "n_carriers": 3, "n_layers": 42, "utc": "2026-12-04T07:44:39+00:00"}

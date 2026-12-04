@@ -1,0 +1,12 @@
+[2026-12-04T07:44:17Z] start DRY=0 TOPUP=1 balance INR 312.77 -> minute budget 75 git=0057677 tag prereg-P2=ff119ca
+dd481a359860bcb4a8cfec6ed6e85a35904dfcc42b7042a4278d030c1c707548  materials/paraphrases_v1.jsonl
+0f596cd7385a318b9f2d8bea84d5d8cf483ee62c9333fa3bec0ecd60d9f1bfe3  materials/facts_v1.jsonl
+dea5a8910cb356d8b42c8d91f09db9cecb646a924bba23e9ea3b07578258aadd  materials/carriers_v1.jsonl
+[2026-12-04T07:44:17Z] materials sha256 match prereg section 1
+[2026-12-04T07:44:17Z] auto-stop armed: 75 min (pid 657)
+[2026-12-04T07:44:25Z] pytest: 2 passed, 9 deselected in 6.25s
+chunk 1/1 rows 180 t=1s  sync: rsync -a /root/depth-law/results/P2smoke/P2smoke-pythia-70m-0057677-20261204T074427Z/ <dest>/P2smoke-pythia-70m-0057677-20261204T074427Z/
+/root/depth-law/results/P2smoke/P2smoke-pythia-70m-0057677-20261204T074427Z
+[2026-12-04T07:44:30Z] DEVIATION D-P2-20261204T074417Z-1: Llama-3.1-8B not run (Hugging Face access check for meta-llama/Llama-3.1-8B failed on the instance)
+[2026-12-04T07:44:31Z] sync_meta ok -> /root/depth-law-sync/p2_syncdest/_session_20261204T074417Z/
+[2026-12-04T07:44:31Z] pilot: google/gemma-2-9b, first 20 facts, 3 carriers
