@@ -50,3 +50,5 @@ done-check P2-gemma-2-9b-0057677-20261204T074433Z: ok=True completeness='complet
 [2026-12-04T08:09:47Z] sync_meta ok -> /root/depth-law-sync/p2_syncdest/_session_20261204T074417Z/
 [2026-12-04T08:09:47Z] model mistralai/Mistral-7B-v0.1 carriers 3 (remaining 50 min)
 chunk 1/30 rows 9600 t=32s  sync: rsync -a /root/depth-law/results/P2/P2-Mistral-7B-v0.1-0057677-20261204T080950Z/ <dest>/P2-Mistral-7B-v0.1-0057677-20261204T080950Z/
+chunk 2/30 rows 9600 t=64s  sync: rsync -a /root/depth-law/results/P2/P2-Mistral-7B-v0.1-0057677-20261204T080950Z/ <dest>/P2-Mistral-7B-v0.1-0057677-20261204T080950Z/
+chunk 3/30 rows 9600 t=96s  sync: rsync -a /root/depth-law/results/P2/P2-Mistral-7B-v0.1-0057677-20261204T080950Z/ <dest>/P2-Mistral-7B-v0.1-0057677-20261204T080950Z/
