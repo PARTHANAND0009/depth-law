@@ -3,3 +3,81 @@
 check-cache: OK (9 files compared)
 log_run: P2R check-cache --only-present on the local tokenizer cache, right before the gating call (amendment section 4) exit 0, peak RSS 31044 kB -> results/ledger.jsonl
 [2026-12-04T13:54:29Z] 2. gating call (single)
+{
+ "H1_holds_(>=2_families)": false,
+ "H1alt_holds_(>=2_families)": false,
+ "model_dependent_(H1_and_H1alt_both_>=2_families)": false,
+ "no_fixed_layer_(ICC1_D1_upper<0.15_in>=2_families)": false,
+ "single_prompt_poor_(H1_and_nprime>=8_in>=2_families)": false,
+ "wording_shifts_together_(H1_and_tf>resid_in>=2_families)": false,
+ "fact_depth_unexplained_(H1alt_in>=2_families)": false,
+ "fact_share_gt0_(null_p<0.01_in>=2_families)": true
+}
+log_run: P2R analysis: set correct (THE single gating call) exit 0, peak RSS 791664 kB -> results/ledger.jsonl
+[2026-12-04T14:31:41Z] gating done: results/P2Ranalysis/correct/p2_decision.json
+[2026-12-04T14:31:41Z] 3. set new226
+Traceback (most recent call last):
+  File "/home/user/depth-law/analysis/p2r/p2r_analysis.py", line 32, in <module>
+    PA.main()
+    ~~~~~~~^^
+  File "/home/user/depth-law/analysis/p2/p2_analysis.py", line 335, in main
+    D = load_model(rd, facts, nc_used)
+  File "/home/user/depth-law/analysis/p2/p2_analysis.py", line 187, in load_model
+    for (fid, rel, t, c), g in long.sort_values("layer").groupby(["fact_id", "relation", "template_id", "carrier"]):
+                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/depth-law/.venv/lib/python3.13/site-packages/pandas/core/groupby/ops.py", line 644, in get_iterator
+    yield from zip(keys, splitter, strict=True)
+  File "/home/user/depth-law/.venv/lib/python3.13/site-packages/pandas/core/groupby/ops.py", line 1426, in __iter__
+    sdata = self._sorted_data
+            ^^^^^^^^^^^^^^^^^
+  File "pandas/_libs/properties.pyx", line 36, in pandas._libs.properties.CachedProperty.__get__
+  File "/home/user/depth-law/.venv/lib/python3.13/site-packages/pandas/core/groupby/ops.py", line 1441, in _sorted_data
+    return self.data.take(self._sort_idx, axis=0)
+           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/depth-law/.venv/lib/python3.13/site-packages/pandas/core/generic.py", line 4139, in take
+    new_data = self._mgr.take(
+        indices,
+        axis=self._get_block_manager_axis(axis),
+        verify=True,
+    )
+  File "/home/user/depth-law/.venv/lib/python3.13/site-packages/pandas/core/internals/managers.py", line 1094, in take
+    return self.reindex_indexer(
+           ~~~~~~~~~~~~~~~~~~~~^
+        new_axis=new_labels,
+        ^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        allow_dups=True,
+        ^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/user/depth-law/.venv/lib/python3.13/site-packages/pandas/core/internals/managers.py", line 883, in reindex_indexer
+    blk.take_nd(
+    ~~~~~~~~~~~^
+        indexer,
+        ^^^^^^^^
+    ...<3 lines>...
+        ),
+        ^^
+    )
+    ^
+  File "/home/user/depth-law/.venv/lib/python3.13/site-packages/pandas/core/internals/blocks.py", line 1074, in take_nd
+    new_values = algos.take_nd(
+        values, indexer, axis=axis, allow_fill=allow_fill, fill_value=fill_value
+    )
+  File "/home/user/depth-law/.venv/lib/python3.13/site-packages/pandas/core/array_algos/take.py", line 124, in take_nd
+    return arr.take(indexer, fill_value=fill_value, allow_fill=allow_fill)
+           ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/depth-law/.venv/lib/python3.13/site-packages/pandas/core/arrays/arrow/array.py", line 2322, in take
+    return self._from_pyarrow_array(self._pa_array.take(indices))
+                                    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "pyarrow/table.pxi", line 1087, in pyarrow.lib.ChunkedArray.take
+  File "/home/user/depth-law/.venv/lib/python3.13/site-packages/pyarrow/compute.py", line 509, in take
+    return call_function('take', [data, indices], options, memory_pool)
+  File "pyarrow/_compute.pyx", line 610, in pyarrow._compute.call_function
+  File "pyarrow/_compute.pyx", line 405, in pyarrow._compute.Function.call
+    result = GetResultValue(
+  File "pyarrow/error.pxi", line 155, in pyarrow.lib.pyarrow_internal_check_status
+  File "pyarrow/error.pxi", line 92, in pyarrow.lib.check_status
+    raise convert_status(status)
+pyarrow.lib.ArrowMemoryError: malloc of size 4706112 failed
+log_run: P2R analysis: set new226 (non-gating sensitivity) exit 1, peak RSS 739124 kB -> results/ledger.jsonl
