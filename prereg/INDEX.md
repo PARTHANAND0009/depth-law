@@ -11,3 +11,6 @@
 | prereg/deviations/INC-2026-11-25-required-macros.md | integrity incident: frozen config/required_macros.json rewritten by a script; additive; accepted by the human at GO G4 | (on apply) |
 | prereg/amendments/ | none committed | |
 | prereg/amendments/A_P2R_new_families.md (+ .sha256) | P2R confirmatory replication in two new families (Gemma-2-9B, Mistral-7B-v0.1) | tag prereg-P2R |
+| prereg/deviations/D-P2-20261204T074417Z-1.md | P2R session driver record: Llama-3.1-8B not run (offline access check; no-op per amendment section 3) | (on apply) |
+| prereg/deviations/D-P2R-20261204T073848Z-modal.md | P2R deviation: session run on Modal instead of a rented VM (pushed before any download) | (on apply) |
+| prereg/deviations/D-P2R-20261204-session-notes.md | P2R notes: Llama not a P2R model, attempt 1 stopped at the tag push, actual GPU/driver, cost | (on apply) |
