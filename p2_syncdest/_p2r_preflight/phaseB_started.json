@@ -1,0 +1,10 @@
+{
+ "phase_b_start_utc": "20261204T074236Z",
+ "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+ "driver": "620.70.06",
+ "session_script_sha256": "ee9eff70fddf6f61b5ed530fcedb134b9196c6132951ed8c076d25d8bdd55a03",
+ "hard_stop_min": 88,
+ "modal_task_id": "ta-01M9002GP8ZN638419VTRR1ZHR",
+ "modal_region": "us-central",
+ "modal_cloud": "CLOUD_PROVIDER_UNSPECIFIED"
+}

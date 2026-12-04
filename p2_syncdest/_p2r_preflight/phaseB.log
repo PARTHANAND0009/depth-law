@@ -1,0 +1,35 @@
+
+[2026-12-04T07:42:36Z] [+0m00s] ===== PHASE B STEP B0 inputs, hard stop
+[2026-12-04T07:42:36Z] [+0m00s]   session script sha256 ee9eff70fddf6f61b5ed530fcedb134b9196c6132951ed8c076d25d8bdd55a03; DRYRUN=0; log /root/p2r_logs/phaseB_20261204T074236Z.log
+[2026-12-04T07:42:36Z] [+0m00s]   hard stop: the Modal function timeout, 88 min after this container started (no OS shutdown on Modal)
+
+[2026-12-04T07:42:36Z] [+0m00s] ===== PHASE B STEP B1 GPU and NVIDIA driver
+[2026-12-04T07:42:36Z] [+0m00s]   GPU 'NVIDIA RTX PRO 6000 Blackwell Server Edition', driver 620.70.06
+
+[2026-12-04T07:42:36Z] [+0m00s] ===== PHASE B STEP B2 versions and disk
+[2026-12-04T07:42:36Z] [+0m00s]   Python 3.12.16, git 2.47.3, rsync 3.5.0, free disk 511 GB, HF_HOME /vol/hf
+
+[2026-12-04T07:42:36Z] [+0m00s] ===== PHASE B STEP B3 run checkout at prereg-P2R, frozen hashes (runbook step 6)
+[2026-12-04T07:42:40Z] [+0m04s]   tag prereg-P2R on origin at 005767724aa9012d1483c41ee122a715a6566cea
+[2026-12-04T07:42:41Z] [+0m05s]   amendment sha256 9d97d157dbf374f36519642dce2debe3ad6796b374413a20856ee58b32cbc6a1 OK
+prereg/amendments/A_P2R_new_families.md: OK
+analysis/p2r/p2r_analysis.py: OK
+analysis/p2r/p2r_combine.py: OK
+analysis/p2r/p2r_tokcheck.py: OK
+analysis/p2r/p2r_test.py: OK
+analysis/p2r/p2r_weights_check.py: OK
+analysis/g5/g5_expl_object.R: OK
+materials/p2r_weights_pinned.json: OK
+results/P2R/tokcheck.json: OK
+reports/p2r/GPU_RUNBOOK_P2R.md: OK
+results/P2R/hubcheck_test.json: OK
+results/P2R/cachecheck_test.json: OK
+results/P2R/cachecheck_negtest.json: OK
+paper/main.tex: OK
+paper/appendix.tex: OK
+paper/numbers.tex: OK
+paper/models.tex: OK
+prereg/P2_prompt_vs_fact.md: OK
+[2026-12-04T07:42:41Z] [+0m05s]   tag verified on origin and locally; all frozen hashes OK
+
+[2026-12-04T07:42:41Z] [+0m05s] ===== PHASE B STEP B4 sync branch p2r-gpu-session: phase A done, phase B not started before
