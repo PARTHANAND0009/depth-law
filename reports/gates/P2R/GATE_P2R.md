@@ -60,4 +60,4 @@ The results enter the paper only through G6 (amendment section 7).
    - Required steps: `make_numbers.py` entries, and a human-installed change to the frozen
      `config/required_macros.json`.
 
-STATUS: AWAITING GO P2R
+Stopped for the human's decisions above. P2R is not a gate in `gates.yaml`, so PROGRESS.md does not say "AWAITING GO P2R"; the next gate that applies is G6.
