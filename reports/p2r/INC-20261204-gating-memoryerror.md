@@ -1,0 +1,43 @@
+# INC-20261204: P2R gating call, attempt 1 died with MemoryError before any output
+
+**What happened.**
+- The section D runner (`scripts/run_p2r_sectionD.sh` at f3adfde) first ran `check-cache --only-present`. It printed
+  "OK (9 files compared)" (`results/P2R/cachecheck_pregating.json`, ledger).
+- It then started the gating call at 2026-12-04T13:17:16Z (ledger tag "P2R analysis: set correct (THE single gating
+  call)", exit 1, peak RSS 436268 kB).
+- The process died after 4.76 s, at `from transformers import AutoTokenizer` (frozen `p2_analysis.py` line 331).
+  Importing torch raised `MemoryError` under the standing address-space cap (`prlimit --as=1800000000`).
+- Runner log: `results/logs/p2r_sectionD_20261204T131716Z.out`.
+
+**What was and was not seen.**
+- `results/P2Ranalysis/correct/` is empty. No file was written and nothing was printed except the traceback.
+- Before the crash, the frozen code had run only its inclusion checks (`run_identity`, `completeness`, `min_data`) in
+  memory. No result of those checks was output.
+- No P2R result has been seen.
+
+**Cause (diagnostics in the ledger, each tagged "EXPLORATORY diagnostic, not an analysis"; no P2R data read).**
+1. **Import alone works.** Importing torch 2.15.0+cpu and transformers 5.22.1 under the cap succeeds (peak RSS
+   254012 kB). The container has 4 CPUs.
+2. **The crash reproduces on P2 data, under the default environment.** A probe ran the same pre-tokenizer steps
+   (`completeness` and `min_data`) on the two P2 run dirs analysed in P2 (Llama-3.1-8B, OLMo-2-1124-7B). It reached
+   VmSize 1256868 kB, and then the transformers import raised `MemoryError`. So the cause is this environment's
+   address-space reservation (glibc malloc arenas per thread), not the P2R inputs.
+3. **The fix works on the probe.** With `MALLOC_ARENA_MAX=2`, the same probe reached VmSize 929300 kB before the
+   import, the import succeeded, and VmSize after it was 1462720 kB.
+
+**Fix (environment only).**
+- `MALLOC_ARENA_MAX=2` is exported by the runner.
+- It caps the number of glibc allocation arenas. It changes no code, input, seed, cap, or any computed value.
+- The standing cap is unchanged.
+
+**Reproduction check.** The frozen P2 gating call was re-run on P2's own five runs, with `MALLOC_ARENA_MAX=2` and
+identical arguments, into a scratch directory (EXPLORATORY ledger entry). Its `p2_results.json` and
+`p2_decision.json` are to be compared byte for byte with the pinned P2 files (`5df75c9f…77557e4`,
+`b012b886…6f8db4`). Result: PENDING (filled in from the ledger before attempt 2).
+
+**Attempt 2.**
+- Amendment section 4: "If the gating call ends without writing `p2_decision.json` (a crash or a kill, e.g. at the
+  memory cap), it is run again with identical code, inputs and seed; every attempt is logged in the ledger, and only
+  an attempt that wrote `p2_decision.json` counts."
+- Attempt 2 uses identical code, inputs and seed, and the same cap. It re-runs `check-cache --only-present` right
+  before the call.

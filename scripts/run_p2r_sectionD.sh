@@ -7,9 +7,14 @@
 #   4. four-family summary: p2r_combine.py
 #   5. EXPLORATORY answer-identity refit (analysis/g5/g5_expl_object.R, unchanged); output name carries EXPLORATORY
 # Preconditions checked: rerun decision committed; S5 not running; gating output dir does not exist yet.
+# Attempt 1 of the gating call (2026-12-04T13:17Z) died with MemoryError while importing transformers/torch, before any
+# output (reports/p2r/INC-20261204-gating-memoryerror.md). Environment only, no code/input/seed change: glibc malloc
+# arenas capped at 2 (MALLOC_ARENA_MAX), which reduces reserved address space under the standing --as cap. A repeat
+# attempt (amendment section 4) needs an empty $O/correct, i.e. the earlier attempt wrote nothing.
 set -Eeuo pipefail
 cd "$(dirname "$0")/.."
 unset HF_HOME
+export MALLOC_ARENA_MAX=2
 PY=.venv/bin/python; L="python3 scripts/log_run.py"
 G=results/P2/P2-gemma-2-9b-0057677-20261204T074433Z
 M=results/P2/P2-Mistral-7B-v0.1-0057677-20261204T080950Z
@@ -21,7 +26,11 @@ pgrep -f run_s5_cpu.sh > /dev/null && { echo "REFUSED: S5 is running (one heavy 
 mkdir -p $O results/P2Rexpl
 
 if [[ ! -f $O/correct/p2_decision.json ]]; then
-  [[ -e $O/correct ]] && { echo "REFUSED: $O/correct exists without p2_decision.json; inspect before a repeat attempt (section 4)" >&2; exit 1; }
+  if [[ -e $O/correct ]]; then
+    [[ -z "$(ls -A $O/correct)" ]] || { echo "REFUSED: $O/correct holds files from an earlier attempt without p2_decision.json; inspect first (section 4)" >&2; exit 1; }
+    echo "[$(ts)] earlier gating attempt wrote nothing (empty $O/correct): repeat attempt with identical code, inputs and seed (amendment section 4)"
+    mv $O/correct.time $O/correct.failed_$(date -u +%Y%m%dT%H%M%SZ).time 2>/dev/null || true
+  fi
   echo "[$(ts)] 1. check-cache --only-present"
   $L --tag "P2R check-cache --only-present on the local tokenizer cache, right before the gating call (amendment section 4)" \
      --status CONFIRMATORY --seed 0 --in materials/p2r_weights_pinned.json --out results/P2R/cachecheck_pregating.json -- \
