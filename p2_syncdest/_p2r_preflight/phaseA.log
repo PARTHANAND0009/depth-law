@@ -40,3 +40,19 @@ HF token: valid
 HF access OK: google/gemma-2-9b
 HF access OK: mistralai/Mistral-7B-v0.1
 check-hub: OK (24 files compared)
+[2026-12-04T07:39:20Z] pushed a4248be to p2r-gpu-session
+
+[2026-12-04T07:39:20Z] [+0m32s] ===== PHASE A STEP A5 pinned-commit downloads into the volume (runbook step 8)
+downloaded google/gemma-2-9b 33c19302 after 74 s
+downloaded mistralai/Mistral-7B-v0.1 27d67f1b after 104 s
+downloaded EleutherAI/pythia-70m (driver smoke test, as in P2) after 105 s
+
+[2026-12-04T07:41:05Z] [+2m17s] ===== PHASE A STEP A6 set-ref, check-cache, attention check (runbook step 8)
+set-ref: google/gemma-2-9b refs/main -> 33c193028431c2fde6c6e51f29e6f17b60cbfac6
+set-ref: mistralai/Mistral-7B-v0.1 refs/main -> 27d67f1b5f57dc0953326b2601d68371d40ea8da
+check-cache: OK (24 files compared)
+{'transformers': '5.22.1', 'torch': '2.15.0+cu132', 'gemma2_attn_implementation': 'eager', 'attn_logit_softcapping': 50.0}
+  HF cache on the volume: 49G
+
+[2026-12-04T07:42:27Z] [+3m39s] ===== PHASE A STEP A7 phase A done marker
+[2026-12-04T07:42:27Z] [+3m39s]   phase A: 4.7 min, USD 0.0491 at the budget rate

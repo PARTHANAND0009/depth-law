@@ -1,0 +1,7 @@
+{
+ "phase_a_start_utc": "20261204T073848Z",
+ "phase_a_end_utc": "2026-12-04T07:42:27Z",
+ "phase_a_minutes_incl_1_startup": 4.7,
+ "phase_a_usd_at_budget_rate": 0.0491,
+ "session_script_sha256": "ee9eff70fddf6f61b5ed530fcedb134b9196c6132951ed8c076d25d8bdd55a03"
+}
