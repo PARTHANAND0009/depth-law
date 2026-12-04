@@ -33,3 +33,17 @@ prereg/P2_prompt_vs_fact.md: OK
 [2026-12-04T07:42:41Z] [+0m05s]   tag verified on origin and locally; all frozen hashes OK
 
 [2026-12-04T07:42:41Z] [+0m05s] ===== PHASE B STEP B4 sync branch p2r-gpu-session: phase A done, phase B not started before
+[2026-12-04T07:42:47Z] pushed a214608 to p2r-gpu-session
+[2026-12-04T07:42:47Z] [+0m11s]   phase B start marker pushed; phase A cost USD 0.0491 at the budget rate
+
+[2026-12-04T07:42:47Z] [+0m11s] ===== PHASE B STEP B5 environment and CUDA
+[2026-12-04T07:42:51Z] [+0m15s]   environment: python 3.12.16 torch 2.15.0+cu132 transformers 5.22.1 huggingface_hub 2.4.0
+torch 2.15.0+cu132 cuda 13.2 NVIDIA RTX PRO 6000 Blackwell Server Edition
+
+[2026-12-04T07:42:53Z] [+0m17s] ===== PHASE B STEP B6 60 s sync loop (runbook step 9)
+[2026-12-04T07:42:53Z] [+0m17s]   sync loop pid 336 -> /root/p2r_logs/sync.log
+
+[2026-12-04T07:42:53Z] [+0m17s] ===== PHASE B STEP B7 patching tests on each model (runbook step 8b)
+[2026-12-04T07:43:31Z] [+0m55s]   arch test OK: google/gemma-2-9b
+[2026-12-04T07:43:48Z] [+1m12s]   arch test OK: mistralai/Mistral-7B-v0.1
+[2026-12-04T07:43:48Z] [+1m12s]   models to run: google/gemma-2-9b mistralai/Mistral-7B-v0.1 
