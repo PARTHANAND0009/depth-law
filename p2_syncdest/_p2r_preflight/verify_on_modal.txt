@@ -1,0 +1,13 @@
+1. VM_FILES.sha256: 705 files listed; 705 present with the same sha256; 0 problems
+2. session log p2_gpu_run_20261204T074417Z.log: end line: finished after 41 min of 75; deviations pending: 1
+   FATAL lines: 0
+   DEVIATION lines in log: 1; deviation files for this session: 1 ['D-P2-20261204T074417Z-1.md']
+3. model run dirs (analysis completeness rule, checksums recomputed):
+   P2-Llama-3.1-8B-ff119ca-20261124T164743Z  model=meta-llama/Llama-3.1-8B  complete, carriers=3
+   P2-Mistral-7B-v0.1-0057677-20261204T080950Z  model=mistralai/Mistral-7B-v0.1  complete, carriers=3
+   P2-OLMo-2-1124-7B-ff119ca-20261124T171447Z  model=allenai/OLMo-2-1124-7B  complete, carriers=3
+   P2-Qwen3-8B-ff119ca-20261124T163001Z  model=Qwen/Qwen3-8B  complete, carriers=3
+   P2-gemma-2-9b-0057677-20261204T074433Z  model=google/gemma-2-9b  complete, carriers=3
+   P2-pythia-1.4b-ff119ca-20261124T170401Z  model=EleutherAI/pythia-1.4b  complete, carriers=3
+   P2-pythia-2.8b-ff119ca-20261124T170739Z  model=EleutherAI/pythia-2.8b  complete, carriers=3
+SAFE TO DESTROY THE VM: YES
