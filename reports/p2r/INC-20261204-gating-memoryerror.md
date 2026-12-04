@@ -69,3 +69,13 @@ attempt 2.
 - **Fix (environment only):** pyarrow 26.0.1's default pool is mimalloc. The runner now also exports
   `ARROW_DEFAULT_MEMORY_POOL=system`, so pyarrow allocates through glibc malloc. This changes no value.
 - **Re-run:** the runner skips the finished gating call and re-runs the unfinished sets.
+
+## Follow-up: container restart during set tcov
+- **What happened.** At about 17:52Z the container restarted, killing the runner during set `tcov` (non-gating).
+  Sets `new226`, `all`, `all10` and `nomanufacturer` had already finished with exit 0.
+- **The killed run.** It has no ledger RUN entry. Its partial files were moved, unread, to
+  `results/P2Ranalysis/tcov.interrupted_20261204T1752Z/` (ledger NOTE "P2R section D runner interrupted…").
+- **Re-run.** The runner was relaunched at 17:52:26Z with the same environment. `tcov`, `lofo`, `h4`, the four-family
+  summary and the EXPLORATORY refit all exited 0.
+- **Evidence for the P2 reproduction check** (above) is now in
+  `results/P2Rexpl/EXPLORATORY_p2_repro_mallocfix/`, including `jdiff_vs_pinned_P2.txt` (ledger NOTE).

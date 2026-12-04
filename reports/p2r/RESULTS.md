@@ -25,6 +25,12 @@ Amendment: `prereg/amendments/A_P2R_new_families.md` (tag `prereg-P2R`). Deviati
 | set `tcov` | ledger RUN "P2R analysis: set tcov (non-gating sensitivity)", utc_start 2026-12-04T17:52:26+00:00, exit 0; sha256 a6f83e70556037b1… |
 | set `lofo` | ledger RUN "P2R analysis: set lofo (non-gating sensitivity)", utc_start 2026-12-04T18:20:45+00:00, exit 0; sha256 2c0a79ab113aa938… |
 | set `h4` | ledger RUN "EXPLORATORY P2R analysis: set h4 (H4)", utc_start 2026-12-04T18:22:14+00:00, exit 0; sha256 22530c7873ca8202… |
+| EXPLORATORY diagnostic (incident record) | ledger RUN "EXPLORATORY diagnostic, not an analysis: torch/transformers import und…", utc_start 2026-12-04T13:18:37+00:00, exit 0 |
+| EXPLORATORY diagnostic (incident record) | ledger RUN "EXPLORATORY diagnostic, not an analysis: address space of p2_analysis …", utc_start 2026-12-04T13:19:07+00:00, exit 0 |
+| EXPLORATORY diagnostic (incident record) | ledger RUN "EXPLORATORY diagnostic, not an analysis: same probe with MALLOC_ARENA_…", utc_start 2026-12-04T13:19:17+00:00, exit 0 |
+| EXPLORATORY diagnostic (incident record) | ledger RUN "EXPLORATORY reproduction check, not an analysis: frozen P2 gating call…", utc_start 2026-12-04T13:19:42+00:00, exit 0 |
+| interruption | ledger NOTE "P2R section D runner interrupted by a container restart during set tcov", 2026-12-04T17:52:21+00:00; partial files in `results/P2Ranalysis/tcov.interrupted_20261204T1752Z/` (not used) |
+| attempt 2 authorization | ledger NOTE "P2R gating call attempt 2 authorized by the human (2026-12-04)", 2026-12-04T13:54:28+00:00 |
 | `correct/p2_results.json` / `p2_decision.json` sha256 | 526e0b039e64d026… / 33daa97f2e5a79b8… |
 
 Carriers used (nc): 3. Bootstrap: param 1000 resamples. Seed: 20261121.
@@ -57,7 +63,8 @@ Per-model conditions, not claims; claims are in section 4.
 | G ceiling fact/(fact + fc/nc) (D1) | 0.902 | 0.987 |
 | (rt + frame) − (ft + e/nc), share of den (D1) [CI] | -0.318 [-0.392, -0.248] | -0.223 [-0.299, -0.145] |
 | fact-share null p (D1; parametric datasets) / failed refits | ≤ 0.001 (floor 1/1001) / 0 | ≤ 0.001 (floor 1/1001) / 0 |
-| singular fit D1 / D4 | False / False | False / False |
+| singular fit D1 / D2 / D3 / D4 | False / True / False / False | False / False / False / False |
+| convergence warnings D1 / D2 / D3 / D4 (P2 section 4: reported; change no rule) | 0 / 0 / 0 / 1; D4: "Model failed to converge with max|grad| = 0.00219048 (tol = 0.002, component 1)" | 0 / 0 / 0 / 0 |
 | failed bootstrap refits (icc1, D1 / D4) | 0 / 0 | 0 / 0 |
 | curves with p_final = 0 / < 1e-4 (before the inclusion set) | 63 / 495 | 0 / 417 |
 
@@ -98,10 +105,13 @@ Secondary outcomes (descriptive; no hypothesis):
 - S (abstract): "A preregistered replication, on correctly answered prompts, showed a fact share above zero in both Gemma-2-9B and Mistral-7B-v0.1."
 - Lg (L2–L5): "In a preregistered replication, on correctly answered prompts, the fact share, which includes answer-token identity, was also above zero in Gemma-2-9B and Mistral-7B-v0.1."
 - Other rules PASS in both models (each adds its sentence to L3 only): none.
+- FAIL / 'no' means the preregistered test did not show the condition; it is not evidence of its absence (amendment 5(c); P2 section 6).
+- The licensed sentence comes from the same frozen test as in P2, so the caveats in `reports/p2/RESULTS.md` section 4 apply unchanged: the null's calibration, the test's power, conditioning on the covariates, and the inclusion of answer-token identity in the fact share (see section 7 here, EXPLORATORY).
 
-H3 (Gemma–Mistral agreement, from the decision file):
+H3 (Gemma–Mistral agreement, from the decision file; point estimate only):
 
 - google/gemma-2-9b vs mistralai/Mistral-7B-v0.1: n_facts 196, rho 0.634, kbar [6.739, 5.889], disattenuated (approx.) 0.766
+- No interval for rho was preregistered in P2, and the frozen code computes none. Amendment 5(d) mentions intervals for H3; this conflict is an open human decision (`reports/gates/P2R/responses.md`). No interval is reported here.
 
 ## 5. Four-family summary (amendment 5(b); preregistered, NOT independent: Llama-3.1-8B and OLMo-2-1124-7B were analysed before the replication was registered)
 Ledger RUN "P2R four-family summary (p2r_combine.py;…", utc_start 2026-12-04T18:22:29+00:00, exit 0; `results/P2Ranalysis/four_family_summary.json` sha256 fc4024c5e9f1316a…
@@ -121,20 +131,28 @@ Sentences licensed only here are reported only as this tally, never in the abstr
 
 ## 6. Non-gating sensitivity sets (license nothing; amendment 5(d))
 
-| set | model | status | rows / facts | ICC(1) D1 [CI] | diff D1 [CI] | diff D4 [CI] |
-|---|---|---|---|---|---|---|
-| new226 | Gemma-2-9B | ok | 3219 / 153 | 0.364 [0.285, 0.441] | 0.196 [0.050, 0.347] | 0.099 [-0.050, 0.259] |
-| new226 | Mistral-7B-v0.1 | ok | 2784 / 155 | 0.444 [0.359, 0.525] | 0.065 [-0.092, 0.232] | 0.123 [-0.045, 0.290] |
-| all | Gemma-2-9B | ok | 9000 / 300 | 0.392 [0.343, 0.438] | 0.122 [0.036, 0.215] | -0.027 [-0.116, 0.073] |
-| all | Mistral-7B-v0.1 | ok | 9000 / 300 | 0.449 [0.398, 0.498] | 0.024 [-0.069, 0.121] | 0.016 [-0.080, 0.120] |
-| all10 | Gemma-2-9B | ok | 1710 / 57 | 0.248 [0.144, 0.347] | 0.425 [0.234, 0.629] | 0.272 [0.069, 0.499] |
-| all10 | Mistral-7B-v0.1 | ok | 930 / 31 | 0.075 [0.004, 0.163] | 0.799 [0.628, 0.938] | 0.756 [0.566, 0.910] |
-| nomanufacturer | Gemma-2-9B | ok | 3855 / 195 | 0.401 [0.321, 0.466] | 0.120 [-0.006, 0.270] | -0.018 [-0.146, 0.135] |
-| nomanufacturer | Mistral-7B-v0.1 | ok | 3387 / 196 | 0.462 [0.388, 0.525] | 0.030 [-0.094, 0.174] | 0.105 [-0.032, 0.256] |
-| tcov | Gemma-2-9B | ok | 4185 / 207 | 0.411 [0.340, 0.478] | 0.098 [-0.029, 0.231] | -0.058 [-0.182, 0.081] |
-| tcov | Mistral-7B-v0.1 | ok | 3675 / 208 | 0.457 [0.388, 0.524] | 0.040 [-0.089, 0.174] | 0.091 [-0.049, 0.234] |
-| h4 (EXPLORATORY) | Gemma-2-9B | ok | 4185 / 207 | 0.408 (point only) | 0.103 (point only) | -0.059 (point only) |
-| h4 (EXPLORATORY) | Mistral-7B-v0.1 | ok | 3675 / 208 | 0.465 (point only) | 0.022 (point only) | 0.056 (point only) |
+| set | model | status | gating | rows / facts | ICC(1) D1 [CI] | diff D1 [CI] | diff D4 [CI] | MoM diff D1 / D4 | singular D1 / D4 | warnings D1 / D4 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| new226 | Gemma-2-9B | ok | False | 3219 / 153 | 0.364 [0.285, 0.441] | 0.196 [0.050, 0.347] | 0.099 [-0.050, 0.259] | 0.276 / 0.163 | True / False | 0 / 0 |
+| new226 | Mistral-7B-v0.1 | ok | False | 2784 / 155 | 0.444 [0.359, 0.525] | 0.065 [-0.092, 0.232] | 0.123 [-0.045, 0.290] | 0.304 / 0.255 | False / False | 0 / 0 |
+| all | Gemma-2-9B | ok | False | 9000 / 300 | 0.392 [0.343, 0.438] | 0.122 [0.036, 0.215] | -0.027 [-0.116, 0.073] | 0.150 / -0.045 | True / False | 0 / 0 |
+| all | Mistral-7B-v0.1 | ok | False | 9000 / 300 | 0.449 [0.398, 0.498] | 0.024 [-0.069, 0.121] | 0.016 [-0.080, 0.120] | 0.069 / 0.026 | False / False | 0 / 1 |
+| all10 | Gemma-2-9B | ok | False | 1710 / 57 | 0.248 [0.144, 0.347] | 0.425 [0.234, 0.629] | 0.272 [0.069, 0.499] | 0.470 / 0.269 | True / True | 0 / 0 |
+| all10 | Mistral-7B-v0.1 | ok | False | 930 / 31 | 0.075 [0.004, 0.163] | 0.799 [0.628, 0.938] | 0.756 [0.566, 0.910] | 0.790 / 0.729 | True / False | 0 / 0 |
+| nomanufacturer | Gemma-2-9B | ok | False | 3855 / 195 | 0.401 [0.321, 0.466] | 0.120 [-0.006, 0.270] | -0.018 [-0.146, 0.135] | 0.247 / 0.110 | False / False | 0 / 0 |
+| nomanufacturer | Mistral-7B-v0.1 | ok | False | 3387 / 196 | 0.462 [0.388, 0.525] | 0.030 [-0.094, 0.174] | 0.105 [-0.032, 0.256] | 0.228 / 0.240 | False / False | 0 / 0 |
+| tcov | Gemma-2-9B | ok | False | 4185 / 207 | 0.411 [0.340, 0.478] | 0.098 [-0.029, 0.231] | -0.058 [-0.182, 0.081] | 0.230 / 0.074 | True / False | 0 / 0 |
+| tcov | Mistral-7B-v0.1 | ok | False | 3675 / 208 | 0.457 [0.388, 0.524] | 0.040 [-0.089, 0.174] | 0.091 [-0.049, 0.234] | 0.228 / 0.215 | False / False | 0 / 0 |
+| h4 (EXPLORATORY) | Gemma-2-9B | ok | False | 4185 / 207 | 0.408 (point only) | 0.103 (point only) | -0.059 (point only) | MISSING / MISSING | False / False | 0 / 0 |
+| h4 (EXPLORATORY) | Mistral-7B-v0.1 | ok | False | 3675 / 208 | 0.465 (point only) | 0.022 (point only) | 0.056 (point only) | MISSING / MISSING | False / False | 0 / 0 |
+
+Caution, `all10`: the set keeps only facts with all 10 paraphrases correct, so N is small (Gemma-2-9B 57 facts, Mistral-7B-v0.1 31 facts); its estimates are imprecise and selected on consistency. Like every set here, it licenses nothing.
+
+- `new226`: singular fits [('Gemma-2-9B', 'D1'), ('Gemma-2-9B', 'D2')]; warnings none
+- `all`: singular fits [('Gemma-2-9B', 'D1')]; warnings Mistral-7B-v0.1 D4: "Model failed to converge with max|grad| = 0.0022603 (tol = 0.002, component 1)"
+- `all10`: singular fits [('Gemma-2-9B', 'D1'), ('Gemma-2-9B', 'D2'), ('Gemma-2-9B', 'D4'), ('Mistral-7B-v0.1', 'D1'), ('Mistral-7B-v0.1', 'D2'), ('Mistral-7B-v0.1', 'D3')]; warnings none
+- `nomanufacturer`: singular fits [('Gemma-2-9B', 'D2')]; warnings Gemma-2-9B D3: "Model failed to converge with max|grad| = 0.00299321 (tol = 0.002, component 1)"
+- `tcov`: singular fits [('Gemma-2-9B', 'D1')]; warnings Gemma-2-9B D2: "unable to evaluate scaled gradient"; Gemma-2-9B D2: "Model failed to converge: degenerate  Hessian with 1 negative eigenvalues"; Mistral-7B-v0.1 D3: "Model failed to converge with max|grad| = 0.00242577 (tol = 0.002, component 1)"
 
 Leave-one-frame-out (`lofo`, point estimates): range over the dropped frames.
 
@@ -143,7 +161,7 @@ Leave-one-frame-out (`lofo`, point estimates): range over the dropped frames.
 | Gemma-2-9B | 0.357 – 0.434 (n=10) | 0.433 – 0.499 (n=10) | 0.056 – 0.196 (n=10) | -0.081 – 0.029 (n=10) | 0.184 – 0.260 (n=10) | 0.042 – 0.117 (n=10) |
 | Mistral-7B-v0.1 | 0.423 – 0.534 (n=10) | 0.417 – 0.494 (n=10) | -0.115 – 0.116 (n=10) | -0.007 – 0.144 (n=10) | 0.094 – 0.292 (n=10) | 0.145 – 0.278 (n=10) |
 
-lofo fits: 2 singular of 40.
+lofo fits: 2 singular of 40; 8 convergence warnings: Gemma-2-9B drop0 D1: "unable to evaluate scaled gradient"; Gemma-2-9B drop0 D1: "Model failed to converge: degenerate  Hessian with 1 negative eigenvalues"; Gemma-2-9B drop5 D4: "Model failed to converge with max|grad| = 0.0029039 (tol = 0.002, component 1)"; Gemma-2-9B drop8 D4: "Model failed to converge with max|grad| = 0.00225918 (tol = 0.002, component 1)"; Mistral-7B-v0.1 drop1 D1: "Model failed to converge with max|grad| = 0.00214413 (tol = 0.002, component 1)"; Mistral-7B-v0.1 drop1 D4: "Model failed to converge with max|grad| = 0.00340143 (tol = 0.002, component 1)"; Mistral-7B-v0.1 drop6 D4: "Model failed to converge with max|grad| = 0.00202719 (tol = 0.002, component 1)"; Mistral-7B-v0.1 drop8 D4: "Model failed to converge with max|grad| = 0.0028287 (tol = 0.002, component 1)".
 
 ## 7. EXPLORATORY: answer-identity refit (amendment section 6; `analysis/g5/g5_expl_object.R`, unchanged; point estimates)
 Ledger RUN "EXPLORATORY P2R answer-identity refit (g5_expl_obj…", utc_start 2026-12-04T18:22:30+00:00, exit 0; `results/P2Rexpl/EXPLORATORY_p2r_object.json` sha256 73a47766e004823e… (file status field: EXPLORATORY)

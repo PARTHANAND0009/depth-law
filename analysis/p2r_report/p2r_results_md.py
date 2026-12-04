@@ -31,6 +31,19 @@ def ci(c):
     return "MISSING" if not c or c[0] is None else f"[{c[0]:.3f}, {c[1]:.3f}]"
 
 
+def nwarn(f):
+    """Convergence warnings of one fit (R writes one warning as a string, several as a list)."""
+    w = f.get("warnings") if isinstance(f, dict) else None
+    if not w:
+        return 0
+    return 1 if isinstance(w, str) else len(w)
+
+
+def warns(f):
+    w = f.get("warnings") if isinstance(f, dict) else None
+    return [] if not w else ([w] if isinstance(w, str) else list(w))
+
+
 def sha(p):
     return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 
@@ -123,6 +136,16 @@ def main(out):
               + (f"; sha256 {sha(p)[:16]}…" if e.get("exit_code") == 0 and p.exists() else "") + " |")
         if not es:
             w(f"| set `{s}` | MISSING (no ledger RUN entry) |")
+    for e in led:
+        t = str(e.get("tag", ""))
+        if e.get("kind") == "NOTE" and t.startswith("P2R section D runner interrupted"):
+            w(f"| interruption | ledger NOTE \"{t}\", {e['utc']}; partial files in `results/P2Ranalysis/tcov.interrupted_20261204T1752Z/` (not used) |")
+        if e.get("kind") == "RUN" and str(e.get("utc_start", "")) >= "2026-12-04T13:17" and str(e.get("utc_start", "")) < "2026-12-04T13:54" \
+                and t.startswith("EXPLORATORY") and ("diagnostic" in t or "reproduction" in t):
+            w(f"| EXPLORATORY diagnostic (incident record) | ledger RUN \"{t[:70]}…\", utc_start {e['utc_start']}, exit {e.get('exit_code')} |")
+    for e in led:
+        if e.get("kind") == "NOTE" and str(e.get("tag", "")).startswith("P2R gating call attempt 2 authorized"):
+            w(f"| attempt 2 authorization | ledger NOTE \"{e['tag']}\", {e['utc']} |")
     w(f"| `correct/p2_results.json` / `p2_decision.json` sha256 | {sha(A / 'correct/p2_results.json')[:16]}… / {sha(A / 'correct/p2_decision.json')[:16]}… |")
     w("")
     w(f"Carriers used (nc): {rc['n_carriers_used']}. Bootstrap: {rc['boot']} {rc['n_boot']} resamples. Seed: {rc['seed']}.")
@@ -160,7 +183,10 @@ def main(out):
         lambda m: (f"≤ {f3(pm[m]['null_p_D1'])} (floor 1/{rc['models'][m]['null'].get('n_sim', 1000) + 1})"
                    if pm[m]["null_p_D1"] is not None and abs(pm[m]["null_p_D1"] - 1 / (rc['models'][m]['null'].get('n_sim', 1000) + 1)) < 1e-12
                    else f3(pm[m]["null_p_D1"])) + f" / {rc['models'][m]['null'].get('n_failed')}")
-    row("singular fit D1 / D4", lambda m: f"{F(m, 'D1')['singular']} / {F(m, 'D4')['singular']}")
+    row("singular fit D1 / D2 / D3 / D4", lambda m: " / ".join(str(F(m, y).get('singular')) for y in ("D1", "D2", "D3", "D4")))
+    row("convergence warnings D1 / D2 / D3 / D4 (P2 section 4: reported; change no rule)",
+        lambda m: " / ".join(str(nwarn(F(m, y))) for y in ("D1", "D2", "D3", "D4"))
+        + "".join(f"; {y}: \"{x}\"" for y in ("D1", "D2", "D3", "D4") for x in warns(F(m, y))))
     row("failed bootstrap refits (icc1, D1 / D4)", lambda m: f"{F(m, 'D1')['boot']['failed_frac']['icc1']} / {F(m, 'D4')['boot']['failed_frac']['icc1']}")
     row("curves with p_final = 0 / < 1e-4 (before the inclusion set)", lambda m: f"{rc['models'][m]['n_curves_p_final_zero']} / {rc['models'][m]['n_curves_p_final_lt_1e-4']}")
     w("")
@@ -196,12 +222,19 @@ def main(out):
     w(f"- Lg (L2–L5): \"{Lg}\"")
     other = [k for k in RULE_ORDER if k != "fact share > 0" and all(R[m][k] is True for m in ORDER)]
     w(f"- Other rules PASS in both models (each adds its sentence to L3 only): {other if other else 'none'}.")
+    w("- FAIL / 'no' means the preregistered test did not show the condition; it is not evidence of its absence "
+      "(amendment 5(c); P2 section 6).")
+    w("- The licensed sentence comes from the same frozen test as in P2, so the caveats in `reports/p2/RESULTS.md` "
+      "section 4 apply unchanged: the null's calibration, the test's power, conditioning on the covariates, and the "
+      "inclusion of answer-token identity in the fact share (see section 7 here, EXPLORATORY).")
     w("")
-    w("H3 (Gemma–Mistral agreement, from the decision file):")
+    w("H3 (Gemma–Mistral agreement, from the decision file; point estimate only):")
     w("")
     for pair, h in dc.get("H3", {}).items():
         w(f"- {pair}: n_facts {h['n_facts']}, rho {f3(h['rho'])}, kbar {[round(x, 3) for x in h['kbar']]}, "
           f"disattenuated (approx.) {f3(h['disattenuated_approx'])}")
+    w("- No interval for rho was preregistered in P2, and the frozen code computes none. Amendment 5(d) mentions intervals "
+      "for H3; this conflict is an open human decision (`reports/gates/P2R/responses.md`). No interval is reported here.")
     w("")
     w("## 5. Four-family summary (amendment 5(b); preregistered, NOT independent: Llama-3.1-8B and OLMo-2-1124-7B were analysed before the replication was registered)")
     if SUMMARY.exists():
@@ -224,26 +257,48 @@ def main(out):
     w("")
     w("## 6. Non-gating sensitivity sets (license nothing; amendment 5(d))")
     w("")
-    w("| set | model | status | rows / facts | ICC(1) D1 [CI] | diff D1 [CI] | diff D4 [CI] |")
-    w("|---|---|---|---|---|---|---|")
+    w("| set | model | status | gating | rows / facts | ICC(1) D1 [CI] | diff D1 [CI] | diff D4 [CI] | MoM diff D1 / D4 | singular D1 / D4 | warnings D1 / D4 |")
+    w("|---|---|---|---|---|---|---|---|---|---|---|")
     for s in SETS[1:]:
         p = A / s / "p2_results.json"
         if s == "lofo":
             continue  # separate table below (fits per dropped frame)
         if not p.exists():
-            w(f"| {s} | — | MISSING (no output) | | | | |"); continue
+            w(f"| {s} | — | MISSING (no output) | | | | | | | | |"); continue
         r = json.load(open(p))
         for m in ORDER:
             mm = r["models"].get(m, {})
             if mm.get("status") != "ok":
-                w(f"| {s} | {SHORT[m]} | {mm.get('status', 'MISSING')} | | | | |"); continue
+                w(f"| {s} | {SHORT[m]} | {mm.get('status', 'MISSING')} | {r.get('gating')} | | | | | | | |"); continue
             fits = mm.get("fits", {})
             def cell_(y, q):
                 f = fits.get(y) or {}
                 pt = (f.get("point") or {}).get(q); c = ((f.get("boot") or {}).get("ci") or {}).get(q)
                 return f"{f3(pt)} {ci(c) if c else '(point only)'}"
-            w(f"| {s}{' (EXPLORATORY)' if s == 'h4' else ''} | {SHORT[m]} | ok | {mm.get('n_rows')} / {mm.get('n_facts')} | "
-              f"{cell_('D1', 'icc1')} | {cell_('D1', 'diff')} | {cell_('D4', 'diff')} |")
+            w(f"| {s}{' (EXPLORATORY)' if s == 'h4' else ''} | {SHORT[m]} | ok | {r.get('gating')} | {mm.get('n_rows')} / {mm.get('n_facts')} | "
+              f"{cell_('D1', 'icc1')} | {cell_('D1', 'diff')} | {cell_('D4', 'diff')} | "
+              f"{f3((mm.get('mom') or {}).get('D1', {}).get('diff'))} / {f3((mm.get('mom') or {}).get('D4', {}).get('diff'))} | "
+              f"{(fits.get('D1') or {}).get('singular')} / {(fits.get('D4') or {}).get('singular')} | "
+              f"{nwarn(fits.get('D1'))} / {nwarn(fits.get('D4'))} |")
+    w("")
+    a10 = A / "all10/p2_results.json"
+    if a10.exists():
+        r10 = json.load(open(a10))
+        w("Caution, `all10`: the set keeps only facts with all 10 paraphrases correct, so N is small ("
+          + ", ".join(f"{SHORT[m]} {r10['models'][m].get('n_facts')} facts" for m in ORDER if r10['models'].get(m, {}).get('status') == 'ok')
+          + "); its estimates are imprecise and selected on consistency. Like every set here, it licenses nothing.")
+        w("")
+    for s in SETS[1:]:
+        p = A / s / "p2_results.json"
+        if p.exists():
+            r = json.load(open(p))
+            ws = [(SHORT[m], y, x) for m in ORDER for y in ("D1", "D2", "D3", "D4")
+                  for x in warns((r["models"].get(m, {}).get("fits") or {}).get(y)) if s != "lofo"]
+            sg = [(SHORT[m], y) for m in ORDER for y in ("D1", "D2", "D3", "D4")
+                  if s != "lofo" and ((r["models"].get(m, {}).get("fits") or {}).get(y) or {}).get("singular")]
+            if ws or sg:
+                w(f"- `{s}`: singular fits {sg if sg else 'none'}; warnings "
+                  + ("; ".join(f"{a} {y}: \"{x}\"" for a, y, x in ws) if ws else "none"))
     w("")
     lp = A / "lofo/p2_results.json"
     if lp.exists():
@@ -268,8 +323,11 @@ def main(out):
               f"{rng([mm['mom'][k]['D1'].get('diff') for k in mm['mom']])} | {rng([mm['mom'][k]['D4'].get('diff') for k in mm['mom']])} |")
             nsing += sum(1 for k in fits for y in ("D1", "D4") if fits[k][y].get("singular"))
             nfits += sum(1 for k in fits for y in ("D1", "D4"))
+        lw = [(SHORT[m], k, y, x) for m in ORDER if lr["models"].get(m, {}).get("status") == "ok"
+              for k in lr["models"][m]["fits"] for y in ("D1", "D4") for x in warns(lr["models"][m]["fits"][k][y])]
         w("")
-        w(f"lofo fits: {nsing} singular of {nfits}.")
+        w(f"lofo fits: {nsing} singular of {nfits}; {len(lw)} convergence warnings"
+          + (": " + "; ".join(f"{a} {k} {y}: \"{x}\"" for a, k, y, x in lw) if lw else "") + ".")
     else:
         w("`lofo`: MISSING (no output).")
     w("")
