@@ -10,3 +10,4 @@ chunk 1/1 rows 180 t=1s  sync: rsync -a /root/depth-law/results/P2smoke/P2smoke-
 [2026-12-04T07:44:30Z] DEVIATION D-P2-20261204T074417Z-1: Llama-3.1-8B not run (Hugging Face access check for meta-llama/Llama-3.1-8B failed on the instance)
 [2026-12-04T07:44:31Z] sync_meta ok -> /root/depth-law-sync/p2_syncdest/_session_20261204T074417Z/
 [2026-12-04T07:44:31Z] pilot: google/gemma-2-9b, first 20 facts, 3 carriers
+chunk 1/2 rows 12600 t=50s  sync: rsync -a /root/depth-law/results/P2/P2-gemma-2-9b-0057677-20261204T074433Z/ <dest>/P2-gemma-2-9b-0057677-20261204T074433Z/
