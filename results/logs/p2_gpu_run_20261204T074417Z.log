@@ -65,3 +65,5 @@ chunk 13/30 rows 9600 t=413s  sync: rsync -a /root/depth-law/results/P2/P2-Mistr
 chunk 14/30 rows 9600 t=444s  sync: rsync -a /root/depth-law/results/P2/P2-Mistral-7B-v0.1-0057677-20261204T080950Z/ <dest>/P2-Mistral-7B-v0.1-0057677-20261204T080950Z/
 chunk 15/30 rows 9600 t=476s  sync: rsync -a /root/depth-law/results/P2/P2-Mistral-7B-v0.1-0057677-20261204T080950Z/ <dest>/P2-Mistral-7B-v0.1-0057677-20261204T080950Z/
 chunk 16/30 rows 9600 t=508s  sync: rsync -a /root/depth-law/results/P2/P2-Mistral-7B-v0.1-0057677-20261204T080950Z/ <dest>/P2-Mistral-7B-v0.1-0057677-20261204T080950Z/
+chunk 17/30 rows 9600 t=540s  sync: rsync -a /root/depth-law/results/P2/P2-Mistral-7B-v0.1-0057677-20261204T080950Z/ <dest>/P2-Mistral-7B-v0.1-0057677-20261204T080950Z/
+chunk 18/30 rows 9600 t=571s  sync: rsync -a /root/depth-law/results/P2/P2-Mistral-7B-v0.1-0057677-20261204T080950Z/ <dest>/P2-Mistral-7B-v0.1-0057677-20261204T080950Z/
