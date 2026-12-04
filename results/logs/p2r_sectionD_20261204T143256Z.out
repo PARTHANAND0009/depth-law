@@ -1,2 +1,50 @@
 [2026-12-04T14:32:56Z] gating done: results/P2Ranalysis/correct/p2_decision.json
 [2026-12-04T14:32:56Z] 3. set new226
+{
+ "H1_holds_(>=2_families)": false,
+ "H1alt_holds_(>=2_families)": false,
+ "model_dependent_(H1_and_H1alt_both_>=2_families)": false,
+ "no_fixed_layer_(ICC1_D1_upper<0.15_in>=2_families)": false,
+ "single_prompt_poor_(H1_and_nprime>=8_in>=2_families)": false,
+ "wording_shifts_together_(H1_and_tf>resid_in>=2_families)": false,
+ "fact_depth_unexplained_(H1alt_in>=2_families)": false,
+ "fact_share_gt0_(null_p<0.01_in>=2_families)": null
+}
+log_run: P2R analysis: set new226 (non-gating sensitivity) exit 0, peak RSS 706212 kB -> results/ledger.jsonl
+[2026-12-04T14:53:37Z] 3. set all
+{
+ "H1_holds_(>=2_families)": false,
+ "H1alt_holds_(>=2_families)": false,
+ "model_dependent_(H1_and_H1alt_both_>=2_families)": false,
+ "no_fixed_layer_(ICC1_D1_upper<0.15_in>=2_families)": false,
+ "single_prompt_poor_(H1_and_nprime>=8_in>=2_families)": false,
+ "wording_shifts_together_(H1_and_tf>resid_in>=2_families)": false,
+ "fact_depth_unexplained_(H1alt_in>=2_families)": false,
+ "fact_share_gt0_(null_p<0.01_in>=2_families)": null
+}
+log_run: P2R analysis: set all (non-gating sensitivity) exit 0, peak RSS 732856 kB -> results/ledger.jsonl
+[2026-12-04T15:39:05Z] 3. set all10
+{
+ "H1_holds_(>=2_families)": true,
+ "H1alt_holds_(>=2_families)": false,
+ "model_dependent_(H1_and_H1alt_both_>=2_families)": false,
+ "no_fixed_layer_(ICC1_D1_upper<0.15_in>=2_families)": false,
+ "single_prompt_poor_(H1_and_nprime>=8_in>=2_families)": false,
+ "wording_shifts_together_(H1_and_tf>resid_in>=2_families)": false,
+ "fact_depth_unexplained_(H1alt_in>=2_families)": false,
+ "fact_share_gt0_(null_p<0.01_in>=2_families)": null
+}
+log_run: P2R analysis: set all10 (non-gating sensitivity) exit 0, peak RSS 704436 kB -> results/ledger.jsonl
+[2026-12-04T15:47:22Z] 3. set nomanufacturer
+{
+ "H1_holds_(>=2_families)": false,
+ "H1alt_holds_(>=2_families)": false,
+ "model_dependent_(H1_and_H1alt_both_>=2_families)": false,
+ "no_fixed_layer_(ICC1_D1_upper<0.15_in>=2_families)": false,
+ "single_prompt_poor_(H1_and_nprime>=8_in>=2_families)": false,
+ "wording_shifts_together_(H1_and_tf>resid_in>=2_families)": false,
+ "fact_depth_unexplained_(H1alt_in>=2_families)": false,
+ "fact_share_gt0_(null_p<0.01_in>=2_families)": null
+}
+log_run: P2R analysis: set nomanufacturer (non-gating sensitivity) exit 0, peak RSS 707556 kB -> results/ledger.jsonl
+[2026-12-04T16:16:07Z] 3. set tcov

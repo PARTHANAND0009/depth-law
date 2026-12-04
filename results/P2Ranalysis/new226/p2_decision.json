@@ -1,0 +1,140 @@
+{
+ "set": "new226",
+ "gating": false,
+ "n_carriers_used": 3,
+ "per_model": {
+  "google/gemma-2-9b": {
+   "family": "gemma2",
+   "status": "ok",
+   "inputs": {
+    "D1_fit": "ok",
+    "D4_fit": "ok",
+    "MoM_D1": "ok",
+    "MoM_D4": "ok",
+    "null": "MISSING"
+   },
+   "H1": false,
+   "H1_alt": false,
+   "icc1_upper_lt_0.15": false,
+   "nprime_G_D1": 9,
+   "nprime_undefined": false,
+   "G_ceiling_D1": 0.9147638655980488,
+   "nprime_ge_8": true,
+   "tf_gt_resid_D1": false,
+   "null_p_D1": null,
+   "null_lt_0.01": null,
+   "icc1_D1": 0.363948015037136,
+   "icc1_D1_ci": [
+    0.285147077496401,
+    0.440670096101897
+   ],
+   "icc1_band_D1": "mixed",
+   "diff_D1": 0.196282195252648,
+   "diff_D1_ci": [
+    0.0502890330983021,
+    0.347056046559524
+   ],
+   "icc1_D4": 0.409200940574641,
+   "icc1_D4_ci": [
+    0.323253511013474,
+    0.489558052632482
+   ],
+   "icc1_band_D4": "moderately fact-stable",
+   "diff_D4": 0.0994160158217378,
+   "diff_D4_ci": [
+    -0.0500198339381345,
+    0.259043289947627
+   ],
+   "mom_diff_D1": 0.2763321661845832,
+   "mom_diff_D4": 0.1631613098537979,
+   "rules_missing": [
+    "null_lt_0.01"
+   ]
+  },
+  "mistralai/Mistral-7B-v0.1": {
+   "family": "mistral",
+   "status": "ok",
+   "inputs": {
+    "D1_fit": "ok",
+    "D4_fit": "ok",
+    "MoM_D1": "ok",
+    "MoM_D4": "ok",
+    "null": "MISSING"
+   },
+   "H1": false,
+   "H1_alt": false,
+   "icc1_upper_lt_0.15": false,
+   "nprime_G_D1": 4,
+   "nprime_undefined": false,
+   "G_ceiling_D1": 0.9883231526399745,
+   "nprime_ge_8": false,
+   "tf_gt_resid_D1": false,
+   "null_p_D1": null,
+   "null_lt_0.01": null,
+   "icc1_D1": 0.44449067165279,
+   "icc1_D1_ci": [
+    0.358780683326142,
+    0.525182787612599
+   ],
+   "icc1_band_D1": "moderately fact-stable",
+   "diff_D1": 0.0649258262947026,
+   "diff_D1_ci": [
+    -0.0916041192504109,
+    0.231941117092841
+   ],
+   "icc1_D4": 0.428076163055712,
+   "icc1_D4_ci": [
+    0.344771998557147,
+    0.512661575161013
+   ],
+   "icc1_band_D4": "moderately fact-stable",
+   "diff_D4": 0.123103526872498,
+   "diff_D4_ci": [
+    -0.0453790378531238,
+    0.290115147070977
+   ],
+   "mom_diff_D1": 0.3038955478282439,
+   "mom_diff_D4": 0.25524108547477814,
+   "rules_missing": [
+    "null_lt_0.01"
+   ]
+  }
+ },
+ "families": {
+  "H1": [],
+  "H1_alt": [],
+  "included_models": [
+   "google/gemma-2-9b",
+   "mistralai/Mistral-7B-v0.1"
+  ],
+  "included_families": [
+   "gemma2",
+   "mistral"
+  ]
+ },
+ "claims": {
+  "H1_holds_(>=2_families)": false,
+  "H1alt_holds_(>=2_families)": false,
+  "model_dependent_(H1_and_H1alt_both_>=2_families)": false,
+  "no_fixed_layer_(ICC1_D1_upper<0.15_in>=2_families)": false,
+  "single_prompt_poor_(H1_and_nprime>=8_in>=2_families)": false,
+  "wording_shifts_together_(H1_and_tf>resid_in>=2_families)": false,
+  "fact_depth_unexplained_(H1alt_in>=2_families)": false,
+  "fact_share_gt0_(null_p<0.01_in>=2_families)": null
+ },
+ "H3": {
+  "google/gemma-2-9b vs mistralai/Mistral-7B-v0.1": {
+   "n_facts": 147,
+   "rho": 0.6653716174950527,
+   "kbar": [
+    7.0130718954248366,
+    5.987096774193549
+   ],
+   "G_kbar": [
+    0.777594794173802,
+    0.8666832105495567
+   ],
+   "disattenuated_approx": 0.8105081896233721
+  }
+ }
+}
