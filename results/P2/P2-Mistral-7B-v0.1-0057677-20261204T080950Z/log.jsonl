@@ -1,0 +1,2 @@
+{"event": "start", "model": "mistralai/Mistral-7B-v0.1", "dtype": "torch.float32", "device": "cuda:0", "n_facts": 300, "n_carriers": 3, "n_layers": 32, "utc": "2026-12-04T08:09:57+00:00"}
+{"event": "chunk", "chunk": 0, "of": 30, "rows": 9600, "s": 32, "utc": "2026-12-04T08:10:29+00:00"}

@@ -14,3 +14,36 @@ chunk 1/2 rows 12600 t=50s  sync: rsync -a /root/depth-law/results/P2/P2-gemma-2
 chunk 2/2 rows 12600 t=100s  sync: rsync -a /root/depth-law/results/P2/P2-gemma-2-9b-0057677-20261204T074433Z/ <dest>/P2-gemma-2-9b-0057677-20261204T074433Z/
 /root/depth-law/results/P2/P2-gemma-2-9b-0057677-20261204T074433Z
 [2026-12-04T07:46:20Z] pilot projection (min): all C3 52.3, all C2 38.5, C2 without Llama 38.5; remaining 73
+[2026-12-04T07:46:21Z] sync_meta ok -> /root/depth-law-sync/p2_syncdest/_session_20261204T074417Z/
+[2026-12-04T07:46:21Z] model google/gemma-2-9b carriers 3 (remaining 73 min)
+chunk 3/30 rows 12600 t=50s  sync: rsync -a /root/depth-law/results/P2/P2-gemma-2-9b-0057677-20261204T074433Z/ <dest>/P2-gemma-2-9b-0057677-20261204T074433Z/
+chunk 4/30 rows 12600 t=100s  sync: rsync -a /root/depth-law/results/P2/P2-gemma-2-9b-0057677-20261204T074433Z/ <dest>/P2-gemma-2-9b-0057677-20261204T074433Z/
+chunk 5/30 rows 12600 t=150s  sync: rsync -a /root/depth-law/results/P2/P2-gemma-2-9b-0057677-20261204T074433Z/ <dest>/P2-gemma-2-9b-0057677-20261204T074433Z/
+chunk 6/30 rows 12600 t=200s  sync: rsync -a /root/depth-law/results/P2/P2-gemma-2-9b-0057677-20261204T074433Z/ <dest>/P2-gemma-2-9b-0057677-20261204T074433Z/
+chunk 7/30 rows 12600 t=249s  sync: rsync -a /root/depth-law/results/P2/P2-gemma-2-9b-0057677-20261204T074433Z/ <dest>/P2-gemma-2-9b-0057677-20261204T074433Z/
+chunk 8/30 rows 12600 t=299s  sync: rsync -a /root/depth-law/results/P2/P2-gemma-2-9b-0057677-20261204T074433Z/ <dest>/P2-gemma-2-9b-0057677-20261204T074433Z/
+chunk 9/30 rows 12600 t=349s  sync: rsync -a /root/depth-law/results/P2/P2-gemma-2-9b-0057677-20261204T074433Z/ <dest>/P2-gemma-2-9b-0057677-20261204T074433Z/
+chunk 10/30 rows 12600 t=399s  sync: rsync -a /root/depth-law/results/P2/P2-gemma-2-9b-0057677-20261204T074433Z/ <dest>/P2-gemma-2-9b-0057677-20261204T074433Z/
+chunk 11/30 rows 12600 t=448s  sync: rsync -a /root/depth-law/results/P2/P2-gemma-2-9b-0057677-20261204T074433Z/ <dest>/P2-gemma-2-9b-0057677-20261204T074433Z/
+chunk 12/30 rows 12600 t=498s  sync: rsync -a /root/depth-law/results/P2/P2-gemma-2-9b-0057677-20261204T074433Z/ <dest>/P2-gemma-2-9b-0057677-20261204T074433Z/
+chunk 13/30 rows 12600 t=548s  sync: rsync -a /root/depth-law/results/P2/P2-gemma-2-9b-0057677-20261204T074433Z/ <dest>/P2-gemma-2-9b-0057677-20261204T074433Z/
+chunk 14/30 rows 12600 t=598s  sync: rsync -a /root/depth-law/results/P2/P2-gemma-2-9b-0057677-20261204T074433Z/ <dest>/P2-gemma-2-9b-0057677-20261204T074433Z/
+chunk 15/30 rows 12600 t=648s  sync: rsync -a /root/depth-law/results/P2/P2-gemma-2-9b-0057677-20261204T074433Z/ <dest>/P2-gemma-2-9b-0057677-20261204T074433Z/
+chunk 16/30 rows 12600 t=697s  sync: rsync -a /root/depth-law/results/P2/P2-gemma-2-9b-0057677-20261204T074433Z/ <dest>/P2-gemma-2-9b-0057677-20261204T074433Z/
+chunk 17/30 rows 12600 t=747s  sync: rsync -a /root/depth-law/results/P2/P2-gemma-2-9b-0057677-20261204T074433Z/ <dest>/P2-gemma-2-9b-0057677-20261204T074433Z/
+chunk 18/30 rows 12600 t=797s  sync: rsync -a /root/depth-law/results/P2/P2-gemma-2-9b-0057677-20261204T074433Z/ <dest>/P2-gemma-2-9b-0057677-20261204T074433Z/
+chunk 19/30 rows 12600 t=847s  sync: rsync -a /root/depth-law/results/P2/P2-gemma-2-9b-0057677-20261204T074433Z/ <dest>/P2-gemma-2-9b-0057677-20261204T074433Z/
+chunk 20/30 rows 12600 t=896s  sync: rsync -a /root/depth-law/results/P2/P2-gemma-2-9b-0057677-20261204T074433Z/ <dest>/P2-gemma-2-9b-0057677-20261204T074433Z/
+chunk 21/30 rows 12600 t=946s  sync: rsync -a /root/depth-law/results/P2/P2-gemma-2-9b-0057677-20261204T074433Z/ <dest>/P2-gemma-2-9b-0057677-20261204T074433Z/
+chunk 22/30 rows 12600 t=996s  sync: rsync -a /root/depth-law/results/P2/P2-gemma-2-9b-0057677-20261204T074433Z/ <dest>/P2-gemma-2-9b-0057677-20261204T074433Z/
+chunk 23/30 rows 12600 t=1046s  sync: rsync -a /root/depth-law/results/P2/P2-gemma-2-9b-0057677-20261204T074433Z/ <dest>/P2-gemma-2-9b-0057677-20261204T074433Z/
+chunk 24/30 rows 12600 t=1096s  sync: rsync -a /root/depth-law/results/P2/P2-gemma-2-9b-0057677-20261204T074433Z/ <dest>/P2-gemma-2-9b-0057677-20261204T074433Z/
+chunk 25/30 rows 12600 t=1146s  sync: rsync -a /root/depth-law/results/P2/P2-gemma-2-9b-0057677-20261204T074433Z/ <dest>/P2-gemma-2-9b-0057677-20261204T074433Z/
+chunk 26/30 rows 12600 t=1195s  sync: rsync -a /root/depth-law/results/P2/P2-gemma-2-9b-0057677-20261204T074433Z/ <dest>/P2-gemma-2-9b-0057677-20261204T074433Z/
+chunk 27/30 rows 12600 t=1245s  sync: rsync -a /root/depth-law/results/P2/P2-gemma-2-9b-0057677-20261204T074433Z/ <dest>/P2-gemma-2-9b-0057677-20261204T074433Z/
+chunk 28/30 rows 12600 t=1295s  sync: rsync -a /root/depth-law/results/P2/P2-gemma-2-9b-0057677-20261204T074433Z/ <dest>/P2-gemma-2-9b-0057677-20261204T074433Z/
+chunk 29/30 rows 12600 t=1345s  sync: rsync -a /root/depth-law/results/P2/P2-gemma-2-9b-0057677-20261204T074433Z/ <dest>/P2-gemma-2-9b-0057677-20261204T074433Z/
+chunk 30/30 rows 12600 t=1394s  sync: rsync -a /root/depth-law/results/P2/P2-gemma-2-9b-0057677-20261204T074433Z/ <dest>/P2-gemma-2-9b-0057677-20261204T074433Z/
+/root/depth-law/results/P2/P2-gemma-2-9b-0057677-20261204T074433Z
+done-check P2-gemma-2-9b-0057677-20261204T074433Z: ok=True completeness='complete' carriers_run=3 carriers_requested=3
+[2026-12-04T08:09:47Z] synced /root/depth-law/results/P2/P2-gemma-2-9b-0057677-20261204T074433Z -> /root/depth-law-sync/p2_syncdest

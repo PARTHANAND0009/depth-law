@@ -1,0 +1,18 @@
+{
+ "c00000.parquet": {
+  "sha256": "1660f0df94b39d7924a71fbd1c229ecdb99e3354e7a106343913f82a7df71898",
+  "ok": true
+ },
+ "b00000.parquet": {
+  "sha256": "e44482c57ae1c86addc38121f67c052cbed0ba565c575aef0c79757710b6916d",
+  "ok": true
+ },
+ "c00001.parquet": {
+  "sha256": "a401a23d400682fbfcae035a8a5971f0f576782ed645387dd94e5210df9ca866",
+  "ok": true
+ },
+ "b00001.parquet": {
+  "sha256": "9b76fa7c9332f3594a9463fddca25ac24f85210236d3c18db6299d5d1007ef57",
+  "ok": true
+ }
+}
