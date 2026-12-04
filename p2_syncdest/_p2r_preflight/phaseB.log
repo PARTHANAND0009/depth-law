@@ -91,3 +91,30 @@ done-check P2-Mistral-7B-v0.1-0057677-20261204T080950Z: ok=True completeness='co
 [2026-12-04T08:25:53Z] [+43m17s]   driver exit 0; FATAL lines 0; end line: [2026-12-04T08:25:52Z] finished after 41 min of 75; deviations pending: 1
 
 [2026-12-04T08:25:53Z] [+43m17s] ===== PHASE B STEP B9 copy-back: VM_FILES.sha256, final push, volume copy (runbook step 11)
+[2026-12-04T08:25:54Z] [+43m18s]   VM_FILES.sha256: 705 files (results/P2 results/logs deviations_pending)
+[2026-12-04T08:25:58Z] pushed 68b58e7 to p2r-gpu-session
+[2026-12-04T08:25:58Z] [+43m22s]   branch p2r-gpu-session on origin = 68b58e7
+
+[2026-12-04T08:25:58Z] [+43m22s] ===== PHASE B STEP B10 verification from a fresh clone of p2r-gpu-session (runbook step 12)
+preflight hub_observed.json: OK (no differences)
+preflight weights_observed.json: OK (no differences)
+preflight weights_observed_at_start.json: OK (no differences)
+preflight phaseA_done.json: present
+preflight phaseB_started.json: present
+preflight attention.json: present
+preflight arch_test_gemma-2-9b.txt: present
+preflight arch_test_Mistral-7B-v0.1.txt: present
+PREFLIGHT FILES ON GITHUB: OK
+1. VM_FILES.sha256: 705 files listed; 705 present with the same sha256; 0 problems
+2. session log p2_gpu_run_20261204T074417Z.log: end line: finished after 41 min of 75; deviations pending: 1
+   FATAL lines: 0
+   DEVIATION lines in log: 1; deviation files for this session: 1 ['D-P2-20261204T074417Z-1.md']
+3. model run dirs (analysis completeness rule, checksums recomputed):
+   P2-Llama-3.1-8B-ff119ca-20261124T164743Z  model=meta-llama/Llama-3.1-8B  complete, carriers=3
+   P2-Mistral-7B-v0.1-0057677-20261204T080950Z  model=mistralai/Mistral-7B-v0.1  complete, carriers=3
+   P2-OLMo-2-1124-7B-ff119ca-20261124T171447Z  model=allenai/OLMo-2-1124-7B  complete, carriers=3
+   P2-Qwen3-8B-ff119ca-20261124T163001Z  model=Qwen/Qwen3-8B  complete, carriers=3
+   P2-gemma-2-9b-0057677-20261204T074433Z  model=google/gemma-2-9b  complete, carriers=3
+   P2-pythia-1.4b-ff119ca-20261124T170401Z  model=EleutherAI/pythia-1.4b  complete, carriers=3
+   P2-pythia-2.8b-ff119ca-20261124T170739Z  model=EleutherAI/pythia-2.8b  complete, carriers=3
+SAFE TO DESTROY THE VM: YES
