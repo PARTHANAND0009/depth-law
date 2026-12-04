@@ -15,6 +15,10 @@ set -Eeuo pipefail
 cd "$(dirname "$0")/.."
 unset HF_HOME
 export MALLOC_ARENA_MAX=2
+# Set new226 (after the gating call had finished) died with pyarrow ArrowMemoryError in the frozen load_model, before
+# any output: pyarrow's default mimalloc pool reserves large address ranges. Environment only: pyarrow allocates
+# through glibc malloc instead (no value changes). Sets not finished are re-run; finished ones are skipped.
+export ARROW_DEFAULT_MEMORY_POOL=system
 PY=.venv/bin/python; L="python3 scripts/log_run.py"
 G=results/P2/P2-gemma-2-9b-0057677-20261204T074433Z
 M=results/P2/P2-Mistral-7B-v0.1-0057677-20261204T080950Z

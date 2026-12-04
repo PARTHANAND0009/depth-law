@@ -59,3 +59,13 @@ attempt 2.
   an attempt that wrote `p2_decision.json` counts."
 - Attempt 2 uses identical code, inputs and seed, and the same cap. It re-runs `check-cache --only-present` right
   before the call.
+
+## Follow-up: attempt 2 and set new226
+- **Attempt 2 of the gating call** ran 13:54:29–14:31:41Z and exited 0, writing `p2_decision.json` (ledger "P2R
+  analysis: set correct (THE single gating call)", peak RSS 791664 kB). This is the attempt that counts.
+- **Set new226 (non-gating) failed.** It started at 14:31:41Z and died in the frozen `load_model` with
+  `pyarrow.lib.ArrowMemoryError: malloc of size 4706112 failed`, before any output (ledger: exit 1, peak RSS
+  739124 kB).
+- **Fix (environment only):** pyarrow 26.0.1's default pool is mimalloc. The runner now also exports
+  `ARROW_DEFAULT_MEMORY_POOL=system`, so pyarrow allocates through glibc malloc. This changes no value.
+- **Re-run:** the runner skips the finished gating call and re-runs the unfinished sets.
