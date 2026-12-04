@@ -20,8 +20,8 @@ import subprocess
 import modal
 
 REPO = "https://github.com/PARTHANAND0009/depth-law.git"
-TOOLS_COMMIT = "TOOLS_COMMIT_PLACEHOLDER"      # commit holding the session script below (master)
-SESSION_SHA256 = "SESSION_SHA256_PLACEHOLDER"  # sha256 of scripts/p2r_modal_session.sh at TOOLS_COMMIT
+TOOLS_COMMIT = "81c3386a22775ec929631d7f22905fbd6df32b34"      # commit holding the session script below (master)
+SESSION_SHA256 = "ee9eff70fddf6f61b5ed530fcedb134b9196c6132951ed8c076d25d8bdd55a03"  # sha256 of scripts/p2r_modal_session.sh at TOOLS_COMMIT
 TAG_SHA = "005767724aa9012d1483c41ee122a715a6566cea"  # prereg-P2R: the environment is built from its requirements
 
 # Modal list prices (modal.com/pricing, read 2026-12-04): GPU RTX PRO 6000, CPU per physical core, memory per GiB.

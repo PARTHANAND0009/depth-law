@@ -37,12 +37,15 @@ phase() {  # $1 = A|B, $2 = home dir, $3 = hard_min
       DRYRUN=1 REPO_URL="$SB/origin.git" DRY_HOOKS="$BOOT" PROJECT_VENV="$REPO/.venv" MIN_FREE_GB=1 \
       bash "$REPO/scripts/p2r_modal_session.sh" "$1" )
 }
+# Each phase is a fresh container on Modal: once a phase is over, its clones are deleted (its logs are kept); this
+# test machine's disk allowance holds only about two checkouts at a time.
+slim() { rm -rf "$SB/$1/depth-law" "$SB/$1/depth-law-sync" "$SB/$1/p2r_verify"; }
 ok=1
 chk() { if eval "$2"; then echo "CHECK OK   $1"; else echo "CHECK FAIL $1"; ok=0; fi; }
 T0=$(date +%s); RUNSTART=$(date -u +%Y%m%dT%H%M%SZ)
 echo "== phase A"; phase A homeA 0; RCA=$?
 echo "== phase A exit $RCA after $(( $(date +%s) - T0 )) s"
-LOGA=$(ls "$SB"/homeA/p2r_logs/phaseA_*.log | tail -1)
+LOGA=$(ls "$SB"/homeA/p2r_logs/phaseA_*.log | tail -1); slim homeA
 if [ "$MODE" = wrongtag ]; then
   chk "phase A refused (exit 1) at the tag" '[ "$RCA" = 1 ] && grep -q "FATAL: origin.s prereg-P2R points to" "$LOGA"'
   chk "no sync branch created" '! git -C "$SB/origin.git" rev-parse -q --verify refs/heads/p2r-gpu-session > /dev/null'
@@ -59,8 +62,9 @@ EOF
   LOGB=$(ls "$SB"/homeB/p2r_logs/phaseB_*.log | tail -1)
   DL=$(for f in "$SB"/homeB/depth-law/results/logs/p2_gpu_run_*.log; do b=$(basename "$f" .log); [[ "${b#p2_gpu_run_}" > "$RUNSTART" ]] && echo "$f"; done 2> /dev/null | sort | tail -1)
   [ -n "$DL" ] && echo "== driver auto-stop subshell left to expire (stub shutdown only): $(grep -o 'auto-stop armed: [0-9]* min (pid [0-9]*)' "$DL")"
-  echo "== phase B again (must refuse)"; phase B homeB2 "$HARD" > "$SB/rerunB.txt" 2>&1; RCB2=$?
-  echo "== phase A again (must refuse)"; phase A homeA2 0 > "$SB/rerunA.txt" 2>&1; RCA2=$?
+  [ -n "$DL" ] && cp "$DL" "$SB/driver_log.txt"; DL=$SB/driver_log.txt; slim homeB
+  echo "== phase B again (must refuse)"; phase B homeB2 "$HARD" > "$SB/rerunB.txt" 2>&1; RCB2=$?; slim homeB2
+  echo "== phase A again (must refuse)"; phase A homeA2 0 > "$SB/rerunA.txt" 2>&1; RCA2=$?; slim homeA2
   chk "phase A exit 0" '[ "$RCA" = 0 ]'
   chk "tag prereg-P2R pushed to the bare repo at $TAG_SHA" '[ "$(git -C "$SB/origin.git" rev-parse prereg-P2R 2>/dev/null)" = "$TAG_SHA" ]'
   chk "frozen hashes checked in both phases (>= 18 OK lines each)" '[ "$(grep -c ": OK$" "$LOGA")" -ge 18 ] && [ "$(grep -c ": OK$" "$LOGB")" -ge 18 ]'
