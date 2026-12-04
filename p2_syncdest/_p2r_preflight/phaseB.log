@@ -51,3 +51,43 @@ torch 2.15.0+cu132 cuda 13.2 NVIDIA RTX PRO 6000 Blackwell Server Edition
 [2026-12-04T07:43:48Z] [+1m12s] ===== PHASE B STEP B8 budget, check-cache again, frozen driver (runbook step 10)
 [2026-12-04T07:43:48Z] [+1m12s]   phase B: cap allows 88.6 min (hard stop 88), 2.2 spent; driver minute budget 75 (= left - 10; BALANCE_INR=312.77 in the driver's 207.36 INR/h units)
 check-cache: OK (24 files compared)
+[2026-12-04T07:44:17Z] [+1m41s]   starting the frozen driver (console: /root/p2r_driver_console.txt); it is ended 1 min after its own budget stop
+[2026-12-04T07:44:17Z] start DRY=0 TOPUP=1 balance INR 312.77 -> minute budget 75 git=0057677 tag prereg-P2=ff119ca
+[2026-12-04T07:44:17Z] materials sha256 match prereg section 1
+[2026-12-04T07:44:17Z] auto-stop armed: 75 min (pid 657)
+huggingface_hub.errors.OfflineModeIsEnabled: Cannot reach https://huggingface.co/meta-llama/Llama-3.1-8B/resolve/main/config.json: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/opt/p2r_venv/lib/python3.12/site-packages/huggingface_hub/utils/_validators.py", line 89, in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/p2r_venv/lib/python3.12/site-packages/huggingface_hub/utils/_http.py", line 276, in _inner
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/p2r_venv/lib/python3.12/site-packages/huggingface_hub/file_download.py", line 1047, in hf_hub_download
+    return _hf_hub_download_to_cache_dir(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/p2r_venv/lib/python3.12/site-packages/huggingface_hub/file_download.py", line 1194, in _hf_hub_download_to_cache_dir
+    _raise_on_head_call_error(head_call_error, force_download, local_files_only)
+  File "/opt/p2r_venv/lib/python3.12/site-packages/huggingface_hub/file_download.py", line 1962, in _raise_on_head_call_error
+    raise LocalEntryNotFoundError(
+huggingface_hub.errors.LocalEntryNotFoundError: An error happened while trying to locate the file on the Hub and we cannot find the requested files in the local cache. Please check your connection and try again or make sure your Internet connection is on.
+[2026-12-04T07:44:25Z] pytest: 2 passed, 9 deselected in 6.25s
+chunk 1/1 rows 180 t=1s  sync: rsync -a /root/depth-law/results/P2smoke/P2smoke-pythia-70m-0057677-20261204T074427Z/ <dest>/P2smoke-pythia-70m-0057677-20261204T074427Z/
+/root/depth-law/results/P2smoke/P2smoke-pythia-70m-0057677-20261204T074427Z
+[2026-12-04T07:44:30Z] DEVIATION D-P2-20261204T074417Z-1: Llama-3.1-8B not run (Hugging Face access check for meta-llama/Llama-3.1-8B failed on the instance)
+[2026-12-04T07:44:31Z] pilot: google/gemma-2-9b, first 20 facts, 3 carriers
+[2026-12-04T07:46:20Z] pilot projection (min): all C3 52.3, all C2 38.5, C2 without Llama 38.5; remaining 73
+[2026-12-04T07:46:21Z] model google/gemma-2-9b carriers 3 (remaining 73 min)
+done-check P2-gemma-2-9b-0057677-20261204T074433Z: ok=True completeness='complete' carriers_run=3 carriers_requested=3
+[2026-12-04T08:09:47Z] synced /root/depth-law/results/P2/P2-gemma-2-9b-0057677-20261204T074433Z -> /root/depth-law-sync/p2_syncdest
+[2026-12-04T08:09:47Z] model mistralai/Mistral-7B-v0.1 carriers 3 (remaining 50 min)
+done-check P2-Mistral-7B-v0.1-0057677-20261204T080950Z: ok=True completeness='complete' carriers_run=3 carriers_requested=3
+[2026-12-04T08:25:52Z] synced /root/depth-law/results/P2/P2-Mistral-7B-v0.1-0057677-20261204T080950Z -> /root/depth-law-sync/p2_syncdest
+[2026-12-04T08:25:52Z] finished after 41 min of 75; deviations pending: 1
+[2026-12-04T08:25:53Z] [+43m17s]   driver exit 0; FATAL lines 0; end line: [2026-12-04T08:25:52Z] finished after 41 min of 75; deviations pending: 1
+
+[2026-12-04T08:25:53Z] [+43m17s] ===== PHASE B STEP B9 copy-back: VM_FILES.sha256, final push, volume copy (runbook step 11)

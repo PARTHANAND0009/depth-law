@@ -77,3 +77,11 @@ chunk 25/30 rows 9600 t=793s  sync: rsync -a /root/depth-law/results/P2/P2-Mistr
 chunk 26/30 rows 9600 t=825s  sync: rsync -a /root/depth-law/results/P2/P2-Mistral-7B-v0.1-0057677-20261204T080950Z/ <dest>/P2-Mistral-7B-v0.1-0057677-20261204T080950Z/
 chunk 27/30 rows 9600 t=857s  sync: rsync -a /root/depth-law/results/P2/P2-Mistral-7B-v0.1-0057677-20261204T080950Z/ <dest>/P2-Mistral-7B-v0.1-0057677-20261204T080950Z/
 chunk 28/30 rows 9600 t=888s  sync: rsync -a /root/depth-law/results/P2/P2-Mistral-7B-v0.1-0057677-20261204T080950Z/ <dest>/P2-Mistral-7B-v0.1-0057677-20261204T080950Z/
+chunk 29/30 rows 9600 t=920s  sync: rsync -a /root/depth-law/results/P2/P2-Mistral-7B-v0.1-0057677-20261204T080950Z/ <dest>/P2-Mistral-7B-v0.1-0057677-20261204T080950Z/
+chunk 30/30 rows 9600 t=952s  sync: rsync -a /root/depth-law/results/P2/P2-Mistral-7B-v0.1-0057677-20261204T080950Z/ <dest>/P2-Mistral-7B-v0.1-0057677-20261204T080950Z/
+/root/depth-law/results/P2/P2-Mistral-7B-v0.1-0057677-20261204T080950Z
+done-check P2-Mistral-7B-v0.1-0057677-20261204T080950Z: ok=True completeness='complete' carriers_run=3 carriers_requested=3
+[2026-12-04T08:25:52Z] synced /root/depth-law/results/P2/P2-Mistral-7B-v0.1-0057677-20261204T080950Z -> /root/depth-law-sync/p2_syncdest
+[2026-12-04T08:25:52Z] sync_meta ok -> /root/depth-law-sync/p2_syncdest/_session_20261204T074417Z/
+[2026-12-04T08:25:52Z] finished after 41 min of 75; deviations pending: 1
+[2026-12-04T08:25:52Z] sync_meta ok -> /root/depth-law-sync/p2_syncdest/_session_20261204T074417Z/
