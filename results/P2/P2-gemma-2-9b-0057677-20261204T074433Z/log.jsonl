@@ -4,3 +4,5 @@
 {"event": "done", "n_chunks": 2, "n_facts": 20, "n_carriers": 3, "all_ok": true, "s": 100, "utc": "2026-12-04T07:46:19+00:00"}
 {"event": "start", "model": "google/gemma-2-9b", "dtype": "torch.float32", "device": "cuda:0", "n_facts": 300, "n_carriers": 3, "n_layers": 42, "utc": "2026-12-04T07:46:30+00:00"}
 {"event": "chunk", "chunk": 2, "of": 30, "rows": 12600, "s": 50, "utc": "2026-12-04T07:47:20+00:00"}
+{"event": "chunk", "chunk": 3, "of": 30, "rows": 12600, "s": 100, "utc": "2026-12-04T07:48:09+00:00"}
+{"event": "chunk", "chunk": 4, "of": 30, "rows": 12600, "s": 150, "utc": "2026-12-04T07:48:59+00:00"}
