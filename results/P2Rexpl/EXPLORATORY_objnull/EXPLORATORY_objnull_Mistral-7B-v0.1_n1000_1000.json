@@ -1,0 +1,100 @@
+{
+ "status_label": "EXPLORATORY",
+ "status": "ok",
+ "y": "D1",
+ "n_rows": 3675,
+ "n_facts": 208,
+ "n_ro": 116,
+ "n_oft": 92,
+ "nc": 3,
+ "covariates": [
+  "n_answer_tokens",
+  "n_subject_tokens",
+  "log_cooc_proxy",
+  "answer_prior"
+ ],
+ "vc": {
+  "ft": 0.00119231973780238,
+  "fc": 6.10747148253434e-05,
+  "fact": 0.000482355889405487,
+  "rt": 0.000493559210476045,
+  "ro": 0.000481264118667157,
+  "oft": 0.000996923050358807,
+  "relation": 0.000149159400529795,
+  "frame": 5.82150313099821e-05,
+  "Residual": 0.000419940081593635
+ },
+ "singular": false,
+ "warnings": [],
+ "point": {
+  "fact_share": 0.124801803770796,
+  "object_share": 0.382457080046566,
+  "ro_share": 0.124519325707523,
+  "oft_share": 0.257937754339043,
+  "wording_share": 0.451256176983132
+ },
+ "boot": {
+  "n_boot": 1000,
+  "seed": 20261121,
+  "failed_frac": {
+   "fact_share": 0,
+   "object_share": 0,
+   "ro_share": 0,
+   "oft_share": 0,
+   "wording_share": 0
+  },
+  "ci": {
+   "fact_share": [
+    0.0691891574675881,
+    0.187878053930781
+   ],
+   "object_share": [
+    0.270313046203703,
+    0.486921073132562
+   ],
+   "ro_share": [
+    9.33952407578727e-10,
+    0.306365682144996
+   ],
+   "oft_share": [
+    0.0415937665436432,
+    0.415382722971705
+   ],
+   "wording_share": [
+    0.381275815345815,
+    0.536728390192155
+   ]
+  }
+ },
+ "null": {
+  "n_sim": 1000,
+  "n_failed": 0,
+  "observed": 0.124801803770796,
+  "p": 0.000999000999000999,
+  "null_quantiles": {
+   "50%": 5.58810263298595e-08,
+   "95%": 0.0200301024835098,
+   "99%": 0.0313182165494619,
+   "100%": 0.0404180996378208
+  },
+  "null_model_vc": {
+   "ft": 0.00138408217344303,
+   "fc": 6.93251145158448e-05,
+   "rt": 0.000480235139797783,
+   "ro": 0.000778755595603136,
+   "oft": 0.000896229609221617,
+   "relation": 0.000128202968321007,
+   "frame": 6.9932703507169e-05,
+   "Residual": 0.000417506558765805
+  },
+  "null_model_singular": false
+ },
+ "seconds": {
+  "point_plus_boot": 461.731247901917,
+  "total": 792.18235373497
+ },
+ "cores": 3,
+ "model": "mistralai/Mistral-7B-v0.1",
+ "tokenizer": "mistralai/Mistral-7B-v0.1",
+ "source_csv": "results/P2Ranalysis/correct/long_Mistral-7B-v0.1_correct.csv"
+}
