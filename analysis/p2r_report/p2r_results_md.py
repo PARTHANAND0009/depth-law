@@ -228,6 +228,8 @@ def main(out):
     w("|---|---|---|---|---|---|---|")
     for s in SETS[1:]:
         p = A / s / "p2_results.json"
+        if s == "lofo":
+            continue  # separate table below (fits per dropped frame)
         if not p.exists():
             w(f"| {s} | — | MISSING (no output) | | | | |"); continue
         r = json.load(open(p))
@@ -242,6 +244,34 @@ def main(out):
                 return f"{f3(pt)} {ci(c) if c else '(point only)'}"
             w(f"| {s}{' (EXPLORATORY)' if s == 'h4' else ''} | {SHORT[m]} | ok | {mm.get('n_rows')} / {mm.get('n_facts')} | "
               f"{cell_('D1', 'icc1')} | {cell_('D1', 'diff')} | {cell_('D4', 'diff')} |")
+    w("")
+    lp = A / "lofo/p2_results.json"
+    if lp.exists():
+        lr = json.load(open(lp))
+        w("Leave-one-frame-out (`lofo`, point estimates): range over the dropped frames.")
+        w("")
+        w("| model | ICC(1) D1 min–max | ICC(1) D4 min–max | diff D1 min–max | diff D4 min–max | MoM diff D1 min–max | MoM diff D4 min–max |")
+        w("|---|---|---|---|---|---|---|")
+
+        def rng(vals):
+            v = [x for x in vals if x is not None]
+            return f"{min(v):.3f} – {max(v):.3f} (n={len(v)})" if v else "MISSING"
+        nsing = nfits = 0
+        for m in ORDER:
+            mm = lr["models"].get(m, {})
+            if mm.get("status") != "ok":
+                w(f"| {SHORT[m]} | {mm.get('status', 'MISSING')} | | | | | |"); continue
+            fits = mm["fits"]
+            pt = lambda k, y, q: fits[k][y]["point"][q] if fits[k][y].get("status") == "ok" else None  # noqa: E731
+            w(f"| {SHORT[m]} | {rng([pt(k, 'D1', 'icc1') for k in fits])} | {rng([pt(k, 'D4', 'icc1') for k in fits])} | "
+              f"{rng([pt(k, 'D1', 'diff') for k in fits])} | {rng([pt(k, 'D4', 'diff') for k in fits])} | "
+              f"{rng([mm['mom'][k]['D1'].get('diff') for k in mm['mom']])} | {rng([mm['mom'][k]['D4'].get('diff') for k in mm['mom']])} |")
+            nsing += sum(1 for k in fits for y in ("D1", "D4") if fits[k][y].get("singular"))
+            nfits += sum(1 for k in fits for y in ("D1", "D4"))
+        w("")
+        w(f"lofo fits: {nsing} singular of {nfits}.")
+    else:
+        w("`lofo`: MISSING (no output).")
     w("")
     w("## 7. EXPLORATORY: answer-identity refit (amendment section 6; `analysis/g5/g5_expl_object.R`, unchanged; point estimates)")
     if REFIT.exists():

@@ -1,0 +1,273 @@
+{
+ "set": "correct",
+ "gating": false,
+ "n_carriers_used": {
+  "P2": 3,
+  "P2R": 3
+ },
+ "per_model": {
+  "Qwen/Qwen3-8B": {
+   "family": "qwen3",
+   "status": "MISSING (insufficient data)"
+  },
+  "EleutherAI/pythia-1.4b": {
+   "family": "pythia",
+   "status": "MISSING (insufficient data)"
+  },
+  "EleutherAI/pythia-2.8b": {
+   "family": "pythia",
+   "status": "MISSING (insufficient data)"
+  },
+  "meta-llama/Llama-3.1-8B": {
+   "family": "llama31",
+   "status": "ok",
+   "inputs": {
+    "D1_fit": "ok",
+    "D4_fit": "ok",
+    "MoM_D1": "ok",
+    "MoM_D4": "ok",
+    "null": "ok"
+   },
+   "H1": true,
+   "H1_alt": false,
+   "icc1_upper_lt_0.15": false,
+   "nprime_G_D1": 8,
+   "nprime_undefined": false,
+   "G_ceiling_D1": 0.957394100164808,
+   "nprime_ge_8": true,
+   "tf_gt_resid_D1": false,
+   "null_p_D1": 0.000999000999000999,
+   "null_lt_0.01": true,
+   "icc1_D1": 0.310059445080252,
+   "icc1_D1_ci": [
+    0.242108172746966,
+    0.370098107208244
+   ],
+   "icc1_band_D1": "mixed",
+   "diff_D1": 0.339091677174355,
+   "diff_D1_ci": [
+    0.220162942668519,
+    0.474230350518952
+   ],
+   "icc1_D4": 0.282386352287512,
+   "icc1_D4_ci": [
+    0.216207638083645,
+    0.348840795305281
+   ],
+   "icc1_band_D4": "mixed",
+   "diff_D4": 0.39566806506381,
+   "diff_D4_ci": [
+    0.258852150982422,
+    0.526406345205004
+   ],
+   "mom_diff_D1": 0.3919245022810617,
+   "mom_diff_D4": 0.40599081603172993,
+   "rules_missing": []
+  },
+  "allenai/OLMo-2-1124-7B": {
+   "family": "olmo2",
+   "status": "ok",
+   "inputs": {
+    "D1_fit": "ok",
+    "D4_fit": "ok",
+    "MoM_D1": "ok",
+    "MoM_D4": "ok",
+    "null": "ok"
+   },
+   "H1": false,
+   "H1_alt": false,
+   "icc1_upper_lt_0.15": false,
+   "nprime_G_D1": 4,
+   "nprime_undefined": false,
+   "G_ceiling_D1": 0.9898779262819087,
+   "nprime_ge_8": false,
+   "tf_gt_resid_D1": false,
+   "null_p_D1": 0.000999000999000999,
+   "null_lt_0.01": true,
+   "icc1_D1": 0.421859995889419,
+   "icc1_D1_ci": [
+    0.34711706491146,
+    0.486875715205856
+   ],
+   "icc1_band_D1": "moderately fact-stable",
+   "diff_D1": 0.124114576612329,
+   "diff_D1_ci": [
+    -0.00444784357711774,
+    0.272041661921882
+   ],
+   "icc1_D4": 0.372680705953249,
+   "icc1_D4_ci": [
+    0.294780644704332,
+    0.44423352882051
+   ],
+   "icc1_band_D4": "mixed",
+   "diff_D4": 0.239188661392529,
+   "diff_D4_ci": [
+    0.0954660218569516,
+    0.396503593788696
+   ],
+   "mom_diff_D1": 0.20268576046121678,
+   "mom_diff_D4": 0.26521698774342667,
+   "rules_missing": []
+  },
+  "google/gemma-2-9b": {
+   "family": "gemma2",
+   "status": "ok",
+   "inputs": {
+    "D1_fit": "ok",
+    "D4_fit": "ok",
+    "MoM_D1": "ok",
+    "MoM_D4": "ok",
+    "null": "ok"
+   },
+   "H1": false,
+   "H1_alt": false,
+   "icc1_upper_lt_0.15": false,
+   "nprime_G_D1": 8,
+   "nprime_undefined": false,
+   "G_ceiling_D1": 0.9024700464042429,
+   "nprime_ge_8": true,
+   "tf_gt_resid_D1": false,
+   "null_p_D1": 0.000999000999000999,
+   "null_lt_0.01": true,
+   "icc1_D1": 0.408236127297131,
+   "icc1_D1_ci": [
+    0.336962656234826,
+    0.475431984139124
+   ],
+   "icc1_band_D1": "moderately fact-stable",
+   "diff_D1": 0.10383535061554,
+   "diff_D1_ci": [
+    -0.0256150461636819,
+    0.237050507494438
+   ],
+   "icc1_D4": 0.478037262033631,
+   "icc1_D4_ci": [
+    0.400153457747912,
+    0.544807634435945
+   ],
+   "icc1_band_D4": "moderately fact-stable",
+   "diff_D4": -0.0444789334632507,
+   "diff_D4_ci": [
+    -0.171462146939932,
+    0.0957855782733232
+   ],
+   "mom_diff_D1": 0.2313185366531615,
+   "mom_diff_D4": 0.08207308058058826,
+   "rules_missing": []
+  },
+  "mistralai/Mistral-7B-v0.1": {
+   "family": "mistral",
+   "status": "ok",
+   "inputs": {
+    "D1_fit": "ok",
+    "D4_fit": "ok",
+    "MoM_D1": "ok",
+    "MoM_D4": "ok",
+    "null": "ok"
+   },
+   "H1": false,
+   "H1_alt": false,
+   "icc1_upper_lt_0.15": false,
+   "nprime_G_D1": 4,
+   "nprime_undefined": false,
+   "G_ceiling_D1": 0.9874807316050701,
+   "nprime_ge_8": false,
+   "tf_gt_resid_D1": false,
+   "null_p_D1": 0.000999000999000999,
+   "null_lt_0.01": true,
+   "icc1_D1": 0.458179514467709,
+   "icc1_D1_ci": [
+    0.389151928377285,
+    0.524368519075941
+   ],
+   "icc1_band_D1": "moderately fact-stable",
+   "diff_D1": 0.0378930512722775,
+   "diff_D1_ci": [
+    -0.0911530251982521,
+    0.174838367736291
+   ],
+   "icc1_D4": 0.444542414313957,
+   "icc1_D4_ci": [
+    0.375719075793543,
+    0.515484709760175
+   ],
+   "icc1_band_D4": "moderately fact-stable",
+   "diff_D4": 0.0896440223171816,
+   "diff_D4_ci": [
+    -0.0516211501062085,
+    0.227892768531536
+   ],
+   "mom_diff_D1": 0.2273872770914413,
+   "mom_diff_D4": 0.2212224406495287,
+   "rules_missing": []
+  }
+ },
+ "families": {
+  "H1": [
+   "llama31"
+  ],
+  "H1_alt": [],
+  "included_models": [
+   "allenai/OLMo-2-1124-7B",
+   "google/gemma-2-9b",
+   "meta-llama/Llama-3.1-8B",
+   "mistralai/Mistral-7B-v0.1"
+  ],
+  "included_families": [
+   "gemma2",
+   "llama31",
+   "mistral",
+   "olmo2"
+  ]
+ },
+ "claims": {
+  "H1_holds_(>=2_families)": false,
+  "H1alt_holds_(>=2_families)": false,
+  "model_dependent_(H1_and_H1alt_both_>=2_families)": false,
+  "no_fixed_layer_(ICC1_D1_upper<0.15_in>=2_families)": false,
+  "single_prompt_poor_(H1_and_nprime>=8_in>=2_families)": false,
+  "wording_shifts_together_(H1_and_tf>resid_in>=2_families)": false,
+  "fact_depth_unexplained_(H1alt_in>=2_families)": false,
+  "fact_share_gt0_(null_p<0.01_in>=2_families)": true
+ },
+ "H3": {},
+ "note": "four-family summary (amendment A_P2R_new_families 5(b)); NOT independent: Llama-3.1 and OLMo-2 were analysed before the amendment; the replication test proper is the P2R call alone (5(a)); sentences licensed only here are reported as per-family tallies, never in the abstract or a headline (5(b))",
+ "families_per_rule": {
+  "fact_share_gt0 (null p<0.01)": [
+   "gemma2",
+   "llama31",
+   "mistral",
+   "olmo2"
+  ],
+  "H1": [
+   "llama31"
+  ],
+  "H1_alt": [],
+  "no_fixed_layer": [],
+  "single_prompt_poor (H1 and n'>=8)": [
+   "llama31"
+  ],
+  "wording_shifts_together (H1 and tf>resid)": [],
+  "fact_depth_unexplained (H1-alt)": [],
+  "included": [
+   "gemma2",
+   "llama31",
+   "mistral",
+   "olmo2"
+  ]
+ },
+ "sources": {
+  "p2_runs": [
+   "Qwen/Qwen3-8B=results/P2/P2-Qwen3-8B-ff119ca-20261124T163001Z",
+   "meta-llama/Llama-3.1-8B=results/P2/P2-Llama-3.1-8B-ff119ca-20261124T164743Z",
+   "EleutherAI/pythia-1.4b=results/P2/P2-pythia-1.4b-ff119ca-20261124T170401Z",
+   "EleutherAI/pythia-2.8b=results/P2/P2-pythia-2.8b-ff119ca-20261124T170739Z",
+   "allenai/OLMo-2-1124-7B=results/P2/P2-OLMo-2-1124-7B-ff119ca-20261124T171447Z"
+  ],
+  "p2r_runs": [
+   "google/gemma-2-9b=results/P2/P2-gemma-2-9b-0057677-20261204T074433Z",
+   "mistralai/Mistral-7B-v0.1=results/P2/P2-Mistral-7B-v0.1-0057677-20261204T080950Z"
+  ]
+ }
+}

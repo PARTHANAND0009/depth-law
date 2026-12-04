@@ -1,0 +1,33 @@
+[2026-12-04T17:52:26Z] gating done: results/P2Ranalysis/correct/p2_decision.json
+[2026-12-04T17:52:26Z] SKIP set new226 (done)
+[2026-12-04T17:52:26Z] SKIP set all (done)
+[2026-12-04T17:52:26Z] SKIP set all10 (done)
+[2026-12-04T17:52:26Z] SKIP set nomanufacturer (done)
+[2026-12-04T17:52:26Z] 3. set tcov
+{
+ "H1_holds_(>=2_families)": false,
+ "H1alt_holds_(>=2_families)": false,
+ "model_dependent_(H1_and_H1alt_both_>=2_families)": false,
+ "no_fixed_layer_(ICC1_D1_upper<0.15_in>=2_families)": false,
+ "single_prompt_poor_(H1_and_nprime>=8_in>=2_families)": false,
+ "wording_shifts_together_(H1_and_tf>resid_in>=2_families)": false,
+ "fact_depth_unexplained_(H1alt_in>=2_families)": false,
+ "fact_share_gt0_(null_p<0.01_in>=2_families)": null
+}
+log_run: P2R analysis: set tcov (non-gating sensitivity) exit 0, peak RSS 703264 kB -> results/ledger.jsonl
+[2026-12-04T18:20:45Z] 3. set lofo
+{}
+log_run: P2R analysis: set lofo (non-gating sensitivity) exit 0, peak RSS 708416 kB -> results/ledger.jsonl
+[2026-12-04T18:22:14Z] 3. set h4
+{}
+log_run: EXPLORATORY P2R analysis: set h4 (H4) exit 0, peak RSS 704616 kB -> results/ledger.jsonl
+[2026-12-04T18:22:29Z] 4. four-family summary
+wrote results/P2Ranalysis/four_family_summary.json
+log_run: P2R four-family summary (p2r_combine.py; amendment section 5(b); not independent) exit 0, peak RSS 162320 kB -> results/ledger.jsonl
+[2026-12-04T18:22:30Z] 5. EXPLORATORY answer-identity refit
+Gemma D1 done
+Gemma D4 done
+Mistral D1 done
+Mistral D4 done
+log_run: EXPLORATORY P2R answer-identity refit (g5_expl_object.R unchanged; amendment section 6; preplanned EXPLORATORY) exit 0, peak RSS 263120 kB -> results/ledger.jsonl
+[2026-12-04T18:22:46Z] P2R SECTION D DONE
