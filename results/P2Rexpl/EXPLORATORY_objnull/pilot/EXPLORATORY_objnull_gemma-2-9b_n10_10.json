@@ -1,0 +1,100 @@
+{
+ "status_label": "EXPLORATORY",
+ "status": "ok",
+ "y": "D1",
+ "n_rows": 4185,
+ "n_facts": 207,
+ "n_ro": 118,
+ "n_oft": 93,
+ "nc": 3,
+ "covariates": [
+  "n_answer_tokens",
+  "n_subject_tokens",
+  "log_cooc_proxy",
+  "answer_prior"
+ ],
+ "vc": {
+  "ft": 0.00133516361746902,
+  "fc": 0.000441296582572624,
+  "fact": 0.00082461094790191,
+  "rt": 0.000373271650058808,
+  "ro": 2.46674913901444e-05,
+  "oft": 0.000493003830457984,
+  "relation": 0.000496608094733766,
+  "frame": 3.97840260948715e-06,
+  "Residual": 0.000355838750865841
+ },
+ "singular": false,
+ "warnings": [],
+ "point": {
+  "fact_share": 0.2483462929887,
+  "object_share": 0.155905950672433,
+  "ro_share": 0.00742905494968247,
+  "oft_share": 0.14847689572275,
+  "wording_share": 0.51572391577363
+ },
+ "boot": {
+  "n_boot": 10,
+  "seed": 20261121,
+  "failed_frac": {
+   "fact_share": 0,
+   "object_share": 0,
+   "ro_share": 0,
+   "oft_share": 0,
+   "wording_share": 0
+  },
+  "ci": {
+   "fact_share": [
+    0.176018684643538,
+    0.378828059591329
+   ],
+   "object_share": [
+    0.0475576450582363,
+    0.21447120205838
+   ],
+   "ro_share": [
+    1.02728661934862e-09,
+    0.102166325802021
+   ],
+   "oft_share": [
+    0.0443805781563147,
+    0.208765305217687
+   ],
+   "wording_share": [
+    0.451789110805179,
+    0.582289645727781
+   ]
+  }
+ },
+ "null": {
+  "n_sim": 10,
+  "n_failed": 0,
+  "observed": 0.2483462929887,
+  "p": 0.0909090909090909,
+  "null_quantiles": {
+   "50%": 5.77305384621695e-10,
+   "95%": 0.00946868432682506,
+   "99%": 0.00975899218917424,
+   "100%": 0.00983156915476154
+  },
+  "null_model_vc": {
+   "ft": 0.00147472979637337,
+   "fc": 0.000578153865988568,
+   "rt": 0.000378447710628593,
+   "ro": 0.000383650701760947,
+   "oft": 0.000479766293429423,
+   "relation": 0.000378832230843988,
+   "frame": 7.94905029345962e-06,
+   "Residual": 0.000349479612024908
+  },
+  "null_model_singular": false
+ },
+ "seconds": {
+  "point_plus_boot": 10.599986076355,
+  "total": 20.9990673065186
+ },
+ "cores": 3,
+ "model": "google/gemma-2-9b",
+ "tokenizer": "google/gemma-2-9b",
+ "source_csv": "results/P2Ranalysis/correct/long_gemma-2-9b_correct.csv"
+}
