@@ -20,3 +20,7 @@
 {"event": "start", "model": "EleutherAI/pythia-2.8b", "dtype": "torch.float32", "n_facts": 508, "shard": 0, "n_shards": 1, "tuned_lens": false, "device": "cpu", "utc": "2026-12-04T07:16:55+00:00"}
 {"event": "chunk", "shard": 0, "chunk": 16, "of": 21, "s": 1310, "utc": "2026-12-04T07:38:45+00:00"}
 {"event": "start", "model": "EleutherAI/pythia-2.8b", "dtype": "torch.float32", "n_facts": 508, "shard": 0, "n_shards": 1, "tuned_lens": false, "device": "cpu", "utc": "2026-12-04T11:59:50+00:00"}
+{"event": "chunk", "shard": 0, "chunk": 17, "of": 21, "s": 1403, "utc": "2026-12-04T12:23:13+00:00"}
+{"event": "chunk", "shard": 0, "chunk": 18, "of": 21, "s": 2839, "utc": "2026-12-04T12:47:09+00:00"}
+{"event": "chunk", "shard": 0, "chunk": 19, "of": 21, "s": 4200, "utc": "2026-12-04T13:09:50+00:00"}
+{"event": "chunk", "shard": 0, "chunk": 20, "of": 21, "s": 4623, "utc": "2026-12-04T13:16:53+00:00"}
