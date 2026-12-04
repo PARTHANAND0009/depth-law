@@ -61,10 +61,10 @@ Per-model conditions, not claims; claims are in section 4.
 | MoM diff D4 (direction check) | 0.082 | 0.221 |
 | n′ for G = 0.8 (D1) [CI] (estimation only) | 8 [5.000, 15.000] | 4 [3.000, 5.000] |
 | G ceiling fact/(fact + fc/nc) (D1) | 0.902 | 0.987 |
-| (rt + frame) − (ft + e/nc), share of den (D1) [CI] | -0.318 [-0.392, -0.248] | -0.223 [-0.299, -0.145] |
+| (rt + frame) − (ft + e/nc), share of den (D1) [CI] (input to the 'wording shifts together' predicate, which also needs H1) | -0.318 [-0.392, -0.248] | -0.223 [-0.299, -0.145] |
 | fact-share null p (D1; parametric datasets) / failed refits | ≤ 0.001 (floor 1/1001) / 0 | ≤ 0.001 (floor 1/1001) / 0 |
 | singular fit D1 / D2 / D3 / D4 | False / True / False / False | False / False / False / False |
-| convergence warnings D1 / D2 / D3 / D4 (P2 section 4: reported; change no rule) | 0 / 0 / 0 / 1; D4: "Model failed to converge with max|grad| = 0.00219048 (tol = 0.002, component 1)" | 0 / 0 / 0 / 0 |
+| convergence warnings D1 / D2 / D3 / D4 (P2 section 4: reported; change no rule) | 0 / 0 / 0 / 1; D4: "Model failed to converge with max\|grad\| = 0.00219048 (tol = 0.002, component 1)" | 0 / 0 / 0 / 0 |
 | failed bootstrap refits (icc1, D1 / D4) | 0 / 0 | 0 / 0 |
 | curves with p_final = 0 / < 1e-4 (before the inclusion set) | 63 / 495 | 0 / 417 |
 
@@ -91,27 +91,40 @@ Secondary outcomes (descriptive; no hypothesis):
 
 ## 4. Replication test (amendment 5(a); a rule holds only if PASS in both Gemma-2-9B and Mistral-7B-v0.1)
 
-| rule | Gemma-2-9B | Mistral-7B-v0.1 | holds in the replication |
+| rule | Gemma-2-9B | Mistral-7B-v0.1 | shown in both models? |
 |---|---|---|---|
-| fact share > 0 | PASS | PASS | yes |
-| H1 | FAIL | FAIL | no |
-| H1-alt | FAIL | FAIL | no |
-| no fixed layer | FAIL | FAIL | no |
-| it takes N paraphrases | FAIL | FAIL | no |
-| wording shifts together | FAIL | FAIL | no |
-| fact depth unexplained | FAIL | FAIL | no |
+| fact share > 0 | shown (PASS) | shown (PASS) | yes |
+| H1 | not shown (FAIL) | not shown (FAIL) | no: not shown by the preregistered test in both |
+| H1-alt | not shown (FAIL) | not shown (FAIL) | no: not shown by the preregistered test in both |
+| no fixed layer | not shown (FAIL) | not shown (FAIL) | no: not shown by the preregistered test in both |
+| it takes N paraphrases | not shown (FAIL) | not shown (FAIL) | no: not shown by the preregistered test in both |
+| wording shifts together | not shown (FAIL) | not shown (FAIL) | no: not shown by the preregistered test in both |
+| fact depth unexplained | not shown (FAIL) | not shown (FAIL) | no: not shown by the preregistered test in both |
+
+"Not shown (FAIL)" means the preregistered test did not show the condition; it is not evidence of its absence (amendment 5(c); P2 section 6). Where an interval lies entirely on the other side of a rule's threshold, the table below says so; that is a description of the estimate, not a preregistered test.
+
+Estimates each rule reads (set `correct`; thresholds from P2 sections 5–6; descriptive):
+
+| rule | condition | Gemma-2-9B | Mistral-7B-v0.1 |
+|---|---|---|---|
+| H1 | diff CI excludes 0 (above), D1 and D4; MoM diff > 0 | D1 diff 0.104 [-0.026, 0.237] (CI includes 0), MoM 0.231; D4 diff -0.044 [-0.171, 0.096] (CI includes 0), MoM 0.082 | D1 diff 0.038 [-0.091, 0.175] (CI includes 0), MoM 0.227; D4 diff 0.090 [-0.052, 0.228] (CI includes 0), MoM 0.221 |
+| H1-alt, fact depth unexplained | ICC(1) ≥ 0.5 and lower CI ≥ 0.4, D1 and D4; MoM diff < 0 | D1 ICC(1) 0.408 [0.337, 0.475] (CI entirely below 0.5), MoM diff 0.231; D4 ICC(1) 0.478 [0.400, 0.545] (CI includes 0.5), MoM diff 0.082 | D1 ICC(1) 0.458 [0.389, 0.524] (CI includes 0.5), MoM diff 0.227; D4 ICC(1) 0.445 [0.376, 0.515] (CI includes 0.5), MoM diff 0.221 |
+| no fixed layer | ICC(1) upper CI < 0.15, D1 | 0.408 [0.337, 0.475] (CI entirely above 0.15) | 0.458 [0.389, 0.524] (CI entirely above 0.15) |
+| it takes N paraphrases | H1, and n′ defined and ≥ 8 (D1, point) | H1 FAIL; n′ 8 [5.000, 15.000] | H1 FAIL; n′ 4 [3.000, 5.000] |
+| wording shifts together | H1, and (rt + frame) − (ft + e/nc) > 0 (D1, point) | H1 FAIL; -0.318 [-0.392, -0.248] (CI entirely below 0) | H1 FAIL; -0.223 [-0.299, -0.145] (CI entirely below 0) |
 
 **Primary target ("The fact share is above zero"): Gemma-2-9B PASS, Mistral-7B-v0.1 PASS → cell R1** (amendment 5(c)). The cell's fixed sentences, verbatim from the amendment:
 - S (abstract): "A preregistered replication, on correctly answered prompts, showed a fact share above zero in both Gemma-2-9B and Mistral-7B-v0.1."
 - Lg (L2–L5): "In a preregistered replication, on correctly answered prompts, the fact share, which includes answer-token identity, was also above zero in Gemma-2-9B and Mistral-7B-v0.1."
 - Other rules PASS in both models (each adds its sentence to L3 only): none.
-- FAIL / 'no' means the preregistered test did not show the condition; it is not evidence of its absence (amendment 5(c); P2 section 6).
 - The licensed sentence comes from the same frozen test as in P2, so the caveats in `reports/p2/RESULTS.md` section 4 apply unchanged: the null's calibration, the test's power, conditioning on the covariates, and the inclusion of answer-token identity in the fact share (see section 7 here, EXPLORATORY).
 
-H3 (Gemma–Mistral agreement, from the decision file; point estimate only):
+H3 (Gemma–Mistral agreement, from the decision file; preregistered as estimation without an interval):
 
 - google/gemma-2-9b vs mistralai/Mistral-7B-v0.1: n_facts 196, rho 0.634, kbar [6.739, 5.889], disattenuated (approx.) 0.766
-- No interval for rho was preregistered in P2, and the frozen code computes none. Amendment 5(d) mentions intervals for H3; this conflict is an open human decision (`reports/gates/P2R/responses.md`). No interval is reported here.
+- No interval for rho was preregistered in P2, and the frozen code computes none. Amendment 5(d) mentions intervals for H3 but fixes no method. Human decision 2026-12-04 (ledger NOTE): point estimate in the main text; an EXPLORATORY bootstrap interval in the appendix.
+- EXPLORATORY: ledger RUN "EXPLORATORY P2R H3 rho bootstrap interval (facts, B=2000, pe…", utc_start 2026-12-04T18:48:59+00:00, exit 0.
+- EXPLORATORY (appendix only; licenses nothing): google/gemma-2-9b vs mistralai/Mistral-7B-v0.1, rho 0.634, n_facts 196, 95% interval [0.527, 0.725] (nonparametric bootstrap over common facts, percentile; B 2000, 2000 finite; seed 20261121); `results/P2Rexpl/EXPLORATORY_h3_rho_boot.json` sha256 578562131e8a03f3…; raw rho only.
 
 ## 5. Four-family summary (amendment 5(b); preregistered, NOT independent: Llama-3.1-8B and OLMo-2-1124-7B were analysed before the replication was registered)
 Ledger RUN "P2R four-family summary (p2r_combine.py;…", utc_start 2026-12-04T18:22:29+00:00, exit 0; `results/P2Ranalysis/four_family_summary.json` sha256 fc4024c5e9f1316a…
@@ -131,11 +144,11 @@ Sentences licensed only here are reported only as this tally, never in the abstr
 
 ## 6. Non-gating sensitivity sets (license nothing; amendment 5(d))
 
-| set | model | status | gating | rows / facts | ICC(1) D1 [CI] | diff D1 [CI] | diff D4 [CI] | MoM diff D1 / D4 | singular D1 / D4 | warnings D1 / D4 |
+| set | model | status | gating | rows in D1 fit / facts in set | ICC(1) D1 [CI] | diff D1 [CI] | diff D4 [CI] | MoM diff D1 / D4 | singular D1 / D4 | warnings D1 / D4 |
 |---|---|---|---|---|---|---|---|---|---|---|
 | new226 | Gemma-2-9B | ok | False | 3219 / 153 | 0.364 [0.285, 0.441] | 0.196 [0.050, 0.347] | 0.099 [-0.050, 0.259] | 0.276 / 0.163 | True / False | 0 / 0 |
 | new226 | Mistral-7B-v0.1 | ok | False | 2784 / 155 | 0.444 [0.359, 0.525] | 0.065 [-0.092, 0.232] | 0.123 [-0.045, 0.290] | 0.304 / 0.255 | False / False | 0 / 0 |
-| all | Gemma-2-9B | ok | False | 9000 / 300 | 0.392 [0.343, 0.438] | 0.122 [0.036, 0.215] | -0.027 [-0.116, 0.073] | 0.150 / -0.045 | True / False | 0 / 0 |
+| all | Gemma-2-9B | ok | False | 8937 / 300 | 0.392 [0.343, 0.438] | 0.122 [0.036, 0.215] | -0.027 [-0.116, 0.073] | 0.150 / -0.045 | True / False | 0 / 0 |
 | all | Mistral-7B-v0.1 | ok | False | 9000 / 300 | 0.449 [0.398, 0.498] | 0.024 [-0.069, 0.121] | 0.016 [-0.080, 0.120] | 0.069 / 0.026 | False / False | 0 / 1 |
 | all10 | Gemma-2-9B | ok | False | 1710 / 57 | 0.248 [0.144, 0.347] | 0.425 [0.234, 0.629] | 0.272 [0.069, 0.499] | 0.470 / 0.269 | True / True | 0 / 0 |
 | all10 | Mistral-7B-v0.1 | ok | False | 930 / 31 | 0.075 [0.004, 0.163] | 0.799 [0.628, 0.938] | 0.756 [0.566, 0.910] | 0.790 / 0.729 | True / False | 0 / 0 |
@@ -143,8 +156,8 @@ Sentences licensed only here are reported only as this tally, never in the abstr
 | nomanufacturer | Mistral-7B-v0.1 | ok | False | 3387 / 196 | 0.462 [0.388, 0.525] | 0.030 [-0.094, 0.174] | 0.105 [-0.032, 0.256] | 0.228 / 0.240 | False / False | 0 / 0 |
 | tcov | Gemma-2-9B | ok | False | 4185 / 207 | 0.411 [0.340, 0.478] | 0.098 [-0.029, 0.231] | -0.058 [-0.182, 0.081] | 0.230 / 0.074 | True / False | 0 / 0 |
 | tcov | Mistral-7B-v0.1 | ok | False | 3675 / 208 | 0.457 [0.388, 0.524] | 0.040 [-0.089, 0.174] | 0.091 [-0.049, 0.234] | 0.228 / 0.215 | False / False | 0 / 0 |
-| h4 (EXPLORATORY) | Gemma-2-9B | ok | False | 4185 / 207 | 0.408 (point only) | 0.103 (point only) | -0.059 (point only) | MISSING / MISSING | False / False | 0 / 0 |
-| h4 (EXPLORATORY) | Mistral-7B-v0.1 | ok | False | 3675 / 208 | 0.465 (point only) | 0.022 (point only) | 0.056 (point only) | MISSING / MISSING | False / False | 0 / 0 |
+| h4 (EXPLORATORY) | Gemma-2-9B | ok | False | 4185 / 207 | 0.408 (point only) | 0.103 (point only) | -0.059 (point only) | not computed (the frozen code fits no MoM for h4) | False / False | 0 / 0 |
+| h4 (EXPLORATORY) | Mistral-7B-v0.1 | ok | False | 3675 / 208 | 0.465 (point only) | 0.022 (point only) | 0.056 (point only) | not computed (the frozen code fits no MoM for h4) | False / False | 0 / 0 |
 
 Caution, `all10`: the set keeps only facts with all 10 paraphrases correct, so N is small (Gemma-2-9B 57 facts, Mistral-7B-v0.1 31 facts); its estimates are imprecise and selected on consistency. Like every set here, it licenses nothing.
 
@@ -166,24 +179,24 @@ lofo fits: 2 singular of 40; 8 convergence warnings: Gemma-2-9B drop0 D1: "unabl
 ## 7. EXPLORATORY: answer-identity refit (amendment section 6; `analysis/g5/g5_expl_object.R`, unchanged; point estimates)
 Ledger RUN "EXPLORATORY P2R answer-identity refit (g5_expl_obj…", utc_start 2026-12-04T18:22:30+00:00, exit 0; `results/P2Rexpl/EXPLORATORY_p2r_object.json` sha256 73a47766e004823e… (file status field: EXPLORATORY)
 
-| EXPLORATORY model | outcome | fit | fact share | object (relation:object) share | wording share | singular | rows / facts / objects |
-|---|---|---|---|---|---|---|---|
-| Gemma | D1 | base | 0.408 | 0 | 0.512 | False | 4185 / 207 / 118 |
-| Gemma | D1 | object | 0.246 | 0.166 | 0.509 | False | 4185 / 207 / 118 |
-| Gemma | D1 | logprob | 0.407 | 0 | 0.513 | False | 4185 / 207 / 118 |
-| Gemma | D1 | object_logprob | 0.241 | 0.168 | 0.511 | False | 4185 / 207 / 118 |
-| Gemma | D4 | base | 0.478 | 0 | 0.434 | False | 4185 / 207 / 118 |
-| Gemma | D4 | object | 0.241 | 0.244 | 0.428 | False | 4185 / 207 / 118 |
-| Gemma | D4 | logprob | 0.478 | 0 | 0.433 | False | 4185 / 207 / 118 |
-| Gemma | D4 | object_logprob | 0.242 | 0.244 | 0.428 | False | 4185 / 207 / 118 |
-| Mistral | D1 | base | 0.458 | 0 | 0.496 | False | 3675 / 208 / 116 |
-| Mistral | D1 | object | 0.125 | 0.378 | 0.455 | False | 3675 / 208 / 116 |
-| Mistral | D1 | logprob | 0.459 | 0 | 0.496 | False | 3675 / 208 / 116 |
-| Mistral | D1 | object_logprob | 0.127 | 0.376 | 0.455 | False | 3675 / 208 / 116 |
-| Mistral | D4 | base | 0.445 | 0 | 0.534 | False | 3675 / 208 / 116 |
-| Mistral | D4 | object | 0.102 | 0.376 | 0.502 | False | 3675 / 208 / 116 |
-| Mistral | D4 | logprob | 0.445 | 0 | 0.534 | False | 3675 / 208 / 116 |
-| Mistral | D4 | object_logprob | 0.117 | 0.362 | 0.502 | False | 3675 / 208 / 116 |
+| EXPLORATORY model | outcome | fit | fact share | object (relation:object) share | wording share | singular | convergence warnings | rows / facts / objects |
+|---|---|---|---|---|---|---|---|---|
+| Gemma | D1 | base | 0.408 | 0 | 0.512 | False | none | 4185 / 207 / 118 |
+| Gemma | D1 | object | 0.246 | 0.166 | 0.509 | False | none | 4185 / 207 / 118 |
+| Gemma | D1 | logprob | 0.407 | 0 | 0.513 | False | Model failed to converge with max\|grad\| = 0.00374878 (tol = 0.002, component 1) | 4185 / 207 / 118 |
+| Gemma | D1 | object_logprob | 0.241 | 0.168 | 0.511 | False | none | 4185 / 207 / 118 |
+| Gemma | D4 | base | 0.478 | 0 | 0.434 | False | Model failed to converge with max\|grad\| = 0.00219048 (tol = 0.002, component 1) | 4185 / 207 / 118 |
+| Gemma | D4 | object | 0.241 | 0.244 | 0.428 | False | none | 4185 / 207 / 118 |
+| Gemma | D4 | logprob | 0.478 | 0 | 0.433 | False | none | 4185 / 207 / 118 |
+| Gemma | D4 | object_logprob | 0.242 | 0.244 | 0.428 | False | none | 4185 / 207 / 118 |
+| Mistral | D1 | base | 0.458 | 0 | 0.496 | False | none | 3675 / 208 / 116 |
+| Mistral | D1 | object | 0.125 | 0.378 | 0.455 | False | none | 3675 / 208 / 116 |
+| Mistral | D1 | logprob | 0.459 | 0 | 0.496 | False | none | 3675 / 208 / 116 |
+| Mistral | D1 | object_logprob | 0.127 | 0.376 | 0.455 | False | none | 3675 / 208 / 116 |
+| Mistral | D4 | base | 0.445 | 0 | 0.534 | False | none | 3675 / 208 / 116 |
+| Mistral | D4 | object | 0.102 | 0.376 | 0.502 | False | none | 3675 / 208 / 116 |
+| Mistral | D4 | logprob | 0.445 | 0 | 0.534 | False | none | 3675 / 208 / 116 |
+| Mistral | D4 | object_logprob | 0.117 | 0.362 | 0.502 | False | none | 3675 / 208 / 116 |
 
 ## 8. MISSING
 - none

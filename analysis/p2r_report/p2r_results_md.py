@@ -20,6 +20,7 @@ SHORT = {"google/gemma-2-9b": "Gemma-2-9B", "mistralai/Mistral-7B-v0.1": "Mistra
 AMEND = ROOT / "prereg/amendments/A_P2R_new_families.md"
 SUMMARY = A / "four_family_summary.json"
 REFIT = ROOT / "results/P2Rexpl/EXPLORATORY_p2r_object.json"
+H3BOOT = ROOT / "results/P2Rexpl/EXPLORATORY_h3_rho_boot.json"
 PREFLIGHT = ROOT / "p2_syncdest/_p2r_preflight"
 
 
@@ -54,6 +55,18 @@ def ledger():
 
 def pfm(v):
     return "MISSING" if v is None else ("PASS" if v else "FAIL")
+
+
+def shown(v):
+    """Rule-table wording (claim-auditor 2026-12-04): FAIL is 'not shown', never a statement of absence."""
+    return "MISSING" if v is None else ("shown (PASS)" if v else "not shown (FAIL)")
+
+
+def side(c, thr):
+    """Descriptive position of a 95% CI relative to a rule threshold (no test)."""
+    if not c or c[0] is None:
+        return "MISSING"
+    return ("CI entirely above " if c[0] > thr else "CI entirely below " if c[1] < thr else "CI includes ") + f"{thr:g}"
 
 
 def conj(a, b):  # amendment 5 mapping for two-predicate rules
@@ -178,7 +191,7 @@ def main(out):
         row(f"MoM diff {y} (direction check)", lambda m, y=y: f3(rc["models"][m]["mom"][y].get("diff")))
     row("n′ for G = 0.8 (D1) [CI] (estimation only)", lambda m: f"{pm[m]['nprime_G_D1'] if pm[m]['nprime_G_D1'] is not None else 'undefined'} {ci(F(m, 'D1')['boot']['ci']['nprime_G'])}")
     row("G ceiling fact/(fact + fc/nc) (D1)", lambda m: f3(pm[m]["G_ceiling_D1"]))
-    row("(rt + frame) − (ft + e/nc), share of den (D1) [CI]", lambda m: f"{f3(F(m, 'D1')['point']['tf_minus_resid'])} {ci(F(m, 'D1')['boot']['ci']['tf_minus_resid'])}")
+    row("(rt + frame) − (ft + e/nc), share of den (D1) [CI] (input to the 'wording shifts together' predicate, which also needs H1)", lambda m: f"{f3(F(m, 'D1')['point']['tf_minus_resid'])} {ci(F(m, 'D1')['boot']['ci']['tf_minus_resid'])}")
     row("fact-share null p (D1; parametric datasets) / failed refits",
         lambda m: (f"≤ {f3(pm[m]['null_p_D1'])} (floor 1/{rc['models'][m]['null'].get('n_sim', 1000) + 1})"
                    if pm[m]["null_p_D1"] is not None and abs(pm[m]["null_p_D1"] - 1 / (rc['models'][m]['null'].get('n_sim', 1000) + 1)) < 1e-12
@@ -186,7 +199,7 @@ def main(out):
     row("singular fit D1 / D2 / D3 / D4", lambda m: " / ".join(str(F(m, y).get('singular')) for y in ("D1", "D2", "D3", "D4")))
     row("convergence warnings D1 / D2 / D3 / D4 (P2 section 4: reported; change no rule)",
         lambda m: " / ".join(str(nwarn(F(m, y))) for y in ("D1", "D2", "D3", "D4"))
-        + "".join(f"; {y}: \"{x}\"" for y in ("D1", "D2", "D3", "D4") for x in warns(F(m, y))))
+        + "".join(f"; {y}: \"{x.replace('|', chr(92) + '|')}\"" for y in ("D1", "D2", "D3", "D4") for x in warns(F(m, y))))
     row("failed bootstrap refits (icc1, D1 / D4)", lambda m: f"{F(m, 'D1')['boot']['failed_frac']['icc1']} / {F(m, 'D4')['boot']['failed_frac']['icc1']}")
     row("curves with p_final = 0 / < 1e-4 (before the inclusion set)", lambda m: f"{rc['models'][m]['n_curves_p_final_zero']} / {rc['models'][m]['n_curves_p_final_lt_1e-4']}")
     w("")
@@ -208,11 +221,37 @@ def main(out):
     w("## 4. Replication test (amendment 5(a); a rule holds only if PASS in both Gemma-2-9B and Mistral-7B-v0.1)")
     w("")
     R = {m: rules(pm.get(m)) for m in ORDER}
-    w("| rule | " + " | ".join(SHORT[m] for m in ORDER) + " | holds in the replication |")
+    w("| rule | " + " | ".join(SHORT[m] for m in ORDER) + " | shown in both models? |")
     w("|---|" + "---|" * len(ORDER) + "---|")
     for k in RULE_ORDER:
         vals = [R[m][k] for m in ORDER]
-        w(f"| {k} | " + " | ".join(pfm(v) for v in vals) + f" | {'yes' if all(v is True for v in vals) else 'no'} |")
+        w(f"| {k} | " + " | ".join(shown(v) for v in vals)
+          + f" | {'yes' if all(v is True for v in vals) else 'no: not shown by the preregistered test in both'} |")
+    w("")
+    w("\"Not shown (FAIL)\" means the preregistered test did not show the condition; it is not evidence of its absence "
+      "(amendment 5(c); P2 section 6). Where an interval lies entirely on the other side of a rule's threshold, the "
+      "table below says so; that is a description of the estimate, not a preregistered test.")
+    w("")
+    w("Estimates each rule reads (set `correct`; thresholds from P2 sections 5–6; descriptive):")
+    w("")
+    w("| rule | condition | " + " | ".join(SHORT[m] for m in inc) + " |")
+    w("|---|---|" + "---|" * len(inc))
+    ICI = lambda m, y, q: F(m, y)["boot"]["ci"][q]  # noqa: E731
+    PT = lambda m, y, q: F(m, y)["point"][q]  # noqa: E731
+    w("| H1 | diff CI excludes 0 (above), D1 and D4; MoM diff > 0 | " + " | ".join(
+        "; ".join(f"{y} diff {f3(PT(m, y, 'diff'))} {ci(ICI(m, y, 'diff'))} ({side(ICI(m, y, 'diff'), 0)}), MoM {f3(rc['models'][m]['mom'][y].get('diff'))}"
+                  for y in ("D1", "D4")) for m in inc) + " |")
+    w("| H1-alt, fact depth unexplained | ICC(1) ≥ 0.5 and lower CI ≥ 0.4, D1 and D4; MoM diff < 0 | " + " | ".join(
+        "; ".join(f"{y} ICC(1) {f3(PT(m, y, 'icc1'))} {ci(ICI(m, y, 'icc1'))} ({side(ICI(m, y, 'icc1'), 0.5)}), MoM diff {f3(rc['models'][m]['mom'][y].get('diff'))}" for y in ("D1", "D4"))
+        for m in inc) + " |")
+    w("| no fixed layer | ICC(1) upper CI < 0.15, D1 | " + " | ".join(
+        f"{f3(PT(m, 'D1', 'icc1'))} {ci(ICI(m, 'D1', 'icc1'))} ({side(ICI(m, 'D1', 'icc1'), 0.15)})" for m in inc) + " |")
+    w("| it takes N paraphrases | H1, and n′ defined and ≥ 8 (D1, point) | " + " | ".join(
+        f"H1 {pfm(pm[m].get('H1'))}; n′ {pm[m]['nprime_G_D1'] if pm[m]['nprime_G_D1'] is not None else 'undefined'} {ci(ICI(m, 'D1', 'nprime_G'))}"
+        for m in inc) + " |")
+    w("| wording shifts together | H1, and (rt + frame) − (ft + e/nc) > 0 (D1, point) | " + " | ".join(
+        f"H1 {pfm(pm[m].get('H1'))}; {f3(PT(m, 'D1', 'tf_minus_resid'))} {ci(ICI(m, 'D1', 'tf_minus_resid'))} ({side(ICI(m, 'D1', 'tf_minus_resid'), 0)})"
+        for m in inc) + " |")
     g, mi = pfm(R[ORDER[0]]["fact share > 0"]), pfm(R[ORDER[1]]["fact share > 0"])
     cid = cell(g, mi); S, Lg = cell_sentences(cid)
     w("")
@@ -222,19 +261,28 @@ def main(out):
     w(f"- Lg (L2–L5): \"{Lg}\"")
     other = [k for k in RULE_ORDER if k != "fact share > 0" and all(R[m][k] is True for m in ORDER)]
     w(f"- Other rules PASS in both models (each adds its sentence to L3 only): {other if other else 'none'}.")
-    w("- FAIL / 'no' means the preregistered test did not show the condition; it is not evidence of its absence "
-      "(amendment 5(c); P2 section 6).")
     w("- The licensed sentence comes from the same frozen test as in P2, so the caveats in `reports/p2/RESULTS.md` "
       "section 4 apply unchanged: the null's calibration, the test's power, conditioning on the covariates, and the "
       "inclusion of answer-token identity in the fact share (see section 7 here, EXPLORATORY).")
     w("")
-    w("H3 (Gemma–Mistral agreement, from the decision file; point estimate only):")
+    w("H3 (Gemma–Mistral agreement, from the decision file; preregistered as estimation without an interval):")
     w("")
     for pair, h in dc.get("H3", {}).items():
         w(f"- {pair}: n_facts {h['n_facts']}, rho {f3(h['rho'])}, kbar {[round(x, 3) for x in h['kbar']]}, "
           f"disattenuated (approx.) {f3(h['disattenuated_approx'])}")
-    w("- No interval for rho was preregistered in P2, and the frozen code computes none. Amendment 5(d) mentions intervals "
-      "for H3; this conflict is an open human decision (`reports/gates/P2R/responses.md`). No interval is reported here.")
+    w("- No interval for rho was preregistered in P2, and the frozen code computes none. Amendment 5(d) mentions "
+      "intervals for H3 but fixes no method. Human decision 2026-12-04 (ledger NOTE): point estimate in the main text; "
+      "an EXPLORATORY bootstrap interval in the appendix.")
+    if H3BOOT.exists():
+        hb = json.load(open(H3BOOT))
+        for e in led:
+            if e.get("kind") == "RUN" and str(e.get("tag", "")).startswith("EXPLORATORY") and "H3" in str(e.get("tag", "")):
+                w(f"- EXPLORATORY: ledger RUN \"{e['tag'][:60]}…\", utc_start {e['utc_start']}, exit {e.get('exit_code')}.")
+        w(f"- EXPLORATORY (appendix only; licenses nothing): {hb['pair']}, rho {f3(hb['rho'])}, n_facts {hb['n_facts']}, "
+          f"95% interval {ci(hb['ci95'])} ({hb['method']}; B {hb['B']}, {hb['n_finite']} finite; seed {hb['seed']}); "
+          f"`{H3BOOT.relative_to(ROOT)}` sha256 {sha(H3BOOT)[:16]}…; raw rho only.")
+    else:
+        w("- EXPLORATORY interval: MISSING (file not written).")
     w("")
     w("## 5. Four-family summary (amendment 5(b); preregistered, NOT independent: Llama-3.1-8B and OLMo-2-1124-7B were analysed before the replication was registered)")
     if SUMMARY.exists():
@@ -257,7 +305,7 @@ def main(out):
     w("")
     w("## 6. Non-gating sensitivity sets (license nothing; amendment 5(d))")
     w("")
-    w("| set | model | status | gating | rows / facts | ICC(1) D1 [CI] | diff D1 [CI] | diff D4 [CI] | MoM diff D1 / D4 | singular D1 / D4 | warnings D1 / D4 |")
+    w("| set | model | status | gating | rows in D1 fit / facts in set | ICC(1) D1 [CI] | diff D1 [CI] | diff D4 [CI] | MoM diff D1 / D4 | singular D1 / D4 | warnings D1 / D4 |")
     w("|---|---|---|---|---|---|---|---|---|---|---|")
     for s in SETS[1:]:
         p = A / s / "p2_results.json"
@@ -275,9 +323,10 @@ def main(out):
                 f = fits.get(y) or {}
                 pt = (f.get("point") or {}).get(q); c = ((f.get("boot") or {}).get("ci") or {}).get(q)
                 return f"{f3(pt)} {ci(c) if c else '(point only)'}"
-            w(f"| {s}{' (EXPLORATORY)' if s == 'h4' else ''} | {SHORT[m]} | ok | {r.get('gating')} | {mm.get('n_rows')} / {mm.get('n_facts')} | "
+            w(f"| {s}{' (EXPLORATORY)' if s == 'h4' else ''} | {SHORT[m]} | ok | {r.get('gating')} | {(fits.get('D1') or {}).get('n_rows', 'MISSING')} / {mm.get('n_facts')} | "
               f"{cell_('D1', 'icc1')} | {cell_('D1', 'diff')} | {cell_('D4', 'diff')} | "
-              f"{f3((mm.get('mom') or {}).get('D1', {}).get('diff'))} / {f3((mm.get('mom') or {}).get('D4', {}).get('diff'))} | "
+              + (("not computed (the frozen code fits no MoM for h4)" if s == "h4" else "MISSING: no MoM in file") if not mm.get('mom') else
+                 f"{f3(mm['mom'].get('D1', {}).get('diff'))} / {f3(mm['mom'].get('D4', {}).get('diff'))}") + " | "
               f"{(fits.get('D1') or {}).get('singular')} / {(fits.get('D4') or {}).get('singular')} | "
               f"{nwarn(fits.get('D1'))} / {nwarn(fits.get('D4'))} |")
     w("")
@@ -339,14 +388,14 @@ def main(out):
                 w(f"Ledger RUN \"{e['tag'][:50]}…\", utc_start {e['utc_start']}, exit {e.get('exit_code')}; "
                   f"`{REFIT.relative_to(ROOT)}` sha256 {sha(REFIT)[:16]}… (file status field: {rf.get('status')})")
         w("")
-        w("| EXPLORATORY model | outcome | fit | fact share | object (relation:object) share | wording share | singular | rows / facts / objects |")
-        w("|---|---|---|---|---|---|---|---|")
+        w("| EXPLORATORY model | outcome | fit | fact share | object (relation:object) share | wording share | singular | convergence warnings | rows / facts / objects |")
+        w("|---|---|---|---|---|---|---|---|---|")
         for lab, byy in rf["results"].items():
             for y, fits in byy.items():
                 for k, v in fits.items():
                     if isinstance(v, dict) and "fact_share" in v:
                         w(f"| {lab} | {y} | {k} | {f3(v['fact_share'])} | {f3(v['object_share'])} | {f3(v['wording_share'])} | "
-                          f"{v.get('singular')} | {v.get('n_rows')} / {v.get('n_facts')} / {v.get('n_objects')} |")
+                          f"{v.get('singular')} | {'; '.join(x.replace('|', '\\|') for x in warns(v)) or 'none'} | {v.get('n_rows')} / {v.get('n_facts')} / {v.get('n_objects')} |")
     else:
         w("MISSING: refit output not written.")
     w("")

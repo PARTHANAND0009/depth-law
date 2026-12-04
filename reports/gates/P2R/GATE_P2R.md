@@ -10,54 +10,77 @@
 The results enter the paper only through G6 (amendment section 7).
 
 ## Verdict (amendment 5(a); N = rows / facts in the fit)
-| rule | Gemma-2-9B (4185 / 207) | Mistral-7B-v0.1 (3675 / 208) | holds in the replication |
+| rule | Gemma-2-9B (4185 / 207) | Mistral-7B-v0.1 (3675 / 208) | shown in both models? |
 |---|---|---|---|
-| fact share > 0 (primary target) | PASS (null p ≤ 1/1001) | PASS (null p ≤ 1/1001) | **yes → cell R1** |
-| H1 | FAIL | FAIL | no |
-| H1-alt | FAIL | FAIL | no |
-| no fixed layer | FAIL | FAIL | no |
-| it takes N paraphrases | FAIL | FAIL | no |
-| wording shifts together | FAIL | FAIL | no |
-| fact depth unexplained | FAIL | FAIL | no |
+| fact share > 0 (primary target) | shown (PASS; null p ≤ 1/1001) | shown (PASS; null p ≤ 1/1001) | **yes → cell R1** |
+| H1 | not shown (FAIL) | not shown (FAIL) | no: not shown by the preregistered test in both |
+| H1-alt | not shown (FAIL) | not shown (FAIL) | no: not shown by the preregistered test in both |
+| no fixed layer | not shown (FAIL) | not shown (FAIL) | no: not shown by the preregistered test in both |
+| it takes N paraphrases | not shown (FAIL) | not shown (FAIL) | no: not shown by the preregistered test in both |
+| wording shifts together | not shown (FAIL) | not shown (FAIL) | no: not shown by the preregistered test in both |
+| fact depth unexplained | not shown (FAIL) | not shown (FAIL) | no: not shown by the preregistered test in both |
+
+"Not shown (FAIL)" means the preregistered test did not show the condition; it is not evidence of its absence.
+Where a 95% CI lies entirely on the other side of a threshold, RESULTS.md section 4 says so (descriptive, not a test):
+- "no fixed layer": ICC(1) D1 CIs lie entirely above 0.15 in both models.
+- "wording shifts together": (rt + frame) − (ft + e/nc) CIs lie entirely below 0 in both models.
+- H1-alt: Gemma's ICC(1) D1 CI lies entirely below 0.5.
+- H1: every diff CI includes 0 (D1 and D4, both models).
 
 | per-model estimate (set `correct`, D1) | Gemma-2-9B | Mistral-7B-v0.1 |
 |---|---|---|
 | ICC(1) = fact share [95% CI] | 0.408 [0.337, 0.475] | 0.458 [0.389, 0.524] |
-| paraphrase-related share [CI] | 0.512 [0.451, 0.575] | 0.496 [0.433, 0.563] |
-| diff (wording − fact) [CI] | 0.104 [−0.026, 0.237] | 0.038 [−0.091, 0.175] |
+| paraphrase-related (wording) share [CI] | 0.512 [0.451, 0.575] | 0.496 [0.433, 0.563] |
+| diff (wording − ICC(1)) [CI] | 0.104 [−0.026, 0.237] | 0.038 [−0.091, 0.175] |
 | inclusion: facts with ≥ 2 correct paraphrases / relations | 192 / 20 | 190 / 20 |
 
-- **FAIL** means the preregistered test did not show the condition; it is not evidence of absence.
-- **Four-family summary** (not independent): fact share > 0 in 4 of 4 families. H1, and "it takes N paraphrases",
-  in Llama only (1 of 4). All other rules: 0 of 4.
+- **Four-family summary** (preregistered tally; not independent: Llama-3.1-8B and OLMo-2-1124-7B were analysed
+  before the replication was registered):
+  - fact share > 0: met in 4 of 4 families;
+  - H1 and "it takes N paraphrases": met in Llama (1 of 4);
+  - every other rule: met in 0 of 4.
+  - For the internal report only. The paper uses only the 5(b) tally form.
+- **H3** (estimation): ρ 0.634, N = 196 facts. EXPLORATORY bootstrap interval for the appendix: [0.527, 0.725]
+  (`results/P2Rexpl/EXPLORATORY_h3_rho_boot.json`; human decision 2026-12-04).
 - **EXPLORATORY answer-identity refit** (point estimates; licenses nothing): D1 fact share 0.408 → 0.246 (Gemma) and
   0.458 → 0.125 (Mistral).
 - **Source of these numbers:** `reports/p2r/RESULTS.md` sections 3–7, which cite the JSON files.
 
-## Reviews (verbatim in this folder)
+## Reviews (verbatim in this folder; responses in `responses.md`)
 | reviewer | result |
 |---|---|
 | replicator | 7 of 7 checks CONFIRMED; 197 checks, 0 FAIL |
-| stats-reviewer | no outcome-changing issue; R1 mapping correct; 7 procedural or reporting findings (responses.md) |
+| stats-reviewer | no outcome-changing issue; R1 mapping correct; 7 procedural or reporting findings |
+| claim-auditor | REVISE. No number wrong. No sentence says the paraphrase − fact contrast is absent or the shares are equal. 11 wording fixes and 2 unsupported sentences in the incident record; all addressed (RESULTS.md regenerated; errata file). |
+| skeptic | Weak accept as a procedural result. The "fact share > 0" test could hardly have failed (observed ICC 5–11× the null maximum), and answer identity carries much of the fact share. Reject if S enters the abstract without the answer-identity caveat while the object-controlled fact share is untested. |
 
-## What happened on the way (incident record `reports/p2r/INC-20261204-gating-memoryerror.md`)
+## What happened on the way (incident record `reports/p2r/INC-20261204-gating-memoryerror.md`, with errata `INC-20261204-gating-memoryerror.ERRATA.md`)
 - **Gating attempt 1** (13:17Z) died with a MemoryError before any output.
   - Fix: `MALLOC_ARENA_MAX=2`, an environment setting only.
-  - The P2 reproduction under the fix gave byte-identical R fits and identical flags. MoM floats differed by at most
-    2.51e-15 relative.
+  - The P2 reproduction under the fix gave byte-identical R fits and null files and identical flags. MoM floats
+    differed by at most 2.51e-15 relative.
   - The human authorized attempt 2.
 - **Set new226** died with ArrowMemoryError before any output. Fix: `ARROW_DEFAULT_MEMORY_POOL=system`, applied to the
-  non-gating sets only.
+  non-gating sets only (not tested for value effects).
 - **Container restart** at about 17:52Z during set `tcov`. The partial files were set aside and the set was re-run.
+  The 5 fits written before the restart are byte-identical to the re-run's (skeptic finding 5).
 
 ## Decisions for the human
-1. **Deviation record (stats-reviewer finding 1).** To install it, run:
-   `bash reports/pending_frozen_changes/P2R/APPLY_P2R_analysis_env.sh`. Or say it is not wanted.
-2. **H3 interval (finding 3).** Proposal: point estimate only, as in P2. An EXPLORATORY interval is the alternative.
-3. **Further reviews before G6, optional.** The G2 precedent for P2 results also had skeptic and claim-auditor. G6
-   requires citation-verifier, claim-auditor and replicator on the edited paper.
-4. **GO for the paper edits** of amendment 5(c), cell R1, through G6.
-   - Required steps: `make_numbers.py` entries, and a human-installed change to the frozen
-     `config/required_macros.json`.
+1. **Deviation record:** approved. The human installs it with
+   `bash reports/pending_frozen_changes/P2R/APPLY_P2R_analysis_env.sh` and replies with the commit sha. The incident
+   file it pins is unchanged.
+2. **H3 interval:** decided (point estimate in the main text; EXPLORATORY interval in the appendix).
+3. **New, from the skeptic (findings 1–2): the abstract sentence S.** Amendment 5(c) fixes S without the caveat
+   "which includes answer-token identity"; Lg has it. Options:
+   - (a) keep S verbatim, as preregistered;
+   - (b) add the caveat to S, recorded as a deviation from 5(c) (the data have been seen, so it cannot be an
+     amendment).
+   Claude does not choose; it would draft either at G6.
+4. **New, from the skeptic: an object-controlled fact-share test.** This is the frozen null and bootMer CIs, refitted
+   with `(1|relation:object)` plus a cross-relation object-first-token term, in Gemma-2-9B and Mistral-7B-v0.1.
+   - It would be EXPLORATORY: post-data and licensing nothing. It needs new R code, and its CPU time is not measured.
+   - Not started; it needs a GO.
+5. **G6 drafts** (R1 sentences, `make_numbers.py` entries, install script for the frozen
+   `config/required_macros.json`): held until the human has read both reviews, then drafted, then stop for GO.
 
-Stopped for the human's decisions above. P2R is not a gate in `gates.yaml`, so PROGRESS.md does not say "AWAITING GO P2R"; the next gate that applies is G6.
+P2R is not a gate in `gates.yaml`, so PROGRESS.md does not say "AWAITING GO P2R"; the next gate that applies is G6.
