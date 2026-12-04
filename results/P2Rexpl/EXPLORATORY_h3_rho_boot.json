@@ -1,0 +1,22 @@
+{
+ "status": "EXPLORATORY",
+ "note": "EXPLORATORY (not preregistered; human decision 2026-12-04 on amendment 5(d)): bootstrap interval for the P2R H3\ncorrelation (Gemma-2-9B vs Mistral-7B-v0.1, Spearman rho of fact-level mean D1, set `correct`).",
+ "pair": "google/gemma-2-9b vs mistralai/Mistral-7B-v0.1",
+ "n_facts": 196,
+ "rho": 0.6340264437669734,
+ "method": "nonparametric bootstrap over common facts, percentile",
+ "B": 2000,
+ "seed": 20261121,
+ "n_finite": 2000,
+ "ci95": [
+  0.5272803351674773,
+  0.7246051701257902
+ ],
+ "source": {
+  "long_csv": {
+   "google/gemma-2-9b": "results/P2Ranalysis/correct/long_gemma-2-9b_correct.csv",
+   "mistralai/Mistral-7B-v0.1": "results/P2Ranalysis/correct/long_Mistral-7B-v0.1_correct.csv"
+  },
+  "decision": "results/P2Ranalysis/correct/p2_decision.json"
+ }
+}
