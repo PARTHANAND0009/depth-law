@@ -31,3 +31,12 @@ prereg/P2_prompt_vs_fact.md: OK
 
 [2026-12-04T07:38:57Z] [+0m09s] ===== PHASE A STEP A3 sync clone, branch p2r-gpu-session, pre-session deviation note (runbook step 7)
 [2026-12-04T07:39:03Z] [+0m15s]   wrote /root/depth-law-sync/p2_syncdest/_p2r_preflight/D-P2R-20261204T073848Z-modal.md
+[2026-12-04T07:39:06Z] pushed 9acf149 to p2r-gpu-session
+[2026-12-04T07:39:06Z] [+0m18s]   deviation note pushed to p2r-gpu-session before any download
+
+[2026-12-04T07:39:06Z] [+0m18s] ===== PHASE A STEP A4 environment, Hugging Face access, check-hub (runbook step 8, first part)
+[2026-12-04T07:39:17Z] [+0m29s]   environment: python 3.12.16 torch 2.15.0+cu132 transformers 5.22.1 huggingface_hub 2.4.0
+HF token: valid
+HF access OK: google/gemma-2-9b
+HF access OK: mistralai/Mistral-7B-v0.1
+check-hub: OK (24 files compared)
