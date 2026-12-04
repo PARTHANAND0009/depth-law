@@ -1,0 +1,5 @@
+[2026-12-04T13:54:28Z] earlier gating attempt wrote nothing (empty results/P2Ranalysis/correct): repeat attempt with identical code, inputs and seed (amendment section 4)
+[2026-12-04T13:54:28Z] 1. check-cache --only-present
+check-cache: OK (9 files compared)
+log_run: P2R check-cache --only-present on the local tokenizer cache, right before the gating call (amendment section 4) exit 0, peak RSS 31044 kB -> results/ledger.jsonl
+[2026-12-04T13:54:29Z] 2. gating call (single)
