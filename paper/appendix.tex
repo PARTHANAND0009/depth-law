@@ -27,10 +27,12 @@ The \STwo plan was written after the \SOne results were known.
 \begin{itemize}
 \item \textbf{D-A0}: an amendment (``decision rules'') drafted after the \SOne results had been seen was withdrawn; everything it proposed is labelled \expl, and the frozen \SOne decision rule stands.
 \item \textbf{D-P2 (copy mechanism)}: the \STwo results were copied off the GPU instance through a repository branch instead of the planned channel; every file's sha256 was verified after the copy. No measurement or analysis changed.
-\item \textbf{D-P2R (analysis environment)}: two memory-allocator environment settings were added after the first gating call of the preregistered replication failed at the memory cap before any output; a reproduction of \STwo under the setting changed no decision. No code, input or seed changed.
+\item \textbf{D-P2R (analysis environment)}: two memory-allocator environment settings were added after the first gating call of the preregistered replication failed at the memory cap before any output; a reproduction of \STwo under the first setting changed no decision; the second, used only for non-gating sets, was not tested this way. No code, input or seed changed.
 \item \textbf{D-P2R (abstract wording)}: the replication's abstract sentence carries the clause ``which includes answer-token identity'', as its other sentences do; written after the results were seen.
-\item \textbf{D-P2R (exploratory additions)}: an object-controlled \expl analysis of the replication (method and wording fixed before it ran) and an \expl interval for the agreement estimate; neither changes a preregistered outcome.
-\item \textbf{D-P2R (layout)}: for the page limit, the replication's D4, method-of-moments, null-test and $G$-ceiling rows are in Table~\ref{tab:p2rdfour} instead of the main-text table, and two replication sentences were shortened; no number or outcome changed.
+\item \textbf{D-P2R (exploratory additions)}: an object-controlled \expl analysis of the replication (method, decision rule and its first sentence fixed before it ran; the sentence on answer-identity shares was added after the results) and an \expl interval for the agreement estimate, added after the results; neither changes a preregistered outcome.
+\item \textbf{D-P2R (layout)}: for the page limit, the replication's D4, method-of-moments, null-test and $G$-ceiling rows are in Table~\ref{tab:p2rdfour} instead of the main-text table, and two replication sentences were shortened; the \STwo sensitivity table (Table~\ref{tab:sens}) moved to the appendix; no number or outcome changed.
+\item \textbf{D-P2R (compute platform)}: the replication ran on Modal containers instead of the planned rented machine, with the frozen code and runbook steps; operational notes of that session are recorded separately. No measurement changed.
+\item Not in the paper: the secondary outcomes D2 and D3 and the per-model counts of undefined D1/D4 curves, preregistered for reporting, are in the released results files.
 \item Not run: \SOne's secondary logit-difference onset (needs a GPU; marked PENDING), and the cross-family part of \STwo's \expl H4 (MISSING).
 \end{itemize}
 

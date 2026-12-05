@@ -55,7 +55,7 @@ A preregistered replication, on correctly answered prompts, showed a fact share,
 \end{figure*}
 
 \section{Introduction}
-Layer-wise measurements of factual recall are used to say where a model processes a fact: causal tracing and activation patching locate the layers that matter \citep{meng2022rome,geva2023dissecting}, lenses read out the answer at intermediate layers \citep{belrose2023tuned,ghandeharioun2024patchscopes}, and such depths are compared across facts and models \citep{gupta2025depth,hochman2026factual}.
+Layer-wise measurements of factual recall are used to say where a model processes a fact: causal tracing and interventions on information flow locate the layers that matter \citep{meng2022rome,geva2023dissecting}, lenses read out the answer at intermediate layers \citep{belrose2023tuned,ghandeharioun2024patchscopes}, and such depths are compared across facts and models \citep{gupta2025depth,hochman2026factual}.
 In the studies we checked, these measurements are taken on one prompt per fact (\S\ref{sec:practice}).
 Such a depth is easily read as a property of the fact, but it is also a property of the prompt.
 Localisation is known to move with the phrasing of a query \citep{chen2024knowledge,benz2026knowledgedebugger}, and behaviour on the same fact varies across paraphrases and tasks \citep{elazar2021pararel,elhelo2026task}.
@@ -88,7 +88,7 @@ Prompt dependence is therefore not new; we quantify it for a readout depth, with
 \citet{hochman2026factual} find retrieval to be redundant and non-contiguous, with per-relation path lengths that differ between models (no statistic reported); \citet{agarwal2026relation} find relation information active before entity information across prompt families; \citet{rohweder2026predicting} find that linear relational decodability depends mostly on the subject's representation.
 \citet{meloux2025circuits} treat circuit discovery as statistical estimation with high variance under small input changes; we borrow reliability tools from generalizability theory \citep{brennan2001gtheory}.
 \paragraph{Frequency and knowledge.}
-Pretraining frequency predicts factual accuracy \citep{kandpal2023longtail,mallen2023popqa} and few-shot numerical reasoning \citep{razeghi2022frequencies}, and co-occurrence relates to the formation of linear relation representations \citep{merullo2025linear,hernandez2024linearity}.
+Pretraining frequency \citep{kandpal2023longtail,razeghi2022frequencies} and popularity \citep{mallen2023popqa} predict accuracy; co-occurrence relates to linear relation representations \citep{merullo2025linear} \citep[introduced by][]{hernandez2024linearity}.
 \citet{bajpai2024popular}, using Wikipedia page views as popularity, report earlier convergence of internal states for popular questions in Llama-2 and paraphrase variability that grows with popularity; our counts are exact co-occurrences in the models' corpora \citep{liu2024infinigram}, and our depth is a patched readout.
 Knowledge probing \citep{petroni2019lama} and its consistency across paraphrases \citep{elazar2021pararel} are long studied; \citet{dong2023karr} assess knowledge statistically over paraphrased prompts.
 \paragraph{Preregistration.}
@@ -398,7 +398,7 @@ In a preregistered replication, on correctly answered prompts, the fact share, w
 In the preregistered four-family summary, which is not independent of the original study because \llama{} and \olmo{} were analysed before the replication was registered, the conditions were met in the families listed in Table~\ref{tab:p2rtally}.
 In the preplanned \expl answer-identity refit, a relation $\times$ object term lowers the D1 fact share to \explPrObjFactDOneGemma{} (\GemmaTwoNineB) and \explPrObjFactDOneMistral{} (\MistralSevenB), with \explPrObjObjDOneGemma{} and \explPrObjObjDOneMistral{} attributed to the answer (point estimates).
 In an exploratory analysis that was not preregistered, adding random intercepts for the answer within each relation and for the answer's first token, the fact share on correctly answered prompts remained above zero in both \GemmaTwoNineB{} (\explPrOcFactGemma{} \ci{\explPrOcFactLoGemma}{\explPrOcFactHiGemma}, null $p\le\explPrOcNullPGemma$) and \MistralSevenB{} (\explPrOcFactMistral{} \ci{\explPrOcFactLoMistral}{\explPrOcFactHiMistral}, null $p\le\explPrOcNullPMistral$).
-In this \expl analysis answer identity takes \explPrOcObjGemma{} \ci{\explPrOcObjLoGemma}{\explPrOcObjHiGemma} (\GemmaTwoNineB) and \explPrOcObjMistral{} \ci{\explPrOcObjLoMistral}{\explPrOcObjHiMistral} (\MistralSevenB) of the within-relation variance; in \MistralSevenB{} it is the larger component (point estimates).
+In this \expl analysis answer identity takes \explPrOcObjGemma{} \ci{\explPrOcObjLoGemma}{\explPrOcObjHiGemma} (\GemmaTwoNineB) and \explPrOcObjMistral{} \ci{\explPrOcObjLoMistral}{\explPrOcObjHiMistral} (\MistralSevenB) of the within-relation variance; in \MistralSevenB{} it exceeds the remaining fact share (point estimates).
 
 \subsection{Robustness simulation (non-selecting)}
 \label{sec:robust}

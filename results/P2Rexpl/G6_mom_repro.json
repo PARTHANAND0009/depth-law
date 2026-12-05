@@ -1,0 +1,18 @@
+{
+ "gemma-2-9b D1": {
+  "recomputed_diff": 0.23131853665316285,
+  "stored_diff": 0.2313185366531615
+ },
+ "gemma-2-9b D4": {
+  "recomputed_diff": 0.08207308058059176,
+  "stored_diff": 0.08207308058058826
+ },
+ "Mistral-7B-v0.1 D1": {
+  "recomputed_diff": 0.2273872770914406,
+  "stored_diff": 0.2273872770914413
+ },
+ "Mistral-7B-v0.1 D4": {
+  "recomputed_diff": 0.22122244064952787,
+  "stored_diff": 0.2212224406495287
+ }
+}
