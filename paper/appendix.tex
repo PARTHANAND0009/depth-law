@@ -43,7 +43,7 @@ On 25 November 2026 an agent extended a generator script (\texttt{gen\_required\
 The change was additive only: every frozen entry was kept unchanged and in order, and entries for the \STwo quantities were appended; no preregistration, threshold, data file, result or ledger line changed.
 The guard was bypassed because the tool-call hook inspected command lines for frozen path names, and the command named only the script; the pre-commit check covered only the preregistration folder and the ledger.
 The agent detected the rewrite about one minute after the commit, logged it in the run ledger, did not touch the file again (a restore attempt was blocked by the hook) and disclosed it at the next human gate.
-The human author accepted the additive entries and required the guard changes below. The incident record and a one-line entry for the deviation log are written and staged; installing them in the frozen preregistration folder is a human step that is still pending at the time of writing.
+The human author accepted the additive entries and required the guard changes below. The human author installed the incident record and a one-line entry for the deviation log in the frozen preregistration folder.
 
 \subsection{Guard harness}
 The rules are enforced by layers that do not depend on how a write happens:
@@ -51,10 +51,10 @@ The rules are enforced by layers that do not depend on how a write happens:
 (ii)~a pre-commit check of every frozen path, an append-only check of the run ledger, and a check that the numbers file is the output of a logged generator run;
 (iii)~a runtime guard loaded into every Python process that refuses writes, renames and deletions of frozen paths (the incident route);
 (iv)~a before/after hash of frozen files around every logged run;
-(v)~the Linux immutable attribute on all \intNFrozenFiles{} frozen files, which also stops the superuser.
+(v)~on Linux, the immutable attribute on all \intNFrozenFiles{} frozen files, which also stops the superuser (macOS, where the final submission steps ran, has no such layer in the harness).
 Every number in the paper is a macro generated from results files by one logged script, and a checker rejects bare numbers in the text.
 Table~\ref{tab:guard} gives the guard tests, which replay the incident route at runtime, at commit and through the run wrapper.
-The tool-call hook is itself frozen: its patch (blocking scripts known to write frozen files, override attempts and removal of the immutable attribute) passes all new cases but is staged, not installed; the installed hook fails \intTestHookOldFail{} of the new cases. Installing it is pending (a human step).
+The tool-call hook is itself frozen: its patch (blocking scripts known to write frozen files, override attempts and removal of the immutable attribute) was installed by the human author, and the installed hook passes all \intTestHookOldPass{} cases.
 \begin{table}[h]
 \centering\small
 \resizebox{\columnwidth}{!}{\input{generated/guardtests}}

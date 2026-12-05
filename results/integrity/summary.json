@@ -1,6 +1,6 @@
 {
- "generated_utc": "2026-11-25T20:11:29+00:00",
- "git_head": "6bd004510190dc018b99cdc7d5384bf91a0ab0ca",
+ "generated_utc": "2026-12-05T07:37:41+00:00",
+ "git_head": "e2ec3bedac584da44d5842fe5d95464846e856fc",
  "preregistrations": [
   {
    "id": "H-R",
@@ -32,28 +32,64 @@
    "installed": true
   },
   {
-   "file": "reports/pending_frozen_changes/guard_2026-11-25/INC-2026-11-25-required-macros.md",
+   "file": "prereg/deviations/D-P2-20261204T074417Z-1.md",
+   "title": "D-P2-20261204T074417Z-1 (pending; copy to prereg/deviations/)",
+   "installed": true
+  },
+  {
+   "file": "prereg/deviations/D-P2R-20261204-S-caveat.md",
+   "title": "D-P2R-20261204-S-caveat: answer-identity caveat in the abstract sentence S (written by Claude; installed by the human)",
+   "installed": true
+  },
+  {
+   "file": "prereg/deviations/D-P2R-20261204-analysis-env.md",
+   "title": "D-P2R-20261204-analysis-env: environment settings of the P2R CPU analysis (written by Claude; installed by the human)",
+   "installed": true
+  },
+  {
+   "file": "prereg/deviations/D-P2R-20261204-session-notes.md",
+   "title": "D-P2R-20261204-session-notes (written by Claude after the session, from logs only; installed by the human)",
+   "installed": true
+  },
+  {
+   "file": "prereg/deviations/D-P2R-20261204T073848Z-modal.md",
+   "title": "D-P2R-modal (pending; pre-session; the human installs it in prereg/deviations/)",
+   "installed": true
+  },
+  {
+   "file": "prereg/deviations/D-P2R-20261205-exploratory-additions.md",
+   "title": "D-P2R-20261205-exploratory-additions: EXPLORATORY P2R text in the paper (written by Claude; installed by the human)",
+   "installed": true
+  },
+  {
+   "file": "prereg/deviations/D-P2R-20261205-layout.md",
+   "title": "D-P2R-20261205-layout: P2R table rows moved to the appendix for the page limit (written by Claude; installed by the human)",
+   "installed": true
+  },
+  {
+   "file": "prereg/deviations/INC-2026-11-25-required-macros.md",
    "title": "INC-2026-11-25-required-macros: frozen file rewritten by a script (integrity incident)",
-   "installed": false,
-   "note": "staged for the human (APPLY_guard.sh); not yet in prereg/deviations/"
+   "installed": true
   }
  ],
- "deviations_log_lines": [],
+ "deviations_log_lines": [
+  "2026-11-25T08:09:22Z | not a deviation from HR_revised.md (project integrity) | integrity incident INC-2026-11-25-required-macros: frozen config/required_macros.json rewritten (additive, +130 P2 entries) by scripts/gen_required_macros.py, committed in 21692bb; detected 08:10:29Z; accepted by the human at GO G4 | details: prereg/deviations/INC-2026-11-25-required-macros.md"
+ ],
  "ledger": {
-  "entries": 176,
-  "runs": 93,
-  "notes": 83,
-  "runs_confirmatory": 57,
-  "runs_exploratory": 36,
-  "runs_nonzero_exit": 8,
+  "entries": 287,
+  "runs": 170,
+  "notes": 117,
+  "runs_confirmatory": 92,
+  "runs_exploratory": 78,
+  "runs_nonzero_exit": 24,
   "runs_frozen_violation": 0,
   "notes_integrity_incident": [
    "INTEGRITY INCIDENT: frozen config/required_macros.json rewritten indirectly",
    "INTEGRITY INCIDENT INC-2026-11-25-required-macros: human decision ACCEPT (GO G4)"
   ],
-  "notes_s5_relaunch": 10,
+  "notes_s5_relaunch": 15,
   "first_utc": "2026-11-21T10:29:12+00:00",
-  "last_utc": "2026-11-25T20:09:52+00:00"
+  "last_utc": "2026-12-05T07:35:24+00:00"
  },
  "guard_tests": [
   {
@@ -76,14 +112,14 @@
   },
   {
    "suite": "hooks/tests/test_frozen_hook.sh on .claude/hooks/protect_frozen.py",
-   "passed": 10,
-   "failed": 15,
-   "exit": 1
+   "passed": 25,
+   "failed": 0,
+   "exit": 0
   }
  ],
  "immutable_attribute": {
-  "frozen_files": 21,
-  "all_set": true
+  "frozen_files": 31,
+  "all_set": false
  },
  "worktree_frozen_clean": true,
  "check_numbers": "check_numbers: ok",
@@ -163,6 +199,12 @@
   {
    "gate": "G5",
    "agent": "claim-auditor",
+   "verdict": "PASS",
+   "sha256": "837034fc7ed00fb3e7265b9ff9459ff6bbeda55d4ac86f7a3f5955cea9a15b04"
+  },
+  {
+   "gate": "G5",
+   "agent": "claim-auditor_round1",
    "verdict": "BLOCK",
    "sha256": "55a7a16cd52f6dfe0011019bee634708c3a91fca86789c46db91951b3b148ea2"
   },
@@ -171,12 +213,6 @@
    "agent": "claim-auditor_round2",
    "verdict": "BLOCK",
    "sha256": "3b5671489b827df3d46ffb53f4a517d013854ff7ddacf866d380085b4464d85e"
-  },
-  {
-   "gate": "G5",
-   "agent": "claim-auditor_round3",
-   "verdict": "PASS",
-   "sha256": "837034fc7ed00fb3e7265b9ff9459ff6bbeda55d4ac86f7a3f5955cea9a15b04"
   },
   {
    "gate": "G5",
@@ -195,6 +231,48 @@
    "agent": "skeptic",
    "verdict": "REVISE",
    "sha256": "e2531e38aafdb70971d3056d4f161ec8b6084d40d1c8ecf790f1125b3db4389c"
+  },
+  {
+   "gate": "G6",
+   "agent": "citation-verifier",
+   "verdict": "REVISE",
+   "sha256": "1ad947f4c02d6959905bdafd21caedfef5f96c3064f86e56b10fef2ef738d7f9"
+  },
+  {
+   "gate": "G6",
+   "agent": "claim-auditor",
+   "verdict": "REVISE",
+   "sha256": "088b13814efded995f8d49c0a8ede375d567e9de90aec40779224d07bf8dea52"
+  },
+  {
+   "gate": "G6",
+   "agent": "replicator",
+   "verdict": "FAIL. 290 of 294 macros were confirmed or read correctly. Th",
+   "sha256": "b877926791e05de898e93275c122470651764ff17435994648898433b80d4ba7"
+  },
+  {
+   "gate": "P2R",
+   "agent": "claim-auditor",
+   "verdict": "REVISE",
+   "sha256": "44e5ef29f0fb91c9c150fef0966d20ce928b45b664c51bafb0ccf1743a23fa48"
+  },
+  {
+   "gate": "P2R",
+   "agent": "replicator",
+   "verdict": "per-claim (no single verdict line)",
+   "sha256": "29d284900f78ae7755e1c60ced12b2a66839b2d6a510baef11cb3fffc121248a"
+  },
+  {
+   "gate": "P2R",
+   "agent": "skeptic",
+   "verdict": "per-claim (no single verdict line)",
+   "sha256": "a5417d24eba0a9d1cedfbc51d1c410a6d5016cc8f3af589bc6c406e8d4ed0325"
+  },
+  {
+   "gate": "P2R",
+   "agent": "stats-reviewer",
+   "verdict": "per-claim (no single verdict line)",
+   "sha256": "6903ed097124f394a44c2a3b14776406b2170d8f2cd52e1834e60390631e5c37"
   },
   {
    "gate": "P2pre",
@@ -243,6 +321,48 @@
    "agent": "stats-reviewer_round3",
    "verdict": "BLOCK",
    "sha256": "1894d40392a42a6c4c693ec42112fb6e8db1c8e078227938cd513312562df32c"
+  },
+  {
+   "gate": "PREREG-R",
+   "agent": "stats-reviewer",
+   "verdict": "PASS",
+   "sha256": "c5f82631c185720ea3fafba72fccf04ae0ecdae8e574c83e305a8bdbc66cfd30"
+  },
+  {
+   "gate": "PREREG-R",
+   "agent": "stats-reviewer_round1",
+   "verdict": "REVISE",
+   "sha256": "bfb99a85b9e71f50becb2cde6904d2f91f92f218b268756966f5d23fa3b0aa47"
+  },
+  {
+   "gate": "PREREG-R",
+   "agent": "stats-reviewer_round2",
+   "verdict": "REVISE",
+   "sha256": "4f5af0b9c0b6a890c2b7dd998e1a10435b2b99e25985e4f98946dddc702a7317"
+  },
+  {
+   "gate": "PREREG-R",
+   "agent": "stats-reviewer_round3",
+   "verdict": "REVISE",
+   "sha256": "a1de3fc531f4379bbff6f31b6ace8dae9be450ae8352f11da9122f305dd501f8"
+  },
+  {
+   "gate": "PREREG-R",
+   "agent": "stats-reviewer_round4",
+   "verdict": "REVISE",
+   "sha256": "aec6dd6cc373ec1de52c08032b753c7c72437acb462d8e60dd720ef148f82c1e"
+  },
+  {
+   "gate": "PREREG-R",
+   "agent": "stats-reviewer_round5",
+   "verdict": "PASS",
+   "sha256": "eee9bdefaf1d2a6e9f993fcfbac6fa8d37c14e09234e4021512b018234e55be4"
+  },
+  {
+   "gate": "PREREG-R",
+   "agent": "stats-reviewer_round6",
+   "verdict": "REVISE",
+   "sha256": "0850b5cc118026262cfdf3fab9d478cfa9c11f0e00345e9811ad746961e6cf4c"
   }
  ]
 }

@@ -15,12 +15,19 @@ G2 & stats-reviewer & REVISE \\
 G4 & claim-auditor & REVISE \\
 G4 & novelty-scout & REVISE \\
 G5 & citation-verifier & REVISE \\
-G5 & claim-auditor & BLOCK \\
+G5 & claim-auditor & PASS \\
+G5 & claim-auditor\_round1 & BLOCK \\
 G5 & claim-auditor\_round2 & BLOCK \\
-G5 & claim-auditor\_round3 & PASS \\
 G5 & novelty-scout & REVISE \\
 G5 & reviewer-sim & Borderline Findings / likely reject from Main \\
 G5 & skeptic & REVISE \\
+G6 & citation-verifier & REVISE \\
+G6 & claim-auditor & REVISE \\
+G6 & replicator & FAIL. 290 of 294 macros were confirmed or read correctly. Th \\
+P2R & claim-auditor & REVISE \\
+P2R & replicator & per-claim \\
+P2R & skeptic & per-claim \\
+P2R & stats-reviewer & per-claim \\
 P2pre & citation-verifier & PASS \\
 P2pre & experiment-planner & per-claim \\
 PREREG & citation-verifier & PASS \\
@@ -29,5 +36,12 @@ PREREG & stats-reviewer & PASS \\
 PREREG & stats-reviewer\_round1 & REVISE \\
 PREREG & stats-reviewer\_round2 & REVISE \\
 PREREG & stats-reviewer\_round3 & BLOCK \\
+PREREG-R & stats-reviewer & PASS \\
+PREREG-R & stats-reviewer\_round1 & REVISE \\
+PREREG-R & stats-reviewer\_round2 & REVISE \\
+PREREG-R & stats-reviewer\_round3 & REVISE \\
+PREREG-R & stats-reviewer\_round4 & REVISE \\
+PREREG-R & stats-reviewer\_round5 & PASS \\
+PREREG-R & stats-reviewer\_round6 & REVISE \\
 \bottomrule
 \end{tabular}
