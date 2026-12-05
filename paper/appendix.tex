@@ -43,7 +43,7 @@ On 25 November 2026 an agent extended a generator script (\texttt{gen\_required\
 The change was additive only: every frozen entry was kept unchanged and in order, and entries for the \STwo quantities were appended; no preregistration, threshold, data file, result or ledger line changed.
 The guard was bypassed because the tool-call hook inspected command lines for frozen path names, and the command named only the script; the pre-commit check covered only the preregistration folder and the ledger.
 The agent detected the rewrite about one minute after the commit, logged it in the run ledger, did not touch the file again (a restore attempt was blocked by the hook) and disclosed it at the next human gate.
-The human author accepted the additive entries and required the guard changes below. The human author installed the incident record and a one-line entry for the deviation log in the frozen preregistration folder.
+The authors accepted the additive entries and required the guard changes below. The authors installed the incident record and a one-line entry for the deviation log in the frozen preregistration folder.
 
 \subsection{Guard harness}
 The rules are enforced by layers that do not depend on how a write happens:
@@ -54,7 +54,7 @@ The rules are enforced by layers that do not depend on how a write happens:
 (v)~on Linux, the immutable attribute on all \intNFrozenFiles{} frozen files, which also stops the superuser (macOS, where the final submission steps ran, has no such layer in the harness).
 Every number in the paper is a macro generated from results files by one logged script, and a checker rejects bare numbers in the text.
 Table~\ref{tab:guard} gives the guard tests, which replay the incident route at runtime, at commit and through the run wrapper.
-The tool-call hook is itself frozen: its patch (blocking scripts known to write frozen files, override attempts and removal of the immutable attribute) was installed by the human author, and the installed hook passes all \intTestHookOldPass{} cases.
+The tool-call hook is itself frozen: its patch (blocking scripts known to write frozen files, override attempts and removal of the immutable attribute) was installed by the authors, and the installed hook passes all \intTestHookOldPass{} cases.
 \begin{table}[h]
 \centering\small
 \resizebox{\columnwidth}{!}{\input{generated/guardtests}}
@@ -71,7 +71,7 @@ At the time of writing the ledger had \intLedgerEntries{} entries: \intLedgerRun
 At each gate, fresh-context review agents audited the results; their reports are stored verbatim and never edited, and each finding has a written response.
 Table~\ref{tab:reviews} lists every stored review with its verdict line.
 A replicator agent recomputed numbers from raw result files twice: at G1 it recomputed the \expl variance shares that preceded \STwo{} (passed; method-of-moments and REML shares differed noticeably for some components), and at G2 it refitted the \STwo point estimates with the frozen model code and checked every result-file checksum; it did not rerun the bootstrap intervals or the fact-share null, and no replicator has recomputed the \SOne results. Both passed.
-Each gate decision was made by the human author.
+Each gate decision was made by the authors.
 \begin{table}[h]
 \centering\small
 \resizebox{\columnwidth}{!}{\input{generated/reviews}}
