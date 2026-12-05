@@ -27,6 +27,10 @@ The \STwo plan was written after the \SOne results were known.
 \begin{itemize}
 \item \textbf{D-A0}: an amendment (``decision rules'') drafted after the \SOne results had been seen was withdrawn; everything it proposed is labelled \expl, and the frozen \SOne decision rule stands.
 \item \textbf{D-P2 (copy mechanism)}: the \STwo results were copied off the GPU instance through a repository branch instead of the planned channel; every file's sha256 was verified after the copy. No measurement or analysis changed.
+\item \textbf{D-P2R (analysis environment)}: two memory-allocator environment settings were added after the first gating call of the preregistered replication failed at the memory cap before any output; a reproduction of \STwo under the setting changed no decision. No code, input or seed changed.
+\item \textbf{D-P2R (abstract wording)}: the replication's abstract sentence carries the clause ``which includes answer-token identity'', as its other sentences do; written after the results were seen.
+\item \textbf{D-P2R (exploratory additions)}: an object-controlled \expl analysis of the replication (method and wording fixed before it ran) and an \expl interval for the agreement estimate; neither changes a preregistered outcome.
+\item \textbf{D-P2R (layout)}: for the page limit, the replication's D4, method-of-moments, null-test and $G$-ceiling rows are in Table~\ref{tab:p2rdfour} instead of the main-text table, and two replication sentences were shortened; no number or outcome changed.
 \item Not run: \SOne's secondary logit-difference onset (needs a GPU; marked PENDING), and the cross-family part of \STwo's \expl H4 (MISSING).
 \end{itemize}
 
@@ -93,6 +97,37 @@ Table~\ref{tab:robust}: truth A has fact share near the H1-alt boundary and trut
 
 \FloatBarrier
 \FloatBarrier
+\FloatBarrier
+\section{Preregistered replication: sensitivities}
+\label{app:p2rsens}
+\begin{table*}[h]
+\centering\small
+\setlength{\tabcolsep}{4pt} % allow-number (layout)
+\input{generated/prsens}
+\caption{Preregistered replication sensitivities (D1; non-gating; they license nothing). lo: lower bound of the difference interval. Leave one frame out: range of point estimates over the ten frames.}
+\label{tab:prsens}
+\end{table*}
+\begin{table}[h]
+\centering\small
+\setlength{\tabcolsep}{4pt} % allow-number (layout)
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lcc@{}}
+\toprule
+ & \GemmaTwoNineB & \MistralSevenB \\
+\midrule
+\ICCone, D4 & \prIccDFourGemma{} \ci{\prIccDFourLoGemma}{\prIccDFourHiGemma} & \prIccDFourMistral{} \ci{\prIccDFourLoMistral}{\prIccDFourHiMistral} \\
+paraphrase, D4 & \prWordingDFourGemma{} \ci{\prWordingDFourLoGemma}{\prWordingDFourHiGemma} & \prWordingDFourMistral{} \ci{\prWordingDFourLoMistral}{\prWordingDFourHiMistral} \\
+diff, D4 & \prDiffDFourGemma{} \ci{\prDiffDFourLoGemma}{\prDiffDFourHiGemma} & \prDiffDFourMistral{} \ci{\prDiffDFourLoMistral}{\prDiffDFourHiMistral} \\
+MoM diff D1 / D4 & \prMomDiffDOneGemma{} / \prMomDiffDFourGemma & \prMomDiffDOneMistral{} / \prMomDiffDFourMistral \\
+null $p$ (null upper pct.) & \prNullPGemma{} (\prNullNinetyNineGemma) & \prNullPMistral{} (\prNullNinetyNineMistral) \\
+$G$ ceiling & \prGCeilGemma & \prGCeilMistral \\
+\bottomrule
+\end{tabular}}
+\caption{Preregistered replication, correct cells: D4 estimates, method-of-moments differences, null test and $G$ ceiling (moved from Table~\ref{tab:p2r} for space; same fits).}
+\label{tab:p2rdfour}
+\end{table}
+\paragraph{Agreement interval (\expl).} A bootstrap over facts (\explPrHThreeB{} resamples, percentile) gives \ci{\explPrHThreeLo}{\explPrHThreeHi} for the \GemmaTwoNineB{}--\MistralSevenB{} agreement $\rho=\prHThreeRho$; no interval was preregistered for this estimate.
+
 \FloatBarrier
 \section{\SOne robustness variants}
 \label{app:hrvar}

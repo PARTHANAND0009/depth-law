@@ -14,7 +14,7 @@ cd "$(dirname "$0")/../../.."
 B=reports/pending_frozen_changes/P2R_G6/P2R_required_block.py.txt
 G=scripts/gen_required_macros.py
 J=config/required_macros.json; MD=config/required_macros.md
-for d in D-P2R-20261204-analysis-env D-P2R-20261204-S-caveat D-P2R-20261205-exploratory-additions; do
+for d in D-P2R-20261204-analysis-env D-P2R-20261204-S-caveat D-P2R-20261205-exploratory-additions D-P2R-20261205-layout; do
   [ -e "prereg/deviations/$d.md" ] || { echo "REFUSED: install prereg/deviations/$d.md first" >&2; exit 1; }
 done
 git ls-files --error-unmatch "$B" > /dev/null && git diff --quiet HEAD -- "$B" || { echo "REFUSED: commit $B first" >&2; exit 1; }
@@ -45,5 +45,5 @@ python3 scripts/log_run.py --kind NOTE --tag "HUMAN-AUTHORIZED FROZEN CHANGE: ad
   --file "$G" --file "$J" --file "$MD"
 git add "$G" "$J" "$MD" results/ledger.jsonl
 DEPTHLAW_FROZEN_OVERRIDE=1 git commit -m "human: add P2R required macros (G6)" -- "$G" "$J" "$MD" results/ledger.jsonl
-bash scripts/install_guard.sh
+bash scripts/install_guard.sh || echo "note: install_guard did not finish (chattr is Linux-only); the commit above is made"
 echo "installed: $(git rev-parse --short HEAD); push with: git push origin master"

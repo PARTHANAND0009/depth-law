@@ -411,6 +411,136 @@ if ig:
     add("intNReviews", len(ig["reviews"]), isrc)
     add("intNDeviations", len(ig["deviations"]), isrc)
 
+# ---------------------------------------------------------------- P2R (prereg/amendments/A_P2R_new_families.md; G6)
+# Preregistered replication in Gemma-2-9B and Mistral-7B-v0.1 (gating call: set correct). Prefix pr = amendment
+# A_P2R_new_families; explPr = EXPLORATORY on P2R data (amendment section 6 refit; human-decided H3 interval and
+# object-controlled test, each recorded as a deviation). Rule mapping = amendment section 5(a).
+RD = "results/P2Ranalysis"
+rres, rdec = load(f"{RD}/correct/p2_results.json"), load(f"{RD}/correct/p2_decision.json")
+PRM = {"Gemma": "google/gemma-2-9b", "Mistral": "mistralai/Mistral-7B-v0.1"}
+if rres and rdec:
+    src = f"{RD}/correct/p2_results.json + p2_decision.json (P2R set correct, gating)"
+    add("prNcUsed", int(rres["n_carriers_used"]), src); add("prNBoot", int(rres["n_boot"]), src)
+    rule_pm = {}
+    for k, mn in PRM.items():
+        m, d = rres["models"][mn], rdec["per_model"][mn]
+        add(f"prStatus{k}", "included" if m["status"] == "ok" else m["status"], src)
+        add(f"prIncFacts{k}", int(m["min_data"]["facts_with_2plus_correct"]), src)
+        add(f"prIncRel{k}", int(m["min_data"]["relations_with_such_facts"]), src)
+        f1 = m["fits"]["D1"]
+        add(f"prNRows{k}", int(m["n_rows"]), src); add(f"prNFacts{k}", int(m["n_facts"]), src)
+        add(f"prNCells{k}", int(m["mom"]["D1"]["n_cells"]), src)
+        for yk, y in Y.items():
+            f = m["fits"][y]; ci = f["boot"]["ci"]
+            add(f"prIcc{yk}{k}", f["point"]["icc1"], src); add(f"prIcc{yk}Lo{k}", ci["icc1"][0], src); add(f"prIcc{yk}Hi{k}", ci["icc1"][1], src)
+            add(f"prDiff{yk}{k}", f["point"]["diff"], src); add(f"prDiff{yk}Lo{k}", ci["diff"][0], src); add(f"prDiff{yk}Hi{k}", ci["diff"][1], src)
+            if y in ("D1", "D4"):
+                add(f"prWording{yk}{k}", f["point"]["wording"], src)
+                add(f"prWording{yk}Lo{k}", ci["wording"][0], src); add(f"prWording{yk}Hi{k}", ci["wording"][1], src)
+                add(f"prMomDiff{yk}{k}", m["mom"][y]["diff"], src)
+                add(f"prBand{yk}{k}", d[f"icc1_band_{y}"], src)
+        add(f"prNprime{k}", d["nprime_G_D1"], src)
+        add(f"prNprimeLo{k}", int(round(f1["boot"]["ci"]["nprime_G"][0])), src)
+        add(f"prNprimeHi{k}", int(round(f1["boot"]["ci"]["nprime_G"][1])), src)
+        add(f"prGCeil{k}", d["G_ceiling_D1"], src)
+        add(f"prTfResid{k}", f1["point"]["tf_minus_resid"], src)
+        add(f"prTfResidLo{k}", f1["boot"]["ci"]["tf_minus_resid"][0], src); add(f"prTfResidHi{k}", f1["boot"]["ci"]["tf_minus_resid"][1], src)
+        nl = m["null"]
+        add(f"prNullP{k}", nl["p"], src, 4); add(f"prNullNSim{k}", int(nl["n_sim"]), src); add(f"prNullFailed{k}", int(nl["n_failed"]), src)
+        add(f"prNullMax{k}", nl["null_quantiles"]["100%"], src); add(f"prNullNinetyNine{k}", nl["null_quantiles"]["99%"], src)
+        add(f"prHOne{k}", "met" if d["H1"] else "not met", src); add(f"prHOneAlt{k}", "met" if d["H1_alt"] else "not met", src)
+        conj = lambda a, b: None if a is None or b is None else bool(a and b)  # noqa: E731
+        ok = m["status"] == "ok"
+        rule_pm[k] = {"FactShare": d.get("null_lt_0.01") if ok else None, "HOne": d.get("H1") if ok else None,
+                      "HOneAlt": d.get("H1_alt") if ok else None, "NoFixedLayer": d.get("icc1_upper_lt_0.15") if ok else None,
+                      "SinglePromptPoor": conj(d.get("H1"), d.get("nprime_ge_8")) if ok else None,
+                      "WordingTogether": conj(d.get("H1"), d.get("tf_gt_resid_D1")) if ok else None,
+                      "FactUnexplained": d.get("H1_alt") if ok else None}
+        for r, v in rule_pm[k].items():  # amendment 5(a)/(c): FAIL is worded "not shown"
+            add(f"prRule{r}{k}", "MISSING" if v is None else ("shown" if v else "not shown"), src + "; amendment 5(a) mapping")
+    for r in rule_pm["Gemma"]:
+        add(f"prRepl{r}", "yes" if all(rule_pm[k][r] is True for k in PRM) else "no", src + "; holds only if shown in both (5(a))")
+    pf_ = lambda v: "MISSING" if v is None else ("PASS" if v else "FAIL")  # noqa: E731
+    cells = {("PASS", "PASS"): "R1", ("PASS", "FAIL"): "R2", ("FAIL", "PASS"): "R2", ("PASS", "MISSING"): "R3",
+             ("MISSING", "PASS"): "R3", ("FAIL", "FAIL"): "R4", ("FAIL", "MISSING"): "R5", ("MISSING", "FAIL"): "R5",
+             ("MISSING", "MISSING"): "R6"}
+    add("prCell", cells[(pf_(rule_pm["Gemma"]["FactShare"]), pf_(rule_pm["Mistral"]["FactShare"]))], src + "; amendment 5(c) outcome cell")
+    add("prNullRatioMin", min(rres["models"][mn]["null"]["observed"] / rres["models"][mn]["null"]["null_quantiles"]["100%"]
+                              for mn in PRM.values()), src + "; min over models of observed ICC(1) / null maximum", 1)
+    h3 = list(rdec["H3"].values())[0]
+    add("prHThreeN", int(h3["n_facts"]), src); add("prHThreeRho", h3["rho"], src)
+    add("prHThreeKbarGemma", h3["kbar"][0], src, 2); add("prHThreeKbarMistral", h3["kbar"][1], src, 2)
+    add("prHThreeGGemma", h3["G_kbar"][0], src); add("prHThreeGMistral", h3["G_kbar"][1], src)
+    add("prHThreeDisatt", h3["disattenuated_approx"], src)
+    hb = load("results/P2Rexpl/EXPLORATORY_h3_rho_boot.json")
+    hsrc = "EXPLORATORY (human decision 2026-12-04): results/P2Rexpl/EXPLORATORY_h3_rho_boot.json (facts bootstrap, percentile)"
+    add("explPrHThreeLo", hb["ci95"][0] if hb else None, hsrc); add("explPrHThreeHi", hb["ci95"][1] if hb else None, hsrc)
+    add("explPrHThreeB", int(hb["B"]) if hb else None, hsrc)
+    # four-family summary (amendment 5(b); not independent)
+    fs = load(f"{RD}/four_family_summary.json")
+    FAMN = {"gemma2": "\\GemmaTwoNineB{}", "mistral": "\\MistralSevenB{}", "llama31": "\\llama{}", "olmo2": "\\olmo{}"}
+    TALLY = {"fact_share_gt0 (null p<0.01)": "FactShare", "H1": "HOne", "H1_alt": "HOneAlt", "no_fixed_layer": "NoFixedLayer",
+             "single_prompt_poor (H1 and n'>=8)": "SinglePromptPoor",
+             "wording_shifts_together (H1 and tf>resid)": "WordingTogether", "fact_depth_unexplained (H1-alt)": "FactUnexplained"}
+    fsrc = f"{RD}/four_family_summary.json (amendment 5(b); not independent)"
+    if fs:
+        fr = fs["families_per_rule"]; assert set(TALLY) | {"included"} == set(fr), sorted(fr)
+        for key, nm in TALLY.items():
+            add(f"prTally{nm}K", len(fr[key]), fsrc)
+            add(f"prTally{nm}Fams", ", ".join(FAMN[x] for x in fr[key]) if fr[key] else "none", fsrc, raw=True)
+        add("prTallyIncluded", len(fr["included"]), fsrc)
+    # sensitivities (amendment 5(d); non-gating, license nothing)
+    for sk, s in SENS.items():
+        r = load(f"{RD}/{s}/p2_results.json")
+        for k, mn in PRM.items():
+            m = r["models"][mn] if r else None
+            ssrc = f"{RD}/{s}/p2_results.json (P2R sensitivity, non-gating)"
+            ok = m is not None and m.get("status") == "ok"
+            add(f"prSens{sk}NFacts{k}", int(m["n_facts"]) if ok else None, ssrc)
+            for yk, y in (("DOne", "D1"), ("DFour", "D4")):
+                f = m["fits"][y] if ok else None
+                add(f"prSens{sk}Icc{yk}{k}", f["point"]["icc1"] if f else None, ssrc)
+                add(f"prSens{sk}Diff{yk}{k}", f["point"]["diff"] if f else None, ssrc)
+                add(f"prSens{sk}Diff{yk}Lo{k}", f["boot"]["ci"]["diff"][0] if f else None, ssrc)
+    lo = load(f"{RD}/lofo/p2_results.json")
+    for k, mn in PRM.items():
+        lsrc = f"{RD}/lofo/p2_results.json (P2R sensitivity, point estimates)"
+        fits = lo["models"][mn]["fits"] if lo else {}
+        for yk, y in (("DOne", "D1"), ("DFour", "D4")):
+            for stat, nm in (("icc1", "Icc"), ("diff", "Diff")):
+                v = [fits[x][y]["point"][stat] for x in fits if fits[x][y].get("status") == "ok"]
+                add(f"prLofo{nm}{yk}Min{k}", min(v) if v else None, lsrc); add(f"prLofo{nm}{yk}Max{k}", max(v) if v else None, lsrc)
+    # EXPLORATORY: amendment section 6 answer-identity refit (analysis/g5/g5_expl_object.R on P2R data)
+    PO = load("results/P2Rexpl/EXPLORATORY_p2r_object.json")
+    posrc = "EXPLORATORY (amendment A_P2R section 6): results/P2Rexpl/EXPLORATORY_p2r_object.json (point estimates)"
+    for k in PRM:
+        for y, yn in (("D1", "DOne"), ("D4", "DFour")):
+            o = PO["results"][k][y] if PO else None
+            add(f"explPrObjFact{yn}{k}", o["object"]["fact_share"] if o else None, posrc)
+            add(f"explPrObjObj{yn}{k}", o["object"]["object_share"] if o else None, posrc)
+            add(f"explPrObjLpFact{yn}{k}", o["object_logprob"]["fact_share"] if o else None, posrc)
+            add(f"explPrLpFact{yn}{k}", o["logprob"]["fact_share"] if o else None, posrc)
+            add(f"explPrObjBase{yn}{k}", o["base"]["fact_share"] if o else None, posrc + " (base refit; equals the frozen estimate)")
+        add(f"explPrNObjects{k}", PO["results"][k]["D1"]["object"]["n_objects"] if PO else None, posrc)
+    # EXPLORATORY: object-controlled fact share with interval and null (results/P2Rexpl/INTERPRETATION.md; deviation)
+    for k, mn in PRM.items():
+        oc = load(f"results/P2Rexpl/EXPLORATORY_objnull/EXPLORATORY_objnull_{mn.split('/')[1]}_n1000_1000.json")
+        ocsrc = ("EXPLORATORY (human GO 2026-12-04; rule pre-committed in results/P2Rexpl/INTERPRETATION.md): "
+                 f"results/P2Rexpl/EXPLORATORY_objnull/EXPLORATORY_objnull_{mn.split('/')[1]}_n1000_1000.json")
+        ok = oc is not None and oc.get("status") == "ok"
+        ci = oc["boot"]["ci"] if ok else {}
+        add(f"explPrOcFact{k}", oc["point"]["fact_share"] if ok else None, ocsrc)
+        add(f"explPrOcFactLo{k}", ci["fact_share"][0] if ok else None, ocsrc); add(f"explPrOcFactHi{k}", ci["fact_share"][1] if ok else None, ocsrc)
+        add(f"explPrOcObj{k}", oc["point"]["object_share"] if ok else None, ocsrc)
+        add(f"explPrOcObjLo{k}", ci["object_share"][0] if ok else None, ocsrc); add(f"explPrOcObjHi{k}", ci["object_share"][1] if ok else None, ocsrc)
+        add(f"explPrOcRo{k}", oc["point"]["ro_share"] if ok else None, ocsrc); add(f"explPrOcOft{k}", oc["point"]["oft_share"] if ok else None, ocsrc)
+        add(f"explPrOcNullP{k}", oc["null"]["p"] if ok else None, ocsrc, 4); add(f"explPrOcNullMax{k}", oc["null"]["null_quantiles"]["100%"] if ok else None, ocsrc)
+        add(f"explPrOcNRo{k}", int(oc["n_ro"]) if ok else None, ocsrc); add(f"explPrOcNOft{k}", int(oc["n_oft"]) if ok else None, ocsrc)
+        shows = ok and ci["fact_share"][0] > 0 and oc["null"]["p"] < 0.01
+        add(f"explPrOcShows{k}", "yes" if shows else "no", ocsrc + "; INTERPRETATION.md rule: status ok, CI lower > 0 and null p < 0.01")
+        add(f"explPrOcObjLarger{k}", "yes" if ok and oc["point"]["object_share"] > oc["point"]["fact_share"] else "no",
+            ocsrc + "; point estimates: answer-identity share > fact share")
+
 # ---------------------------------------------------------------- write
 OUT.parent.mkdir(exist_ok=True)
 lines = ["% GENERATED by scripts/make_numbers.py from results files only. Never edit by hand.",

@@ -41,7 +41,7 @@ In three models from two families with exact pretraining counts, on all prompts 
 In a separate study of \llama{} and \olmo, on correctly answered prompts, the fact share is above zero; three further preregistered models had too few correct answers.
 Estimated fact-level shares, which include answer-token identity, were \ptIccRangeLo--\ptIccRangeHi{} of within-relation variance; an exploratory refit that separates answer identity lowers them to \explObjFactDOneLlama{} and \explObjFactDOneOlmo.
 Paraphrase-related shares were \ptWordingRangeLo--\ptWordingRangeHi, exceeding the fact share by the preregistered test in one model, a weak result because the test's interval condition was liberal in our simulations.
-A decision study estimates \ptNprimeOlmo{} (OLMo) and \ptNprimeLlama{} (Llama) paraphrases for a relative generalizability coefficient of \ptRuleG{} under the primary depth on correct prompts.
+A preregistered replication, on correctly answered prompts, showed a fact share, which includes answer-token identity, above zero in both \GemmaTwoNineB{} and \MistralSevenB{}.
 \end{abstract}
 
 \begin{figure*}[t]
@@ -71,7 +71,7 @@ We report two studies with frozen analysis plans, decision rules and wording rul
 Our contributions:
 \begin{itemize}
 \item An equivalence-bounded co-occurrence result: on all prompts of three models, within-relation co-occurrence changed the marginal \Rsq of depth by point estimates of at most \hrDRsqMax{} with upper bounds below \hrThrDRsqHi{} (not blind), and a preregistered test that relation identity carries a large share of depth failed in all three models.
-\item A preregistered variance decomposition of readout depth over facts and paraphrases in two families, on correct prompts: the fact share, which includes answer-token identity, is above zero (estimates \ptIccRangeLo--\ptIccRangeHi; \explObjFactDOneLlama{} and \explObjFactDOneOlmo{} under D1 once an \expl refit separates answer identity), with paraphrase-related shares of \ptWordingRangeLo--\ptWordingRangeHi.
+\item A preregistered variance decomposition of readout depth over facts and paraphrases in two families, on correct prompts: the fact share, which includes answer-token identity, is above zero (estimates \ptIccRangeLo--\ptIccRangeHi; \explObjFactDOneLlama{} and \explObjFactDOneOlmo{} under D1 once an \expl refit separates answer identity), with paraphrase-related shares of \ptWordingRangeLo--\ptWordingRangeHi. In a preregistered replication, on correctly answered prompts, the fact share, which includes answer-token identity, was also above zero in \GemmaTwoNineB{} and \MistralSevenB{}.
 \item A decision study \citep{brennan2001gtheory} estimating how many paraphrases give a generalizability coefficient of \ptRuleG, a methods note on why patching depths are conditioned on correctness, and a complete record of preregistered tests, deviations and integrity incidents.
 \end{itemize}
 
@@ -295,7 +295,7 @@ preregistered headline sentence (condition) & outcome \\
 model-dependent (H1 and H1-alt each in $\ge \ptRuleMinFamilies$ families) & \ptClaimModelDep \\
 \bottomrule
 \end{tabular}}
-\caption{\STwo headline wording rules (each condition in at least \ptRuleMinFamilies{} families) and their outcomes. Only the first sentence is licensed.}
+\caption{\STwo headline wording rules (each condition in at least \ptRuleMinFamilies{} families) and their outcomes. Only the first sentence is licensed (\llama{} and \olmo{}).}
 \label{tab:rules}
 \end{table}
 
@@ -307,7 +307,7 @@ model-dependent (H1 and H1-alt each in $\ge \ptRuleMinFamilies$ families) & \ptC
 \end{table}
 
 \paragraph{The fact share is above zero; separating answer identity lowers it.}
-This is the one headline sentence the preregistration licenses (Table~\ref{tab:rules}; null $p$ at its floor in both families, observed \ICCone{} at least \ptNullRatioMin{} times the largest null value).
+This is the one headline sentence the preregistration licenses in \llama{} and \olmo{} (Table~\ref{tab:rules}; null $p$ at its floor in both families, observed \ICCone{} at least \ptNullRatioMin{} times the largest null value).
 It was expected: the earlier exploratory decomposition had found fact shares of \ptPriorIccLo--\ptPriorIccHi, so the test works more as a check than as a discovery.
 It means that fact-level variance, which includes the identity of the answer token and anything else constant within a fact, is above zero; it does not say that facts have their own depth.
 An \expl refit that adds a relation $\times$ object term (\explNObjectsLlama{} and \explNObjectsOlmo{} distinct answers) splits the fact component: the remaining fact share is \explObjFactDOneLlama{} (\llama) and \explObjFactDOneOlmo{} (\olmo) under D1, with \explObjObjDOneLlama{} and \explObjObjDOneOlmo{} attributed to the answer (Table~\ref{tab:obj}); adding the unpatched prompt's final log-probability as a cell-level covariate changes little (\explObjLpFactDOneLlama{} and \explObjLpFactDOneOlmo{} with both terms).
@@ -315,7 +315,7 @@ Llama and OLMo also share first-token ids for the objects, so token-driven varia
 
 \paragraph{Paraphrase-related variance.}
 The paraphrase-related share was \ptWordingDOneLlama{} and \ptWordingDOneOlmo{} under D1 (\ptWordingDFourLlama{} and \ptWordingDFourOlmo{} under D4).
-H1 held in \llama{} and not in \olmo, whose D1 difference interval reaches \ptDiffDOneLoOlmo, so no family-level sentence about wording is licensed (\ptNFamiliesHOne{} of \ptNFamiliesIncluded{} families); \olmo{} passes H1 in three non-gating sensitivity sets, so its failure is narrow.
+H1 held in \llama{} and not in \olmo, whose D1 difference interval reaches \ptDiffDOneLoOlmo, so no family-level sentence about wording is licensed in \llama{} and \olmo{} (\ptNFamiliesHOne{} of \ptNFamiliesIncluded{} families); \olmo{} passes H1 in three non-gating sensitivity sets, so its failure is narrow.
 We treat the \llama{} result as weak: in our robustness simulation the single-measure interval condition passed in \ptRobDiffLoPosMin--\ptRobDiffLoPosMax{} of datasets with a true difference of zero (nominal \ptNominalOneSided) and the difference was biased upward (\S\ref{sec:robust}); \llama's lower bound of \ptDiffDOneLoLlama{} is, however, far from zero.
 H1-alt held in neither model.
 
@@ -353,6 +353,61 @@ It counts correct paraphrases, and only \explFactsGeEightLlama{} of \ptNFactsLla
 \paragraph{Sensitivities.}
 Preregistered sensitivities (non-gating) keep the D1 fact share between \ptSensIccDOneMin{} and \ptSensIccDOneMax{} across sets and models: the facts not seen before (\ptSensNewNFactsLlama{} and \ptSensNewNFactsOlmo{} facts), all cells, facts correct under all ten frames (only \ptSensAllTenNFactsLlama{} and \ptSensAllTenNFactsOlmo{} facts, which give the lowest values), without the manufacturer relation (the only relation flagged as influential in the earlier decomposition), with template covariates, and leaving out one frame at a time (Table~\ref{tab:sens}).
 
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{4pt} % allow-number (layout)
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lcc@{}}
+\toprule
+ & \GemmaTwoNineB & \MistralSevenB \\
+\midrule
+facts / cells & \prNFactsGemma{} / \prNCellsGemma & \prNFactsMistral{} / \prNCellsMistral \\
+\ICCone, D1 & \prIccDOneGemma{} \ci{\prIccDOneLoGemma}{\prIccDOneHiGemma} & \prIccDOneMistral{} \ci{\prIccDOneLoMistral}{\prIccDOneHiMistral} \\
+paraphrase, D1 & \prWordingDOneGemma{} \ci{\prWordingDOneLoGemma}{\prWordingDOneHiGemma} & \prWordingDOneMistral{} \ci{\prWordingDOneLoMistral}{\prWordingDOneHiMistral} \\
+diff, D1 & \prDiffDOneGemma{} \ci{\prDiffDOneLoGemma}{\prDiffDOneHiGemma} & \prDiffDOneMistral{} \ci{\prDiffDOneLoMistral}{\prDiffDOneHiMistral} \\
+\nprime{} for $G=\ptRuleG$ & \prNprimeGemma{} \ci{\prNprimeLoGemma}{\prNprimeHiGemma} & \prNprimeMistral{} \ci{\prNprimeLoMistral}{\prNprimeHiMistral} \\
+\midrule
+fact share above zero & \prRuleFactShareGemma & \prRuleFactShareMistral \\
+H1 / H1-alt & \prRuleHOneGemma{} / \prRuleHOneAltGemma & \prRuleHOneMistral{} / \prRuleHOneAltMistral \\
+no fixed layer & \prRuleNoFixedLayerGemma & \prRuleNoFixedLayerMistral \\
+it takes N paraphrases & \prRuleSinglePromptPoorGemma & \prRuleSinglePromptPoorMistral \\
+wording shifts together & \prRuleWordingTogetherGemma & \prRuleWordingTogetherMistral \\
+fact depth unexplained & \prRuleFactUnexplainedGemma & \prRuleFactUnexplainedMistral \\
+\midrule
+H3 agreement & \multicolumn{2}{c}{$\rho=\prHThreeRho$ over \prHThreeN{} facts (disattenuated \prHThreeDisatt)} \\ % allow-number (layout)
+\bottomrule
+\end{tabular}}
+\caption{Preregistered replication (\GemmaTwoNineB{}, \MistralSevenB{}), correct cells: shares, intervals and rule outcomes per model, as in Table~\ref{tab:p2}.}
+\label{tab:p2r}
+\end{table}
+
+\begin{table}[t]
+\centering\small
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lll@{}}
+\toprule
+condition & families meeting it & k of four \\
+\midrule
+fact share above zero (null $p<\ptRuleNullP$) & \prTallyFactShareFams & \prTallyFactShareK \\
+no fixed layer (\ICCone{} upper $<\ptRuleNoFixedHi$) & \prTallyNoFixedLayerFams & \prTallyNoFixedLayerK \\
+it takes N paraphrases (H1, \nprime{} $\ge \ptRuleNprimeMin$) & \prTallySinglePromptPoorFams & \prTallySinglePromptPoorK \\
+wording shifts together (H1, systematic $>$ residual) & \prTallyWordingTogetherFams & \prTallyWordingTogetherK \\
+fact depth unexplained (H1-alt) & \prTallyFactUnexplainedFams & \prTallyFactUnexplainedK \\
+H1 & \prTallyHOneFams & \prTallyHOneK \\
+H1-alt & \prTallyHOneAltFams & \prTallyHOneAltK \\
+\bottomrule
+\end{tabular}}
+\caption{Preregistered four-family summary (not independent: \llama{} and \olmo{} were analysed before the replication was registered): families meeting each condition.}
+\label{tab:p2rtally}
+\end{table}
+
+\paragraph{Preregistered replication.}
+In a preregistered replication, on correctly answered prompts, the fact share, which includes answer-token identity, was also above zero in \GemmaTwoNineB{} and \MistralSevenB{}.
+In the preregistered four-family summary, which is not independent of the original study because \llama{} and \olmo{} were analysed before the replication was registered, the conditions were met in the families listed in Table~\ref{tab:p2rtally}.
+In the preplanned \expl answer-identity refit, a relation $\times$ object term lowers the D1 fact share to \explPrObjFactDOneGemma{} (\GemmaTwoNineB) and \explPrObjFactDOneMistral{} (\MistralSevenB), with \explPrObjObjDOneGemma{} and \explPrObjObjDOneMistral{} attributed to the answer (point estimates).
+In an exploratory analysis that was not preregistered, adding random intercepts for the answer within each relation and for the answer's first token, the fact share on correctly answered prompts remained above zero in both \GemmaTwoNineB{} (\explPrOcFactGemma{} \ci{\explPrOcFactLoGemma}{\explPrOcFactHiGemma}, null $p\le\explPrOcNullPGemma$) and \MistralSevenB{} (\explPrOcFactMistral{} \ci{\explPrOcFactLoMistral}{\explPrOcFactHiMistral}, null $p\le\explPrOcNullPMistral$).
+In this \expl analysis answer identity takes \explPrOcObjGemma{} \ci{\explPrOcObjLoGemma}{\explPrOcObjHiGemma} (\GemmaTwoNineB) and \explPrOcObjMistral{} \ci{\explPrOcObjLoMistral}{\explPrOcObjHiMistral} (\MistralSevenB) of the within-relation variance; in \MistralSevenB{} it is the larger component (point estimates).
+
 \subsection{Robustness simulation (non-selecting)}
 \label{sec:robust}
 A preregistered simulation (\ptRobNSim{} datasets in each of eight conditions; frozen formula; D1 discretised to $L$ layers; missingness tied to late latent depth; two or three carriers; true difference zero) checked the intervals near the decision boundaries.
@@ -368,14 +423,15 @@ The three layer-wise analyses of factual recall we checked use one prompt per fa
 \citet{hochman2026factual} ``select 2,000 prompts for which the target attribute is a single token and this token is correctly predicted by the model'' (\S6). % allow-number (quotation)
 These studies average over many facts, and our results do not bear on their conclusions.
 Our estimates may bear on per-fact or per-relation readings of single-prompt depths, within the scope below.
-As an \expl estimate for our depth measure, in our two models and on correct prompts, the relative generalizability of one prompt's depth (the first point of the $G(k)$ curve) is \explGOneLlama{} (\llama) and \explGOneOlmo{} (\olmo).
-This is an estimate only: the preregistered sentence ``a single prompt is a poor estimate of a fact's depth'' is not licensed (Table~\ref{tab:rules}), and the estimate does not transfer to other measures, positions or models.
+As an \expl estimate for our depth measure, in \llama{} and \olmo{} and on correct prompts, the relative generalizability of one prompt's depth (the first point of the $G(k)$ curve) is \explGOneLlama{} (\llama) and \explGOneOlmo{} (\olmo).
+This is an estimate only: the preregistered sentence ``a single prompt is a poor estimate of a fact's depth'' is not licensed in \llama{} and \olmo{} (Table~\ref{tab:rules}), and the estimate does not transfer to other measures, positions or models.
 We therefore make no recommendation beyond reporting, for per-fact or per-relation depth comparisons, how many paraphrases were used.
 
 \section{Discussion}
 \paragraph{What the licensed sentence says.}
 In \llama{} and \olmo, on correctly answered prompts, readout depth has a fact-level part that is above zero; part of it is the identity of the answer (\expl).
 In both models the estimated paraphrase-related share is larger than the estimated fact share, with the difference confirmed by the preregistered test in one model only; under D1 the larger part of it is fact-specific, under D4 not in \olmo{} (\expl).
+In a preregistered replication, on correctly answered prompts, the fact share, which includes answer-token identity, was also above zero in \GemmaTwoNineB{} and \MistralSevenB{}.
 \paragraph{\SOne in this light.}
 The relation-level share was small on all rows pooled over templates, but up to \hrIccTemplateMax{} when a template was fitted alone; relation effects too vary with the template.
 For frequency, the exact-count result bounds explained variance given confidence, not the association: the co-occurrence slope is at most a fraction of a layer per unit of log1p co-occurrence (\expl).
@@ -386,11 +442,13 @@ Our addition is a preregistered quantification for one readout depth, with a nul
 \section{Conclusion}
 In \llama{} and \olmo, on correct prompts, the fact share of answer-readout depth is above zero; in an \expl refit, a relation $\times$ object term takes \explObjObjDOneLlama{} and \explObjObjDOneOlmo{} of the variance under D1, against frozen fact shares of \ptIccDOneLlama{} and \ptIccDOneOlmo.
 The estimated paraphrase-related share is larger, confirmed by the preregistered test in one of two models with a liberal test, and a separate study found that exact co-occurrence adds almost no explained variance given confidence.
+In a preregistered replication, on correctly answered prompts, the fact share, which includes answer-token identity, was also above zero in \GemmaTwoNineB{} and \MistralSevenB{}.
 Code, materials, curves and the preregistration record will be released (Appendix~\ref{app:data}).
 
 \section*{Limitations}
 \STwo includes two model families, which share answer first-token ids; three preregistered models answered too few facts under a first-token correctness criterion and are MISSING.
-Both studies are English and use models of at most eight billion parameters.
+The preregistered replication adds two families (\GemmaTwoNineB{}, \MistralSevenB{}); its outcome is reported in Section~\ref{sec:p2}.
+Both studies are English and use models of at most nine billion parameters (nominal sizes; at most eight in the original \STwo models, seven in \SOne).
 \STwo analyses correct cells only; selection on correctness can bias the components and makes the decision study optimistic.
 \SOne analyses all rows, most of them wrong answers, for which D1 times half of a small gold probability.
 The depth is a readout at the final position under a final-token patch; it agrees weakly with a logit-lens onset, it is discrete with many cells at one layer, and we did not patch the subject position (future work).

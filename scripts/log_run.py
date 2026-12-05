@@ -72,10 +72,18 @@ rec = {"utc_start": now(), **base, "command": cmd, "seed": a.seed, "note": a.not
 sys.path.insert(0, str(root / "scripts"))
 import frozen_guard  # noqa: E402
 snap0 = frozen_guard.snapshot(root)
-p = subprocess.run(["nice", "-n", "10", "prlimit", f"--as={a.as_bytes}", "--", *cmd], cwd=root)
+# 2026-12-05 (human decision, G6): prlimit is Linux-only. Without it (macOS) the command runs under nice only
+# and the record says the memory cap was not enforced.
+import shutil  # noqa: E402
+if shutil.which("prlimit"):
+    p = subprocess.run(["nice", "-n", "10", "prlimit", f"--as={a.as_bytes}", "--", *cmd], cwd=root)
+else:
+    rec["as_limit_enforced"] = False
+    rec["as_limit_note"] = "memory cap not enforced (no prlimit on this platform; nice -n 10 only)"
+    p = subprocess.run(["nice", "-n", "10", *cmd], cwd=root)
 snap1 = frozen_guard.snapshot(root)
 viol = sorted(k for k in set(snap0) | set(snap1) if snap0.get(k) != snap1.get(k))
-rec.update(utc_end=now(), exit_code=p.returncode, peak_rss_kb=resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss,
+rec.update(utc_end=now(), exit_code=p.returncode, peak_rss_kb=resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss // (1024 if sys.platform == "darwin" else 1),
            outputs={o: sha(o) for o in a.outputs})
 if viol:
     rec["frozen_violation"] = viol

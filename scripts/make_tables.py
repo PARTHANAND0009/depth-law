@@ -57,6 +57,25 @@ write("sens.tex", [
     "set & facts & \\ICCone & diff & lo & facts & \\ICCone & diff & lo \\\\", "\\midrule", *rows,
     "\\bottomrule", "\\end{tabular}"])
 
+# P2R sensitivities (amendment A_P2R_new_families 5(d); same format as the P2 table)
+rows = []
+for k, lab in SENS:
+    cells = []
+    for mod in ("Gemma", "Mistral"):
+        cells += [m(f"prSens{k}NFacts{mod}"), m(f"prSens{k}IccDOne{mod}"), m(f"prSens{k}DiffDOne{mod}"),
+                  m(f"prSens{k}DiffDOneLo{mod}")]
+    rows.append(f"{lab} & " + " & ".join(cells) + " \\\\")
+rows.append("leave one frame out & -- & " + f"{m('prLofoIccDOneMinGemma')}--{m('prLofoIccDOneMaxGemma')} & "
+            f"{m('prLofoDiffDOneMinGemma')}--{m('prLofoDiffDOneMaxGemma')} & -- & -- & "
+            f"{m('prLofoIccDOneMinMistral')}--{m('prLofoIccDOneMaxMistral')} & "
+            f"{m('prLofoDiffDOneMinMistral')}--{m('prLofoDiffDOneMaxMistral')} & -- \\\\")
+write("prsens.tex", [
+    "\\begin{tabular}{@{}lrrrrrrrr@{}}", "\\toprule",
+    " & \\multicolumn{4}{c}{\\GemmaTwoNineB} & \\multicolumn{4}{c}{\\MistralSevenB} \\\\",
+    "\\cmidrule(lr){2-5}\\cmidrule(l){6-9}",
+    "set & facts & \\ICCone & diff & lo & facts & \\ICCone & diff & lo \\\\", "\\midrule", *rows,
+    "\\bottomrule", "\\end{tabular}"])
+
 # H-R robustness variants (non-gating)
 VAR = [("CorrectOnly", "correct rows only"), ("IncorrectOnly", "incorrect rows only"),
        ("CollapseExcl", "high-collapse relations excluded"), ("WholeWord", "whole-word objects"),
