@@ -25,7 +25,9 @@ grep -q '^# P2R ' "$G" && { echo "REFUSED: $G already has a P2R block" >&2; exit
 grep -q 'newcommand{\\prCell}' paper/numbers.tex || { echo "REFUSED: paper/numbers.tex has no P2R macros yet" >&2; exit 1; }
 BEFORE=$(wc -l < "$J")
 chattr -i "$G" "$J" "$MD" 2>/dev/null || true
-python3 - "$G" "$B" <<'EOF'
+# python3 -S: skip site packages, so the runtime write guard (.pth) is not loaded for this human-only write, as in
+# guard_2026-11-25/APPLY_guard.sh. Both steps use only the standard library.
+python3 -S - "$G" "$B" <<'EOF'
 import sys, pathlib
 g, b = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2]).read_text()
 t = g.read_text()
@@ -37,7 +39,7 @@ assert t.count(anchor) == 1 and t.count(old) == 1
 t = t.replace(anchor, b.rstrip("\n") + "\n" + anchor).replace(old, new)
 g.write_text(t)
 EOF
-DEPTHLAW_FROZEN_OVERRIDE=1 python3 "$G"
+python3 -S "$G"
 python3 scripts/check_numbers.py
 echo "required macros: lines $BEFORE -> $(wc -l < "$J")"
 python3 scripts/log_run.py --kind NOTE --tag "HUMAN-AUTHORIZED FROZEN CHANGE: add P2R required macros" --status ADMIN \
