@@ -16,3 +16,4 @@
 | prereg/deviations/D-P2R-20261204-session-notes.md | P2R notes: Llama not a P2R model, attempt 1 stopped at the tag push, actual GPU/driver, cost | (on apply) |
 | prereg/deviations/D-P2R-20261204-analysis-env.md | P2R analysis environment: MALLOC_ARENA_MAX=2 (gating attempt 2 on), ARROW_DEFAULT_MEMORY_POOL=system (sets from new226 on); no preregistered item changed | (on apply) |
 | prereg/deviations/D-P2R-20261204-S-caveat.md | P2R abstract sentence S (cell R1) carries 'which includes answer-token identity', as Lg does; deviation from amendment 5(c), written after the gating outputs; outcome unchanged (R1) | (on apply) |
+| prereg/deviations/D-P2R-20261205-exploratory-additions.md | EXPLORATORY P2R paper text (object-controlled fact share and answer-identity shares at L3; H3 agreement interval and deviation entries in the appendix); deviation from amendment 5(c) 'Nothing else'; no abstract clause; outcome unchanged (R1) | (on apply) |
