@@ -15,3 +15,4 @@
 | prereg/deviations/D-P2R-20261204T073848Z-modal.md | P2R deviation: session run on Modal instead of a rented VM (pushed before any download) | (on apply) |
 | prereg/deviations/D-P2R-20261204-session-notes.md | P2R notes: Llama not a P2R model, attempt 1 stopped at the tag push, actual GPU/driver, cost | (on apply) |
 | prereg/deviations/D-P2R-20261204-analysis-env.md | P2R analysis environment: MALLOC_ARENA_MAX=2 (gating attempt 2 on), ARROW_DEFAULT_MEMORY_POOL=system (sets from new226 on); no preregistered item changed | (on apply) |
+| prereg/deviations/D-P2R-20261204-S-caveat.md | P2R abstract sentence S (cell R1) carries 'which includes answer-token identity', as Lg does; deviation from amendment 5(c), written after the gating outputs; outcome unchanged (R1) | (on apply) |
