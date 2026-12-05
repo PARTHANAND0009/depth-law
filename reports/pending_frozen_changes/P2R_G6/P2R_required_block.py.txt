@@ -1,0 +1,28 @@
+# P2R (prereg/amendments/A_P2R_new_families.md, frozen at tag prereg-P2R): every preregistered test and statistic of
+# the replication in Gemma-2-9B and Mistral-7B-v0.1 (added at G6, human-installed; EXPLORATORY quantities excluded)
+PRM = {"Gemma": "Gemma-2-9B", "Mistral": "Mistral-7B-v0.1"}
+PRRULES = ("FactShare", "HOne", "HOneAlt", "NoFixedLayer", "SinglePromptPoor", "WordingTogether", "FactUnexplained")
+for m, d in PRM.items():
+    add(f"prStatus{m}", "P2R s3 inclusion", f"inclusion status, {d}")
+    add(f"prIncFacts{m}", "P2R s3 inclusion", f"facts with >= 2 correct paraphrases, {d}")
+    add(f"prIncRel{m}", "P2R s3 inclusion", f"relations covered, {d}")
+    for y in ("DOne", "DFour"):
+        for s in ("Icc", "IccLo", "IccHi", "Wording", "WordingLo", "WordingHi", "Diff", "DiffLo", "DiffHi", "MomDiff", "Band"):
+            stem, suf = (s[:-2], s[-2:]) if s.endswith(("Lo", "Hi")) else (s, "")
+            add(f"pr{stem}{y}{suf}{m}", "P2R s5(d) estimates", f"{s} {y}, {d}")
+    for s in ("Nprime", "NprimeLo", "NprimeHi", "GCeil", "TfResid", "TfResidLo", "TfResidHi", "NullP", "NullFailed",
+              "HOne", "HOneAlt", "NRows", "NFacts"):
+        add(f"pr{s}{m}", "P2R s5(a),(d)", f"{s}, {d}")
+    for r in PRRULES:
+        add(f"prRule{r}{m}", "P2R s5(a) per-model rule", f"rule {r} shown / not shown, {d}")
+    for sk in ("New", "All", "AllTen", "NoManu", "Tcov"):
+        add(f"prSens{sk}IccDOne{m}", "P2R s5(d) sensitivity", f"ICC(1) D1, set {sk}, {d}")
+        add(f"prSens{sk}DiffDOne{m}", "P2R s5(d) sensitivity", f"diff D1, set {sk}, {d}")
+        add(f"prSens{sk}DiffDFour{m}", "P2R s5(d) sensitivity", f"diff D4, set {sk}, {d}")
+for r in PRRULES:
+    add(f"prRepl{r}", "P2R s5(a) replication", f"rule {r} holds in both new families")
+    add(f"prTally{r}K", "P2R s5(b) four-family summary", f"families meeting {r} (k of four; not independent)")
+    add(f"prTally{r}Fams", "P2R s5(b) four-family summary", f"families meeting {r} (names)")
+add("prCell", "P2R s5(c)", "outcome cell for the primary target (R1-R6)")
+for s in ("N", "Rho", "KbarGemma", "KbarMistral", "GGemma", "GMistral", "Disatt"):
+    add(f"prHThree{s}", "P2R s5(d) H3", f"H3 {s}")
