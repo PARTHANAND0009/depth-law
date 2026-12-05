@@ -32,6 +32,7 @@ undefined references (Tectonic, macOS); the body ends on page 8 (Conclusion), Li
 | 1 | mallen2023popqa (popularity, not pretraining frequency); hernandez2024linearity (no frequency analysis) | line 91 now: "Pretraining frequency \citep{kandpal2023longtail,razeghi2022frequencies} and popularity \citep{mallen2023popqa} predict accuracy; co-occurrence relates to linear relation representations \citep{merullo2025linear} \citep[introduced by][]{hernandez2024linearity}." |
 | 2 | geva2023dissecting is information-flow, not tracing | intro: "causal tracing and interventions on information flow locate the layers that matter" |
 | 3 | verify_bib.py fails on macOS TLS certificates | Claude's run with the certifi bundle was blocked by the guard hook (environment override is human-only). Human: run Python's "Install Certificates.command" (or run the script in Linux) and rerun `scripts/verify_bib.py` through `scripts/log_run.py`. Manual check by the reviewer: 37/37 match |
+| 3 (resolved) | verify_bib rerun | after the human installed Python's CA certificates, the human reran it through the ledger ("G6 verify_bib (after certificate install)"): "verify_bib: ok (37 entries)", exit 0 |
 | minor | olmo2025two year 2024; nakagawa 2013 vs 2012 online | not changed (key names only; bib years are the cited versions) |
 
 ## replicator
