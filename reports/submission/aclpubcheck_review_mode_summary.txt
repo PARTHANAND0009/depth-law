@@ -1,5 +1,6 @@
-We detected 1040 errors and 0 warnings in your paper.
+We detected 1070 errors and 0 warnings in your paper.
   17 Error (Margin): Text on page N bleeds into the bottom margin. It should be empty (e.g., without page number) and populated when building the proceedings.
- 570 Error (Margin): Text on page N bleeds into the left margin.
- 453 Error (Margin): Text on page N bleeds into the right margin.
+ 577 Error (Margin): Text on page N bleeds into the left margin.
+ 476 Error (Margin): Text on page N bleeds into the right margin.
    1 Errors. Check errors-main.json for details.
+All 1070 violations are numeric line/page numbers of the review template.

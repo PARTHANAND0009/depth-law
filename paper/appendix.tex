@@ -30,7 +30,7 @@ The \STwo plan was written after the \SOne results were known.
 \item \textbf{D-P2R (analysis environment)}: two memory-allocator environment settings were added after the first gating call of the preregistered replication failed at the memory cap before any output; a reproduction of \STwo under the first setting changed no decision; the second, used only for non-gating sets, was not tested this way. No code, input or seed changed.
 \item \textbf{D-P2R (abstract wording)}: the replication's abstract sentence carries the clause ``which includes answer-token identity'', as its other sentences do; written after the results were seen.
 \item \textbf{D-P2R (exploratory additions)}: an object-controlled \expl analysis of the replication (method, decision rule and its first sentence fixed before it ran; the sentence on answer-identity shares was added after the results) and an \expl interval for the agreement estimate, added after the results; neither changes a preregistered outcome.
-\item \textbf{D-P2R (layout)}: for the page limit, the replication's D4, method-of-moments, null-test and $G$-ceiling rows are in Table~\ref{tab:p2rdfour} instead of the main-text table, and two replication sentences were shortened; the \STwo sensitivity table (Table~\ref{tab:sens}) moved to the appendix; no number or outcome changed.
+\item \textbf{D-P2R (layout)}: for the page limit, the replication's D4, method-of-moments, null-test and $G$-ceiling rows are in Table~\ref{tab:p2rdfour} instead of the main-text table, and two replication sentences were shortened; the \STwo sensitivity table (Table~\ref{tab:sens}) moved to the appendix; the replication models' citations and licences and the compute and software paragraph were added to Appendix~\ref{app:data} at submission; no number or outcome changed.
 \item \textbf{D-P2R (compute platform)}: the replication ran on Modal containers instead of the planned rented machine, with the frozen code and runbook steps; operational notes of that session are recorded separately. No measurement changed.
 \item Not in the paper: the secondary outcomes D2 and D3 and the per-model counts of undefined D1/D4 curves, preregistered for reporting, are in the released results files.
 \item Not run: \SOne's secondary logit-difference onset (needs a GPU; marked PENDING), and the cross-family part of \STwo's \expl H4 (MISSING).
@@ -161,8 +161,14 @@ We checked each component against its official source.
 PopQA and LRE are in MIT-licensed repositories and are released with their notices.
 CounterFact's code is MIT-licensed, but the dataset is downloaded separately without stated terms and derives from ParaRel and LAMA (the latter CC BY-NC); we therefore release CounterFact case identifiers and a script that rebuilds the fact text, not the text.
 The infini-gram API states no terms for its counts; we release the query specification and client, not the counts.
+The replication models are \GemmaTwoNineB{} \citep{gemmateam2024gemma2}, under the Gemma Terms of Use, and \MistralSevenB{} \citep{jiang2023mistral}, under Apache-2.0.
 Model outputs: Pythia, OLMo-2 and Qwen3 are Apache-2.0; \llama{} outputs are released with the \LlamaLic{} notice and licence copy.
 Our frames, carriers, curves and analysis code are released under CC BY and MIT.
+\paragraph{Content.}
+The data are factual question--answer pairs about public entities, taken from public datasets; we did not screen them for offensive content.
+\paragraph{Compute and software.}
+Logged GPU time (first to last log entry of each run; container start-up and model download not logged) was \cmpGpuMinHr{} minutes for \SOne, \cmpGpuMinPTwo{} for \STwo{} and \cmpGpuMinRepl{} for the replication, \cmpGpuMinTotal{} minutes over \cmpGpuNRuns{} GPU runs including smoke tests, all on one GPU in fp32.
+Every GPU run recorded PyTorch \verLibTorch, Transformers \verLibTransformers, NumPy \verLibNumpy{} and pandas \verLibPandas; mixed models were fitted in R \verLibR{} with lme4 \verLibLmefour.
 \paragraph{Release.}
 An anonymized repository (Anonymous GitHub; link added at submission) will hold the curves, materials, analysis code, the preregistrations and the run ledger for review.
 

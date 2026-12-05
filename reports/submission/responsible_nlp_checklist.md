@@ -15,13 +15,14 @@ facts about public entities; no specific misuse of readout-depth measurements be
 methods in general.
 
 ## B. Did you use or create scientific artifacts? Yes
-**B1. Did you cite the creators of artifacts you used?** Yes. Models: Pythia, OLMo-2, Qwen3, Llama-3.1, Gemma-2,
-Mistral (Sections 4, 5). Data: CounterFact, PopQA, LRE (Sections 4, 5; Appendix F). Counts: infini-gram and
+**B1. Did you cite the creators of artifacts you used?** Yes. Models: Pythia, OLMo-2, Qwen3, Llama-3.1 (Sections 4,
+5); Gemma-2 and Mistral-7B (Appendix F). Data: CounterFact, PopQA, LRE (Sections 4, 5; Appendix F). Counts: infini-gram and
 DCLM-baseline (Sections 4, 5). Statistics: lme4 (Section 4).
 
 **B2. Did you discuss the license or terms for use and/or distribution of any artifacts?** Yes. Appendix F:
 PopQA and LRE (MIT); CounterFact (code MIT, data without stated terms, derived from ParaRel and LAMA, CC BY-NC);
-infini-gram counts (no stated terms); model output licences (Apache-2.0; Llama licence); our frames, carriers,
+infini-gram counts (no stated terms); model licences (Gemma-2: Gemma Terms of Use; Mistral-7B, Pythia, OLMo-2,
+Qwen3: Apache-2.0; Llama licence); our frames, carriers,
 curves and code (CC BY and MIT).
 
 **B3. Did you discuss if your use of existing artifacts was consistent with their intended use?** Yes. Appendix F
@@ -29,8 +30,9 @@ and the Ethics statement: research use of public models and datasets; where term
 regeneration scripts (CounterFact case identifiers, infini-gram query specification) instead of the data.
 
 **B4. Did you discuss the steps taken to check whether the data contains personally identifying information or
-offensive content?** Partially. Ethics statement: facts concern public entities from public datasets and no
-personal data was collected. The paper does not describe a separate screen for offensive content.
+offensive content?** Yes (stated). Appendix F (Content): the data are factual question-answer pairs about public
+entities from public datasets, and they were not screened for offensive content. Ethics statement: no personal
+data was collected.
 
 **B5. Did you provide documentation of the artifacts?** Yes. Frames (Table of frames, Section 5), carriers
 (Section 3), sampling rules (Section 5; Appendix F), preregistrations and run ledger (Appendix A).
@@ -41,9 +43,11 @@ there are no train/dev/test splits.
 
 ## C. Did you run computational experiments? Yes
 **C1. Did you report the number of parameters in the models used, the total computational budget, and computing
-infrastructure?** Yes, partially. Model names with sizes (Sections 4, 5). Ethics statement: GPU inference of about
-\cmpGpuMinHr (37) minutes for Study 1 and \cmpGpuMinPTwo (58) minutes for Study 2 on one GPU in fp32, CPU for all
-analyses. The replication's platform (Modal containers) is in Appendix A; its GPU time is not stated in the paper.
+infrastructure?** Yes. Model names with sizes (Sections 4, 5). Appendix F (Compute and software): logged GPU time
+\cmpGpuMinHr (37) minutes for Study 1, \cmpGpuMinPTwo (58) for Study 2 and \cmpGpuMinRepl (41) for the
+replication, \cmpGpuMinTotal (135) minutes over \cmpGpuNRuns (13) GPU runs including smoke tests, one GPU, fp32;
+container start-up and model download are not logged. CPU for all analyses. Replication platform (Modal
+containers): Appendix A.
 
 **C2. Did you discuss the experimental setup, including hyperparameter search and best-found hyperparameter
 values?** Yes. Patch, carriers and outcome definitions (Section 3); model specifications, inclusion rules and
@@ -56,9 +60,9 @@ just a single run?** Yes. Bootstrap intervals (relation-cluster bootstrap in Stu
 each model run once (deterministic inference, Section 5).
 
 **C4. If you used existing packages, did you report the implementation, model, and parameter settings used?**
-Partially. lme4 (REML) and infini-gram are cited with their settings (Sections 4, 5); the analysis environment
-is described in Appendix A. The paper does not list the inference libraries or their versions; the released
-repository does.
+Yes. lme4 (REML) and infini-gram are cited with their settings (Sections 4, 5). Appendix F (Compute and
+software): PyTorch 2.15.0, Transformers 5.22.1, NumPy 2.5.4 and pandas 3.1.1 (recorded by every GPU run), R 4.3.3
+with lme4 1.1.35.1 (recorded by every fit). Analysis environment: Appendix A.
 
 ## D. Did you use human annotators (e.g., crowdworkers) or research with human participants? No
 D1–D5: N/A.

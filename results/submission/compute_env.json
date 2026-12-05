@@ -1,0 +1,129 @@
+{
+ "status": "EXPLORATORY",
+ "rule": "minutes = last - first log timestamp per GPU run",
+ "runs": {
+  "P2-Llama-3.1-8B-ff119ca-20261124T164743Z": {
+   "stage": "P2",
+   "model": "meta-llama/Llama-3.1-8B",
+   "dtype": "torch.float32",
+   "minutes": 16.116666666666667
+  },
+  "P2-Mistral-7B-v0.1-0057677-20261204T080950Z": {
+   "stage": "P2",
+   "model": "mistralai/Mistral-7B-v0.1",
+   "dtype": "torch.float32",
+   "minutes": 15.866666666666667
+  },
+  "P2-OLMo-2-1124-7B-ff119ca-20261124T171447Z": {
+   "stage": "P2",
+   "model": "allenai/OLMo-2-1124-7B",
+   "dtype": "torch.float32",
+   "minutes": 13.616666666666667
+  },
+  "P2-Qwen3-8B-ff119ca-20261124T163001Z": {
+   "stage": "P2",
+   "model": "Qwen/Qwen3-8B",
+   "dtype": "torch.float32",
+   "minutes": 17.516666666666666
+  },
+  "P2-gemma-2-9b-0057677-20261204T074433Z": {
+   "stage": "P2",
+   "model": "google/gemma-2-9b",
+   "dtype": "torch.float32",
+   "minutes": 25.083333333333332
+  },
+  "P2-pythia-1.4b-ff119ca-20261124T170401Z": {
+   "stage": "P2",
+   "model": "EleutherAI/pythia-1.4b",
+   "dtype": "torch.float32",
+   "minutes": 3.5
+  },
+  "P2-pythia-2.8b-ff119ca-20261124T170739Z": {
+   "stage": "P2",
+   "model": "EleutherAI/pythia-2.8b",
+   "dtype": "torch.float32",
+   "minutes": 6.983333333333333
+  },
+  "P2smoke-pythia-70m-0057677-20261204T074427Z": {
+   "stage": "P2smoke",
+   "model": "EleutherAI/pythia-70m",
+   "dtype": "torch.float32",
+   "minutes": 0.016666666666666666
+  },
+  "P2smoke-pythia-70m-ff119ca-20261124T162956Z": {
+   "stage": "P2smoke",
+   "model": "EleutherAI/pythia-70m",
+   "dtype": "torch.float32",
+   "minutes": 0.016666666666666666
+  },
+  "S3b-OLMo-2-1124-7B-923945f-20261121T061237Z": {
+   "stage": "S3b",
+   "model": "allenai/OLMo-2-1124-7B",
+   "dtype": "torch.float32",
+   "minutes": 20.75
+  },
+  "S3b-pythia-1.4b-a7dfeb5-20261121T063528Z": {
+   "stage": "S3b",
+   "model": "EleutherAI/pythia-1.4b",
+   "dtype": "torch.float32",
+   "minutes": 5.283333333333333
+  },
+  "S3b-pythia-2.8b-a7dfeb5-20261121T064110Z": {
+   "stage": "S3b",
+   "model": "EleutherAI/pythia-2.8b",
+   "dtype": "torch.float32",
+   "minutes": 10.5
+  },
+  "S3bsmoke-pythia-70m-923945f-20261121T061039Z": {
+   "stage": "S3bsmoke",
+   "model": "EleutherAI/pythia-70m",
+   "dtype": "torch.float32",
+   "minutes": 0.0
+  }
+ },
+ "by_group": {
+  "study2": {
+   "n_runs": 5,
+   "minutes": 57.733333333333334
+  },
+  "replication": {
+   "n_runs": 2,
+   "minutes": 40.95
+  },
+  "smoke": {
+   "n_runs": 3,
+   "minutes": 0.03333333333333333
+  },
+  "study1": {
+   "n_runs": 3,
+   "minutes": 36.53333333333333
+  }
+ },
+ "total_minutes": 135.25,
+ "n_gpu_runs": 13,
+ "gpu_libs": {
+  "torch": [
+   "2.15.0"
+  ],
+  "transformers": [
+   "5.22.1"
+  ],
+  "numpy": [
+   "2.5.4"
+  ],
+  "pandas": [
+   "3.1.1"
+  ],
+  "statsmodels": [
+   "0.15.0"
+  ]
+ },
+ "analysis_versions": {
+  "R": [
+   "4.3.3"
+  ],
+  "lme4": [
+   "1.1.35.1"
+  ]
+ }
+}

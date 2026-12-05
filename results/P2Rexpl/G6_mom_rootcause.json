@@ -1,0 +1,206 @@
+{
+ "gemma-2-9b D1": {
+  "n_cells": 1395,
+  "cells_identical_keys": true,
+  "cells_max_abs_diff": 0.0,
+  "frozen_est_on_frozen_cells": 0.23131853665316285,
+  "frozen_est_on_rep_cells": 0.23131853665316285,
+  "rep_est_on_frozen_cells": 0.22905639185500457,
+  "rep_est_on_rep_cells": 0.22905639185500457,
+  "frozen_raw": {
+   "residual": 0.001408642435400768,
+   "fact": 0.0011868065717866934,
+   "rt": 0.0004946462164420644,
+   "frame": -2.1930733178986116e-06,
+   "relation": 0.00035078981543976563
+  },
+  "rep_raw_on_frozen_cells": {
+   "relation": 0.00034984514609275724,
+   "frame": -2.5383951884920563e-06,
+   "rt": 0.0004987700008409502,
+   "fact": 0.0011906437481887674,
+   "residual": 0.0014019205985725514
+  },
+  "ranks_frozen_svd_rule": [
+   1,
+   20,
+   29,
+   156,
+   343
+  ],
+  "ranks_numpy_matrix_rank": [
+   1,
+   20,
+   29,
+   156,
+   343
+  ],
+  "trace_pinv_projection": [
+   20.000278234481804,
+   29.000225813826546,
+   156.00051865703423,
+   343.0005037234514
+  ],
+  "n_singular_values_kept_by_pinv_but_dropped_by_frozen_rule": [
+   1,
+   1,
+   2,
+   3
+  ],
+  "numpy_version": "2.4.6",
+  "rep_est_on_frozen_cells_pinv_cutoff_fixed": 0.23131853665316182
+ },
+ "gemma-2-9b D4": {
+  "n_cells": 1395,
+  "cells_identical_keys": true,
+  "cells_max_abs_diff": 0.0,
+  "frozen_est_on_frozen_cells": 0.08207308058059176,
+  "frozen_est_on_rep_cells": 0.08207308058059176,
+  "rep_est_on_frozen_cells": 0.08515070764242572,
+  "rep_est_on_rep_cells": 0.08515070764242572,
+  "frozen_raw": {
+   "residual": 0.0009731293382275052,
+   "fact": 0.0012784944798165262,
+   "rt": 0.0005048298333362104,
+   "frame": 2.915913057233032e-05,
+   "relation": 0.0006395973857588978
+  },
+  "rep_raw_on_frozen_cells": {
+   "relation": 0.000640159207000673,
+   "frame": 2.903090531503802e-05,
+   "rt": 0.0005015878710779356,
+   "fact": 0.0012739415787707288,
+   "residual": 0.000980470117970885
+  },
+  "ranks_frozen_svd_rule": [
+   1,
+   20,
+   29,
+   156,
+   343
+  ],
+  "ranks_numpy_matrix_rank": [
+   1,
+   20,
+   29,
+   156,
+   343
+  ],
+  "trace_pinv_projection": [
+   20.000278234481804,
+   29.000225813826546,
+   156.00051865703423,
+   343.0005037234514
+  ],
+  "n_singular_values_kept_by_pinv_but_dropped_by_frozen_rule": [
+   1,
+   1,
+   2,
+   3
+  ],
+  "numpy_version": "2.4.6",
+  "rep_est_on_frozen_cells_pinv_cutoff_fixed": 0.08207308058059279
+ },
+ "Mistral-7B-v0.1 D1": {
+  "n_cells": 1225,
+  "cells_identical_keys": true,
+  "cells_max_abs_diff": 0.0,
+  "frozen_est_on_frozen_cells": 0.2273872770914406,
+  "frozen_est_on_rep_cells": 0.2273872770914406,
+  "rep_est_on_frozen_cells": 0.22703425655416806,
+  "rep_est_on_rep_cells": 0.22703425655416806,
+  "frozen_raw": {
+   "residual": 0.0013150596985071167,
+   "fact": 0.0012685631306936112,
+   "rt": 0.0005697282822367519,
+   "frame": 0.00013047555379787595,
+   "relation": 0.00016888832087641185
+  },
+  "rep_raw_on_frozen_cells": {
+   "relation": 0.0001691489554224275,
+   "frame": 0.0001299878917978108,
+   "rt": 0.0005701521426685884,
+   "fact": 0.0012690313248867667,
+   "residual": 0.001314366975035383
+  },
+  "ranks_frozen_svd_rule": [
+   1,
+   20,
+   29,
+   159,
+   346
+  ],
+  "ranks_numpy_matrix_rank": [
+   1,
+   20,
+   29,
+   159,
+   346
+  ],
+  "trace_pinv_projection": [
+   19.99972295761107,
+   29.000389166205423,
+   159.00031906575896,
+   346.00042222911907
+  ],
+  "n_singular_values_kept_by_pinv_but_dropped_by_frozen_rule": [
+   1,
+   1,
+   2,
+   3
+  ],
+  "numpy_version": "2.4.6",
+  "rep_est_on_frozen_cells_pinv_cutoff_fixed": 0.2273872770914405
+ },
+ "Mistral-7B-v0.1 D4": {
+  "n_cells": 1225,
+  "cells_identical_keys": true,
+  "cells_max_abs_diff": 0.0,
+  "frozen_est_on_frozen_cells": 0.22122244064952787,
+  "frozen_est_on_rep_cells": 0.22122244064952787,
+  "rep_est_on_frozen_cells": 0.22050191525398605,
+  "rep_est_on_rep_cells": 0.22050191525398605,
+  "frozen_raw": {
+   "residual": 0.001141950120170649,
+   "fact": 0.0014915668799004912,
+   "rt": 0.0009524038477199016,
+   "frame": 0.0002446129471080061,
+   "relation": 0.00012999501726568624
+  },
+  "rep_raw_on_frozen_cells": {
+   "relation": 0.00012972436370265857,
+   "frame": 0.00024442743164371076,
+   "rt": 0.0009532053507024095,
+   "fact": 0.0014930432479542193,
+   "residual": 0.0011401050252828873
+  },
+  "ranks_frozen_svd_rule": [
+   1,
+   20,
+   29,
+   159,
+   346
+  ],
+  "ranks_numpy_matrix_rank": [
+   1,
+   20,
+   29,
+   159,
+   346
+  ],
+  "trace_pinv_projection": [
+   19.99972295761107,
+   29.000389166205423,
+   159.00031906575896,
+   346.00042222911907
+  ],
+  "n_singular_values_kept_by_pinv_but_dropped_by_frozen_rule": [
+   1,
+   1,
+   2,
+   3
+  ],
+  "numpy_version": "2.4.6",
+  "rep_est_on_frozen_cells_pinv_cutoff_fixed": 0.2212224406495288
+ }
+}
